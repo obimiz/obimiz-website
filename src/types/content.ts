@@ -23,6 +23,49 @@ export interface ServiceOffering {
   readonly iconName: 'code-2' | 'layers' | 'globe' | 'smartphone' | 'shopping-bag' | 'workflow';
 }
 
+export interface DetailedService {
+  readonly number: string;
+  readonly slug: string;
+  readonly title: string;
+  readonly tagline: string;
+  readonly summary: string;
+  readonly challenges: readonly string[];
+  readonly solutions: readonly string[];
+  readonly deliverables: readonly string[];
+  readonly relevantExperience: string;
+  readonly iconName:
+    | 'building-2'
+    | 'layers'
+    | 'shopping-bag'
+    | 'code-2'
+    | 'smartphone'
+    | 'workflow'
+    | 'wrench'
+    | 'compass';
+}
+
+export interface SectorExperienceItem {
+  readonly slug: string;
+  readonly name: string;
+  readonly focus: string;
+  readonly workflows: readonly string[];
+  readonly iconName:
+    | 'store'
+    | 'shopping-cart'
+    | 'sparkles'
+    | 'shield-check'
+    | 'cpu'
+    | 'concierge-bell'
+    | 'boxes'
+    | 'truck';
+}
+
+export interface EngagementModel {
+  readonly title: string;
+  readonly description: string;
+  readonly bestFor: string;
+}
+
 export interface TractionStat {
   readonly id: string;
   readonly value: string;
@@ -88,11 +131,63 @@ export interface Testimonial {
   readonly approved: true;
 }
 
+export interface CompanyValue {
+  readonly title: string;
+  readonly description: string;
+}
+
+export interface ExpertiseDomain {
+  readonly title: string;
+  readonly description: string;
+  readonly capabilities: readonly string[];
+}
+
+export interface FounderSkillGroup {
+  readonly category: string;
+  readonly description: string;
+  readonly skills: readonly string[];
+  readonly iconName: 'layers' | 'code-2' | 'database' | 'plug' | 'server';
+}
+
+export interface FounderExperienceTrack {
+  readonly title: string;
+  readonly context: string;
+  readonly summary: string;
+  readonly focusPoints: readonly string[];
+}
+
+export interface FounderProjectFocus {
+  readonly slug: string;
+  readonly name: string;
+  readonly category: string;
+  readonly status: string;
+  readonly statusTone: 'default' | 'success' | 'warning';
+  readonly engineeringFocus: string;
+  readonly technicalScope: readonly string[];
+  readonly note?: string;
+}
+
 export interface FounderProfile {
   readonly name: string;
+  readonly initials: string;
   readonly role: string;
-  readonly summary: string;
-  readonly focusAreas: readonly string[];
+  readonly companyRole: string;
+  readonly headline: string;
+  readonly shortBio: string;
+  readonly fullBio: readonly string[];
+  readonly photoPath?: string;
+  readonly photoAlt: string;
+  readonly resumePath?: string;
+  readonly portfolioPath: string;
+  readonly links: {
+    readonly githubUrl?: string;
+    readonly linkedinUrl?: string;
+    readonly email?: string;
+  };
+  readonly coreCapabilities: readonly string[];
+  readonly skillGroups: readonly FounderSkillGroup[];
+  readonly experienceTracks: readonly FounderExperienceTrack[];
+  readonly selectedProjects: readonly FounderProjectFocus[];
 }
 
 export interface InsightArticle {

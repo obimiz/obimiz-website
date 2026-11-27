@@ -16,12 +16,12 @@ The Obimiz Website & Professional Portfolio is organised into **6 Phases and 12 
 - **Module 4 — Homepage Development**
   - Flagship company homepage positioning Obimiz as a software development and business technology solutions company, including hero, verified traction statistics (distinguishing reported staff from verified accounts), Obimiz intro, core services, featured projects (Kibroo, Zeller Resources, Image Grant Technology), Kibroo product showcase, industries served, differentiators, development process, conditional testimonials, and final CTA.
 
-## Phase 3: Company Profile & Services
+## Phase 3: Company Profile, Founder Portfolio & Services
 
-- **Module 5 — About Page & Integrated Founder Portfolio**
-  - Company story, mission, engineering standards, and integrated founder profile showcase.
-- **Module 6 — Services & Delivery Capabilities Page**
-  - Detailed breakdown of software development, SaaS, websites, mobile applications, e-commerce, business automation, technology stack, and engagement models.
+- **Module 5 — About Obimiz & Founder Portfolio**
+  - `/about` company overview (story, mission, vision, values, engineering expertise, customer implementation experience, philosophy, Titus Mbanu founder profile) and dedicated `/titus-mbanu` founder portfolio (capabilities, experience, selected projects, résumé and professional links).
+- **Module 6 — Services & Industry Solutions**
+  - `/services` detailed breakdown across 8 core service practice areas (challenges, solutions, deliverables, relevant project experience), demonstrated experience across 8 commercial industries, development process, engagement approach, and conversion CTAs.
 
 ## Phase 4: Portfolio & Case Studies
 

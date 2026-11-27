@@ -48,6 +48,14 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/titus-mbanu/"
+                  className="text-brand-navy-muted transition-colors hover:text-white"
+                >
+                  Founder Profile
+                </Link>
+              </li>
             </ul>
           </div>
 
