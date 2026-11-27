@@ -1,76 +1,62 @@
 # Obimiz Website & Professional Portfolio
 
-Official frontend website and integrated founder portfolio for **Obimiz** — a software engineering company building custom software, SaaS platforms, websites, mobile applications, e-commerce systems, and business automation solutions.
+Official frontend website and integrated founder portfolio for **Obimiz** — a software development and business technology solutions company (_"We Build Software That Moves Businesses Forward."_ / _"Building Software. Transforming Businesses."_).
 
-Built as a fast, accessible, **frontend-only statically exported** Next.js application backed by typed local content modules.
+Built as a fast, accessible, **frontend-only statically exported** Next.js 16 application backed by typed local content modules, with no runtime server, database, CMS, or authentication dependencies.
 
 ## Tech Stack
 
-- **Framework**: [Next.js 16](https://nextjs.org/) (App Router, Static Export `output: 'export'`)
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router, Turbopack, Static Export `output: 'export'`)
 - **UI Runtime**: [React 19](https://react.dev/) & [TypeScript](https://www.typescriptlang.org/) (Strict mode)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) with semantic design tokens
 - **Component System**: [shadcn/ui](https://ui.shadcn.com/) primitives & [Lucide React](https://lucide.dev/) icons
-- **Code Quality**: ESLint 9 & Prettier (`prettier-plugin-tailwindcss`)
+- **Code Quality & QA**: ESLint 9, Prettier (`prettier-plugin-tailwindcss`), Node test runner, and automated static-export SEO/accessibility/link verification
+
+## Implemented Routes
+
+- `/` — Company homepage (hero, traction metrics, services, featured projects, Kibroo flagship showcase, industries, process, CTA)
+- `/about/` — About Obimiz (story, mission, vision, values, expertise, implementation experience, founder spotlight)
+- `/titus-mbanu/` — Dedicated Founder Portfolio (Titus Mbanu)
+- `/services/` — 8 core services, 8 demonstrated industry sectors, process & engagement approach
+- `/projects/` — Filterable portfolio showcase (`Our Products`, `Client Projects`, `Business Implementations`)
+- `/projects/[slug]/` — Static case studies for **Kibroo**, **Zeller Resources Enterprises**, **Image Grant Technology**, and all **5 Kibroo customer implementations**
+- `/contact/` — Validated project enquiry builder (WhatsApp & Email dispatch) and centralised direct channels
+- `/404/` — Custom static 404 page
+- `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/icon.svg` — Static SEO & brand assets
 
 ## Project Structure
 
-See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for the complete architecture and directory breakdown.
-
 ```text
-src/
-├── app/            # App Router pages, layouts, and global design tokens
-├── assets/         # Approved brand assets and local media
-├── components/
-│   ├── ui/         # shadcn/ui base primitives
-│   ├── shared/     # Reusable brand and layout-building components
-│   └── layout/     # Global site shell (Header, Footer — Phase 2+)
-├── constants/      # Global configuration and design token references
-├── content/        # Typed local content modules
-├── features/       # Domain-specific sections and features
-├── hooks/          # Custom React hooks
-├── lib/            # Shared utilities (cn, helpers)
-└── types/          # Strict TypeScript domain interfaces
+├── docs/           # Architecture, roadmap, deployment, maintenance & launch checklist
+├── public/         # Static hosting headers (_headers) and approved media directories
+├── scripts/        # Automated architecture tests and static-export QA verification
+├── src/
+│   ├── app/        # App Router pages, metadata, sitemap, robots, icon & globals.css
+│   ├── assets/     # Brand & media asset guidance
+│   ├── components/ # ui/ (shadcn primitives), shared/ (brand/layout helpers), layout/ (header/footer/shell)
+│   ├── content/    # Centralised typed local content (brand, site, home, about, founder, services, projects, contact)
+│   ├── features/   # Modular page sections (home, about, founder, services, projects, contact)
+│   ├── lib/        # Pure utilities (cn, seo metadata helpers, JSON-LD builders)
+│   └── types/      # Strict TypeScript domain interfaces
+└── vercel.json     # Optional Vercel static hosting & security header config
 ```
 
 ## Getting Started
 
-### Prerequisites
-
-- Node.js 20+
-- npm
-
-### Installation
-
 ```bash
 npm install
-```
-
-### Development
-
-```bash
 npm run dev
 ```
 
-### Production Static Build
+## Verification & Production Build
 
 ```bash
-npm run build
-```
-
-This generates the static site in the `out/` directory, ready for deployment to any static host (Vercel, Netlify, Cloudflare Pages, GitHub Pages, S3/CloudFront, or Nginx).
-
-### Quality Checks
-
-```bash
-npm run lint
-npm run type-check
-npm run format:check
-```
-
-To auto-format files:
-
-```bash
-npm run format
+npm run lint           # ESLint 9 checks
+npm run type-check     # next typegen + strict tsc --noEmit
+npm run format:check   # Prettier + Tailwind class sorting check
+npm test               # Architecture & content integrity tests
+npm run build          # Generates static export in out/
+npm run verify:export  # Audits out/ for routes, links, SEO, JSON-LD & accessibility
 ```
 
 ## Documentation
@@ -79,3 +65,6 @@ npm run format
 - [Architecture Overview](./docs/ARCHITECTURE.md)
 - [Module Roadmap (6 Phases / 12 Modules)](./docs/MODULE_ROADMAP.md)
 - [Implementation Status](./docs/IMPLEMENTATION_STATUS.md)
+- [Deployment & Operations Guide](./docs/DEPLOYMENT.md)
+- [Content Maintenance Guide](./docs/CONTENT_MAINTENANCE.md)
+- [Production Launch Checklist](./docs/LAUNCH_CHECKLIST.md)

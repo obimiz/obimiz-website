@@ -45,7 +45,7 @@ export const TRACTION_STATS: readonly TractionStat[] = [
 ];
 
 export const TRACTION_DISCLOSURE_NOTE =
-  'Transparency note: The 40+ figure reflects reported staff and users represented across customer businesses onboarded on Kibroo, and is distinct from verified active individual software accounts.';
+  'Transparency note: The 40+ figure reflects reported staff and users represented across customer businesses onboarded on Kibroo, and is not represented as verified active individual software accounts.';
 
 export const OBIMIZ_INTRO = {
   eyebrow: 'About Obimiz',

@@ -27,6 +27,16 @@ export function PortfolioBrowser() {
 
   return (
     <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-2">
+        <h2 className="font-display text-brand-navy text-2xl font-semibold tracking-tight">
+          Browse by Category
+        </h2>
+        <p className="text-muted-foreground text-sm">
+          Filter across Obimiz products, completed client platforms, and documented Kibroo business
+          implementations.
+        </p>
+      </div>
+
       {/* Category Filter Bar */}
       <div
         role="group"

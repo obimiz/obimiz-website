@@ -2,55 +2,46 @@
 
 ## 1. Application Architecture
 
-The Obimiz Website & Professional Portfolio is a **frontend-only Next.js 16 App Router application** configured for **static export** (`output: 'export'`). Running `npm run build` compiles all routes into pure HTML, CSS, and JavaScript assets in the `out/` directory.
+The Obimiz Website & Professional Portfolio is a **frontend-only Next.js 16 App Router application** compiled via static export (`output: 'export'`). Running `npm run build` outputs pure HTML, CSS, JavaScript, XML, and SVG assets into `out/` ready for global CDN/static hosting.
 
-## 2. Static Export Configuration
+## 2. Static Export & Hosting Configuration
 
-Key settings in `next.config.ts`:
+- **`next.config.ts`**:
+  - `output: 'export'` — produces static assets in `out/`.
+  - `trailingSlash: true` — outputs `/route/index.html` for clean static host routing.
+  - `images: { unoptimized: true }` — compatible with `next/image` without a Node.js image server.
+  - Excludes server-only flags (`cacheComponents`, `partialPrefetching`).
+- **Dynamic Routes**: `/projects/[slug]/` implements `generateStaticParams()` and `export const dynamicParams = false` to prerender all 8 case study routes statically.
+- **Static Metadata Routes**: `sitemap.ts`, `robots.ts`, and `manifest.ts` export `export const dynamic = 'force-static'`.
+- **Hosting & Security Headers**: Configured in `public/_headers` (copied to `out/_headers` for Cloudflare Pages / Netlify) and `vercel.json` (for Vercel static hosting).
 
-- `output: 'export'` — emits a fully static site into `out/`.
-- `trailingSlash: true` — generates `/route/index.html` for clean URLs across static hosts without custom rewrite rules.
-- `images: { unoptimized: true }` — enables `next/image` compatibility without a Node.js image optimization server.
-- Incompatible server-runtime options (`cacheComponents`, `partialPrefetching`) are intentionally excluded.
-
-### Explicitly Excluded Features
-
-To preserve strict static-export compatibility, the project excludes:
-
-- Databases, ORMs (Prisma), and server-side storage
-- Authentication, sessions, and CMS admin dashboards
-- Server Actions, dynamic Route Handlers, `cookies()`, `headers()`, and ISR
-
-## 3. Frontend & Design System Layer
-
-- **Framework**: Next.js 16 (App Router) + React 19
-- **Styling**: Tailwind CSS v4 with semantic CSS custom properties defined in `src/app/globals.css` (`:root` + `@theme inline`).
-- **Component Primitives**: shadcn/ui (`components.json`) in `src/components/ui/`, styled with `class-variance-authority` and `cn()` (`clsx` + `tailwind-merge`).
-- **Icons**: `lucide-react` for consistent stroke weights and accessible iconography.
-- **Typography**: `Plus Jakarta Sans` (display/headings), `Inter` (body copy), and `JetBrains Mono` (technical labels/code) loaded via `next/font/google` with CSS variable tokens.
-- **Motion & Accessibility**: Subtle CSS transitions, visible focus-visible rings, semantic HTML landmarks, and `prefers-reduced-motion` support.
-
-## 4. Directory Structure (`src/`)
+## 3. Codebase Structure
 
 ```text
-src/
-├── app/                # App Router pages, layouts, metadata, globals.css
-├── assets/             # Approved brand graphics and static visual files
-├── components/
-│   ├── ui/             # shadcn/ui base primitives (Button, Card, Badge, Separator)
-│   ├── shared/         # Obimiz design system components (BrandLogo, Container, SectionHeading, CTABanner)
-│   └── layout/         # Global navigation shell (Header, Footer — Phase 2+)
-├── constants/          # Design token references and global constants
-├── content/            # Typed local content modules (brand, navigation, services, portfolio, etc.)
-├── features/           # Domain-specific sections and feature compositions
-├── hooks/              # Custom client React hooks
-├── lib/                # Pure utilities (cn, formatting helpers)
-└── types/              # Shared TypeScript interfaces and content schemas
+├── docs/                   # Specification, roadmap, deployment, maintenance & launch docs
+├── public/
+│   └── _headers            # Static security & cache headers
+├── scripts/
+│   ├── verify-architecture.test.mjs  # Automated architecture & truthfulness tests
+│   └── verify-static-export.mjs      # Automated SEO, link, heading & export QA script
+└── src/
+    ├── app/                # App Router pages, layout, custom 404, icon.svg, sitemap, robots, manifest
+    ├── assets/             # Brand/media documentation
+    ├── components/
+    │   ├── ui/             # shadcn/ui primitives (Button, Card, Badge, Separator)
+    │   ├── shared/         # BrandLogo, Container, Section, SectionHeading, CTABanner, PageHeader, FounderPortrait, JsonLd
+    │   └── layout/         # SiteHeader, SiteFooter, SiteShell
+    ├── content/            # Typed local content modules (brand, site, home, about, founder, services, projects, contact)
+    ├── features/           # Domain-organised sections (home, about, founder, services, projects, contact)
+    ├── lib/                # Pure utilities (cn, seo.ts, structured-data.ts)
+    └── types/              # Strict TypeScript domain interfaces
 ```
 
-## 5. Quality & Verification Pipeline
+## 4. Verification Pipeline
 
-- `npm run lint` — ESLint 9 with Next.js Core Web Vitals, TypeScript, and Prettier compatibility.
-- `npm run type-check` — runs `next typegen` followed by strict `tsc --noEmit`.
-- `npm run format:check` — verifies Prettier formatting including Tailwind class sorting.
-- `npm run build` — validates full static export compilation into `out/`.
+- `npm run lint` — ESLint 9 (`eslint-config-next/core-web-vitals`, `typescript`, `prettier`)
+- `npm run type-check` — `next typegen && tsc --noEmit` (strict compiler flags)
+- `npm run format:check` — Prettier with Tailwind CSS class sorting
+- `npm test` — Node test suite validating static architecture & factual constraints
+- `npm run build` — Production static export into `out/`
+- `npm run verify:export` — Automated QA audit of all exported HTML, links, anchors, metadata, JSON-LD, headings, and disclosures

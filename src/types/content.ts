@@ -248,30 +248,3 @@ export interface FounderProfile {
   readonly experienceTracks: readonly FounderExperienceTrack[];
   readonly selectedProjects: readonly FounderProjectFocus[];
 }
-
-export interface InsightArticle {
-  readonly slug: string;
-  readonly title: string;
-  readonly category: string;
-  readonly publishedAt: string;
-  readonly excerpt: string;
-  readonly readingTimeMinutes: number;
-}
-
-export interface ColorTokenSwatch {
-  readonly name: string;
-  readonly token: string;
-  readonly hex: string;
-  readonly role: string;
-  readonly surfaceClass: string;
-  readonly textClass: string;
-  readonly borderClass?: string;
-}
-
-export interface TypographySample {
-  readonly label: string;
-  readonly token: string;
-  readonly specs: string;
-  readonly sample: string;
-  readonly className: string;
-}
