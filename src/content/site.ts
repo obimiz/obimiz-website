@@ -18,7 +18,11 @@ export const PRIMARY_NAVIGATION: readonly NavigationItem[] = [
     href: '/services/',
     description: 'Software and business technology solutions',
   },
-  { label: 'Our Work', href: '/work/', description: 'Featured platforms and completed projects' },
+  {
+    label: 'Our Work',
+    href: '/projects/',
+    description: 'Products, client projects, and implementations',
+  },
   { label: 'Contact', href: '/contact/', description: 'Start a project enquiry with Obimiz' },
 ];
 

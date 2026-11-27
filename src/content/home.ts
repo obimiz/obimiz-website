@@ -188,6 +188,6 @@ export const FINAL_CTA_CONTENT = {
   },
   secondaryAction: {
     label: 'Explore Our Work',
-    href: '/work/',
+    href: '/projects/',
   },
 } as const;

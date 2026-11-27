@@ -25,17 +25,17 @@ The Obimiz Website & Professional Portfolio is organised into **6 Phases and 12 
 
 ## Phase 4: Portfolio & Case Studies
 
-- **Module 7 — Our Work (Portfolio) Index & Filtering**
-  - Filterable portfolio showcase backed by typed local project entries with status transparency and capability tags.
-- **Module 8 — Project Case Study Detail Pages**
-  - Statically generated detail routes (`generateStaticParams`) for Kibroo, Zeller Resources, Image Grant Technology, and future projects.
+- **Module 7 — Portfolio & Project Showcase**
+  - `/projects` portfolio hub with category filters (`Our Products`, `Client Projects`, `Business Implementations`), reusable project cards, screenshots/galleries, live website links, and static `/projects/[slug]` routing.
+- **Module 8 — Kibroo Product & Customer Case Studies**
+  - Comprehensive Kibroo multi-tenant SaaS case study (`/projects/kibroo`) covering all 10 core capability pillars and five documented customer implementations across Lagos, Abuja, and Onitsha (with explicit reported-staff vs. verified-accounts clarity).
+- **Module 9 — Client Project Case Studies**
+  - Dedicated static case studies for **Zeller Resources Enterprises** (`/projects/zeller-resources` — FirstBank API pending, non-partnership clarity) and **Image Grant Technology** (`/projects/image-grant-technology` — live at `https://imagegranttech.com`).
 
-## Phase 5: Insights & Client Enquiries
+## Phase 5: Contact & Client Enquiries
 
-- **Module 9 — Insights (Local Editorial & Technical Notes)**
-  - Local typed editorial articles with category filtering and statically generated article detail views (when approved editorial content is added).
 - **Module 10 — Contact & Static-Compatible Enquiry Experience**
-  - Accessible, client-validated project enquiry form with static-friendly submission adapter and direct contact channels.
+  - Accessible, client-validated project enquiry experience with static-friendly submission adapters, project scoping inputs, and verified direct contact channels.
 
 ## Phase 6: SEO, Performance & Launch Readiness
 

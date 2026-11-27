@@ -74,6 +74,14 @@ export interface TractionStat {
   readonly badge?: string;
 }
 
+export type ProjectCategory = 'our-products' | 'client-projects' | 'business-implementations';
+
+export interface ProjectScreenshot {
+  readonly src: string;
+  readonly alt: string;
+  readonly caption: string;
+}
+
 export interface FeaturedProject {
   readonly slug: string;
   readonly name: string;
@@ -83,6 +91,7 @@ export interface FeaturedProject {
   readonly summary: string;
   readonly highlights: readonly string[];
   readonly technicalNote?: string;
+  readonly liveUrl?: string;
   readonly imagePath?: string;
   readonly imageAlt?: string;
   readonly featured: boolean;
@@ -102,6 +111,56 @@ export interface KibrooModule {
     | 'tags'
     | 'calendar-clock'
     | 'shield-check';
+}
+
+export interface KibrooCapabilityPillar {
+  readonly id: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly details: readonly string[];
+}
+
+export interface KibrooCustomerImplementation {
+  readonly slug: string;
+  readonly title: string;
+  readonly sector: string;
+  readonly footprintSummary: string;
+  readonly locations?: string;
+  readonly branchesCount?: string;
+  readonly warehouseCount?: string;
+  readonly reportedUsersOrStaff: string;
+  readonly businessChallenges: readonly string[];
+  readonly operationalRequirements: readonly string[];
+  readonly implementedSolutions: readonly string[];
+  readonly verifiedOutcomes: readonly string[];
+}
+
+export interface ProjectCaseStudy {
+  readonly slug: string;
+  readonly name: string;
+  readonly shortCategory: string;
+  readonly category: ProjectCategory;
+  readonly categoryLabel: string;
+  readonly status: string;
+  readonly statusTone: 'default' | 'success' | 'warning';
+  readonly tagline: string;
+  readonly summary: string;
+  readonly liveUrl?: string;
+  readonly liveUrlLabel?: string;
+  readonly coverImagePath?: string;
+  readonly coverImageAlt?: string;
+  readonly screenshots: readonly ProjectScreenshot[];
+  readonly pendingMediaAreas: readonly string[];
+  readonly techStack: readonly string[];
+  readonly techStackNote?: string;
+  readonly keyFacts: readonly { readonly label: string; readonly value: string }[];
+  readonly businessChallenges: readonly string[];
+  readonly operationalRequirements?: readonly string[];
+  readonly solutionOverview: string;
+  readonly implementedFeatures: readonly string[];
+  readonly verifiedOutcomes: readonly string[];
+  readonly importantNotices?: readonly string[];
+  readonly isKibrooFlagship?: boolean;
 }
 
 export interface IndustryItem {

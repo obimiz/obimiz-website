@@ -332,6 +332,6 @@ export const SERVICES_CTA = {
   },
   secondaryAction: {
     label: 'View Featured Work',
-    href: '/work/',
+    href: '/projects/',
   },
 } as const;

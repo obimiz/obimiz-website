@@ -25,7 +25,7 @@ export function FeaturedProjectsSection() {
           />
 
           <Button asChild variant="outline" size="default" className="w-fit shrink-0">
-            <Link href="/work/">
+            <Link href="/projects/">
               View Full Portfolio
               <ArrowRight aria-hidden="true" />
             </Link>
@@ -118,13 +118,19 @@ export function FeaturedProjectsSection() {
                 </CardContent>
               </div>
 
-              {project.technicalNote ? (
-                <CardFooter className="border-border/80 bg-surface-muted/60 border-t py-3.5">
+              <CardFooter className="border-border/80 bg-surface-muted/60 flex flex-col items-start gap-3 border-t py-4">
+                {project.technicalNote ? (
                   <p className="text-muted-foreground text-xs leading-relaxed">
                     {project.technicalNote}
                   </p>
-                </CardFooter>
-              ) : null}
+                ) : null}
+                <Button asChild variant="link" size="sm" className="px-0">
+                  <Link href={`/projects/${project.slug}/`}>
+                    Read Case Study
+                    <ArrowRight aria-hidden="true" />
+                  </Link>
+                </Button>
+              </CardFooter>
             </Card>
           ))}
         </div>

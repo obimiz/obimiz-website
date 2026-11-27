@@ -105,7 +105,7 @@ export function SiteFooter() {
                 size="default"
                 className="w-full sm:w-auto lg:w-full"
               >
-                <Link href="/work/">View Our Work</Link>
+                <Link href="/projects/">View Our Work</Link>
               </Button>
             </div>
           </div>
