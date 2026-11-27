@@ -6,7 +6,6 @@ export const SITE_METADATA = {
   titleTemplate: '%s | Obimiz',
   description:
     'Building Software. Transforming Businesses. Obimiz is a software development and business technology solutions company delivering custom software, SaaS platforms, e-commerce, websites, mobile applications, and business automation.',
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://obimiz.com',
   locale: 'en_US',
 } as const;
 
@@ -32,9 +31,9 @@ export const HEADER_CTA = {
 } as const;
 
 export const FOOTER_SOLUTIONS: readonly NavigationItem[] = [
-  { label: 'Custom Software', href: '/services/' },
-  { label: 'Kibroo Business SaaS', href: '/#kibroo' },
-  { label: 'E-Commerce Platforms', href: '/services/' },
-  { label: 'Corporate Websites', href: '/services/' },
-  { label: 'Business Automation', href: '/services/' },
+  { label: 'Kibroo Business SaaS', href: '/projects/kibroo/' },
+  { label: 'Business Management Systems', href: '/services/#business-management-systems' },
+  { label: 'E-Commerce Solutions', href: '/services/#e-commerce-solutions' },
+  { label: 'Custom Software', href: '/services/#custom-software-development' },
+  { label: 'Automation & API Integration', href: '/services/#business-automation-api-integration' },
 ];

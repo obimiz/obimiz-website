@@ -5,12 +5,14 @@ import { Container, CTABanner, PageHeader, Section } from '@/components/shared';
 import { Button } from '@/components/ui';
 import { PORTFOLIO_HERO } from '@/content';
 import { PortfolioBrowser } from '@/features/projects';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Our Work & Case Studies',
   description:
     'Explore Obimiz products, client projects, and Kibroo business implementations — including Kibroo SaaS, Zeller Resources Enterprises, and Image Grant Technology.',
-};
+  path: '/projects/',
+});
 
 export default function ProjectsPage() {
   return (

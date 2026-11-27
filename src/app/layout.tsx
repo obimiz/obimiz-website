@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import { SiteShell } from '@/components/layout';
+import { JsonLd } from '@/components/shared';
 import { SITE_METADATA } from '@/content';
+import { getVerifiedSiteUrl } from '@/lib/seo';
+import { buildOrganizationJsonLd } from '@/lib/structured-data';
 import './globals.css';
 
 const inter = Inter({
@@ -22,7 +25,10 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+const verifiedSiteUrl = getVerifiedSiteUrl();
+
 export const metadata: Metadata = {
+  ...(verifiedSiteUrl ? { metadataBase: new URL(verifiedSiteUrl) } : {}),
   title: {
     default: SITE_METADATA.title,
     template: SITE_METADATA.titleTemplate,
@@ -30,6 +36,24 @@ export const metadata: Metadata = {
   description: SITE_METADATA.description,
   applicationName: SITE_METADATA.name,
   authors: [{ name: SITE_METADATA.name }],
+  creator: SITE_METADATA.name,
+  publisher: SITE_METADATA.name,
+  openGraph: {
+    type: 'website',
+    locale: SITE_METADATA.locale,
+    siteName: SITE_METADATA.name,
+    title: SITE_METADATA.title,
+    description: SITE_METADATA.description,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: SITE_METADATA.title,
+    description: SITE_METADATA.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export const viewport: Viewport = {
@@ -45,6 +69,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       className={`${inter.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="bg-background text-foreground flex min-h-full flex-col font-sans">
+        <JsonLd data={buildOrganizationJsonLd()} />
         <SiteShell>{children}</SiteShell>
       </body>
     </html>

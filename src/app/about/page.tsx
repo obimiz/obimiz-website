@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Container, CTABanner, PageHeader, Section } from '@/components/shared';
+import { Container, CTABanner, JsonLd, PageHeader, Section } from '@/components/shared';
 import { ABOUT_CTA, ABOUT_HERO } from '@/content';
 import {
   CompanyStorySection,
@@ -7,16 +7,21 @@ import {
   FounderSpotlightSection,
   PhilosophySection,
 } from '@/features/about';
+import { buildPageMetadata } from '@/lib/seo';
+import { buildPersonJsonLd } from '@/lib/structured-data';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'About Obimiz',
   description:
     'Learn about Obimiz — a software development and business technology solutions company founded by Titus Mbanu, delivering Kibroo and custom commercial software.',
-};
+  path: '/about/',
+});
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={buildPersonJsonLd()} />
+
       <PageHeader
         eyebrow={ABOUT_HERO.eyebrow}
         title={ABOUT_HERO.title}

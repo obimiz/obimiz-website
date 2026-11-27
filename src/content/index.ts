@@ -39,3 +39,15 @@ export {
   ENGAGEMENT_APPROACH,
   SERVICES_CTA,
 } from './services';
+export {
+  CONTACT_CONFIG,
+  CONTACT_HERO,
+  ENQUIRY_SERVICE_OPTIONS,
+  ENQUIRY_BUDGET_OPTIONS,
+  ENQUIRY_TIMELINE_OPTIONS,
+  formatEnquiryMessage,
+  buildWhatsAppEnquiryUrl,
+  buildEmailEnquiryUrl,
+  type ContactConfig,
+  type ProjectEnquiryFormValues,
+} from './contact';

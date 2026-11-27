@@ -9,12 +9,14 @@ import {
   IndustrySolutionsSection,
   ServicesCatalogueSection,
 } from '@/features/services';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Services & Industry Solutions',
   description:
     'Explore Obimiz software engineering services — business management systems, SaaS development, e-commerce, custom software, web & mobile apps, automation, maintenance, and consulting.',
-};
+  path: '/services/',
+});
 
 export default function ServicesPage() {
   return (

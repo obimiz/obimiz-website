@@ -5,3 +5,4 @@ export { SectionHeading, type SectionHeadingProps } from './section-heading';
 export { CTABanner, type CTABannerProps, type CTAAction } from './cta-banner';
 export { PageHeader, type PageHeaderProps } from './page-header';
 export { FounderPortrait, type FounderPortraitProps } from './founder-portrait';
+export { JsonLd, type JsonLdProps } from './json-ld';

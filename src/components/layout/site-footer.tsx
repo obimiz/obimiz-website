@@ -33,7 +33,7 @@ export function SiteFooter() {
           </div>
 
           {/* Navigation Column */}
-          <div className="flex flex-col gap-4 lg:col-span-2">
+          <nav aria-label="Company footer navigation" className="flex flex-col gap-4 lg:col-span-2">
             <h2 className="font-mono text-xs font-semibold tracking-wider text-blue-300 uppercase">
               Company
             </h2>
@@ -57,10 +57,13 @@ export function SiteFooter() {
                 </Link>
               </li>
             </ul>
-          </div>
+          </nav>
 
           {/* Solutions Column */}
-          <div className="flex flex-col gap-4 lg:col-span-3">
+          <nav
+            aria-label="Solutions footer navigation"
+            className="flex flex-col gap-4 lg:col-span-3"
+          >
             <h2 className="font-mono text-xs font-semibold tracking-wider text-blue-300 uppercase">
               Solutions
             </h2>
@@ -76,7 +79,7 @@ export function SiteFooter() {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Enquiry Column */}
           <div className="flex flex-col gap-4 lg:col-span-3">

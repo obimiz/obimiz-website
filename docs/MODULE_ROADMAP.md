@@ -32,14 +32,14 @@ The Obimiz Website & Professional Portfolio is organised into **6 Phases and 12 
 - **Module 9 — Client Project Case Studies**
   - Dedicated static case studies for **Zeller Resources Enterprises** (`/projects/zeller-resources` — FirstBank API pending, non-partnership clarity) and **Image Grant Technology** (`/projects/image-grant-technology` — live at `https://imagegranttech.com`).
 
-## Phase 5: Contact & Client Enquiries
+## Phase 5: Contact, SEO, Accessibility & Performance
 
-- **Module 10 — Contact & Static-Compatible Enquiry Experience**
-  - Accessible, client-validated project enquiry experience with static-friendly submission adapters, project scoping inputs, and verified direct contact channels.
+- **Module 10 — Contact & Lead Generation**
+  - `/contact` page featuring centralised typed contact configuration (WhatsApp, email, click-to-call, GitHub, LinkedIn), validated accessible project enquiry builder, and properly encoded WhatsApp & Email dispatch without simulated storage.
+- **Module 11 — SEO, Accessibility & Performance**
+  - Unique titles/descriptions, canonical URLs, Open Graph & Twitter metadata, static `sitemap.xml`, `robots.txt`, web app manifest, Obimiz SVG brand icon, JSON-LD (`Organization`, `Person`, `SoftwareApplication`/`CreativeWork`), semantic landmarks, WCAG 2.2 AA accessibility audit, and broken-link verification.
 
-## Phase 6: SEO, Performance & Launch Readiness
+## Phase 6: Final QA & Deployment Readiness
 
-- **Module 11 — SEO Metadata, Structured Data & Accessibility Audit**
-  - Per-page metadata, Open Graph/Twitter cards, JSON-LD structured data, static sitemap/robots, and WCAG AA accessibility verification.
-- **Module 12 — Performance Optimisation, QA & Static Deployment**
-  - Bundle and asset review, cross-device responsive QA, static export verification, and production deployment guide.
+- **Module 12 — Final Quality Assurance, Asset Integration & Static Deployment**
+  - Final integration of approved brand/founder/project media and verified domain/contact environment settings, cross-device QA, and static hosting deployment guide.
