@@ -5,6 +5,7 @@ export interface SectionHeadingProps {
   eyebrow?: string;
   title: string;
   description?: string;
+  headingId?: string;
   as?: 'h1' | 'h2' | 'h3';
   align?: 'left' | 'center';
   tone?: 'default' | 'inverse';
@@ -15,6 +16,7 @@ export function SectionHeading({
   eyebrow,
   title,
   description,
+  headingId,
   as: HeadingTag = 'h2',
   align = 'left',
   tone = 'default',
@@ -45,6 +47,7 @@ export function SectionHeading({
       ) : null}
 
       <HeadingTag
+        id={headingId}
         className={cn(
           'font-display text-balance',
           headingSizeClass,

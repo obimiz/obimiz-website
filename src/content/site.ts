@@ -2,29 +2,35 @@ import type { NavigationItem } from '@/types/content';
 
 export const SITE_METADATA = {
   name: 'Obimiz',
-  title: 'Obimiz — Software Engineering & Digital Product Studio',
+  title: 'Obimiz — We Build Software That Moves Businesses Forward',
   titleTemplate: '%s | Obimiz',
   description:
-    'Obimiz builds custom software, SaaS platforms, websites, mobile applications, e-commerce systems, and business automation solutions.',
+    'Building Software. Transforming Businesses. Obimiz is a software development and business technology solutions company delivering custom software, SaaS platforms, e-commerce, websites, mobile applications, and business automation.',
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://obimiz.com',
   locale: 'en_US',
 } as const;
 
-export const PLANNED_NAVIGATION: readonly NavigationItem[] = [
-  { label: 'Home', href: '/', description: 'Overview and capabilities', phase: 2 },
-  { label: 'About', href: '/about/', description: 'Company mission and studio ethos', phase: 2 },
+export const PRIMARY_NAVIGATION: readonly NavigationItem[] = [
+  { label: 'Home', href: '/', description: 'Company overview and flagship solutions' },
+  { label: 'About', href: '/about/', description: 'Our company, focus, and engineering ethos' },
   {
     label: 'Services',
     href: '/services/',
-    description: 'Engineering capabilities and delivery',
-    phase: 3,
+    description: 'Software and business technology solutions',
   },
-  {
-    label: 'Our Work',
-    href: '/work/',
-    description: 'Case studies and founder portfolio',
-    phase: 4,
-  },
-  { label: 'Insights', href: '/insights/', description: 'Technical articles and notes', phase: 5 },
-  { label: 'Contact', href: '/contact/', description: 'Project enquiries and channels', phase: 5 },
+  { label: 'Our Work', href: '/work/', description: 'Featured platforms and completed projects' },
+  { label: 'Contact', href: '/contact/', description: 'Start a project enquiry with Obimiz' },
+];
+
+export const HEADER_CTA = {
+  label: 'Start a Project',
+  href: '/contact/',
+} as const;
+
+export const FOOTER_SOLUTIONS: readonly NavigationItem[] = [
+  { label: 'Custom Software', href: '/services/' },
+  { label: 'Kibroo Business SaaS', href: '/#kibroo' },
+  { label: 'E-Commerce Platforms', href: '/services/' },
+  { label: 'Corporate Websites', href: '/services/' },
+  { label: 'Business Automation', href: '/services/' },
 ];

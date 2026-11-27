@@ -9,33 +9,33 @@ The Obimiz Website & Professional Portfolio is organised into **6 Phases and 12 
 - **Module 2 — Branding & Design System**
   - Establish the Obimiz blue/white/navy/neutral visual identity, typography, colour tokens, spacing, shadows, responsive breakpoints, shadcn/ui + Lucide React configuration, and reusable brand/UI components with accessible interaction states.
 
-## Phase 2: Global Layout & Core Company Pages
+## Phase 2: Global Layout & Homepage
 
-- **Module 3 — Global Layout, Navigation & Brand Shell**
-  - Responsive header, mobile navigation drawer, footer, skip-to-content link, active route states, and consistent page shell.
-- **Module 4 — Home & About Pages**
-  - Company home page (hero, capabilities overview, featured work preview, engineering principles, CTA) and About page (company mission, approach, and studio overview).
+- **Module 3 — Global Layout & Navigation**
+  - Responsive header and footer, desktop navigation and accessible mobile menu (`Home`, `About`, `Services`, `Our Work`, `Contact`), prominent project enquiry CTAs, shared page containers, active navigation states, and custom 404 page.
+- **Module 4 — Homepage Development**
+  - Flagship company homepage positioning Obimiz as a software development and business technology solutions company, including hero, verified traction statistics (distinguishing reported staff from verified accounts), Obimiz intro, core services, featured projects (Kibroo, Zeller Resources, Image Grant Technology), Kibroo product showcase, industries served, differentiators, development process, conditional testimonials, and final CTA.
 
-## Phase 3: Services & Engineering Capabilities
+## Phase 3: Company Profile & Services
 
-- **Module 5 — Services Overview & Solution Pillars**
-  - Detailed presentation of core offerings (custom software, SaaS platforms, websites, mobile apps, e-commerce, and business automation).
-- **Module 6 — Delivery Process, Technology Stack & FAQ**
-  - Transparent engineering workflow, technology capabilities, engagement models, and interactive FAQ sections.
+- **Module 5 — About Page & Integrated Founder Portfolio**
+  - Company story, mission, engineering standards, and integrated founder profile showcase.
+- **Module 6 — Services & Delivery Capabilities Page**
+  - Detailed breakdown of software development, SaaS, websites, mobile applications, e-commerce, business automation, technology stack, and engagement models.
 
-## Phase 4: Portfolio & Founder Profile
+## Phase 4: Portfolio & Case Studies
 
 - **Module 7 — Our Work (Portfolio) Index & Filtering**
-  - Filterable portfolio grid backed by typed local project entries with category filters and structured summaries.
-- **Module 8 — Case Study Detail Pages & Integrated Founder Portfolio**
-  - Statically generated case study detail routes (`generateStaticParams`) and dedicated founder profile showcase.
+  - Filterable portfolio showcase backed by typed local project entries with status transparency and capability tags.
+- **Module 8 — Project Case Study Detail Pages**
+  - Statically generated detail routes (`generateStaticParams`) for Kibroo, Zeller Resources, Image Grant Technology, and future projects.
 
 ## Phase 5: Insights & Client Enquiries
 
-- **Module 9 — Insights (Local Editorial & Articles)**
-  - Local typed editorial articles with category filtering and statically generated article detail views.
+- **Module 9 — Insights (Local Editorial & Technical Notes)**
+  - Local typed editorial articles with category filtering and statically generated article detail views (when approved editorial content is added).
 - **Module 10 — Contact & Static-Compatible Enquiry Experience**
-  - Accessible, client-validated project enquiry form with static-friendly submission adapter (mailto/external endpoint ready) and direct contact channels.
+  - Accessible, client-validated project enquiry form with static-friendly submission adapter and direct contact channels.
 
 ## Phase 6: SEO, Performance & Launch Readiness
 

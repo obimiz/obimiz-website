@@ -1,3 +1,8 @@
-# Obimiz Brand Assets
+# Obimiz Brand & Project Assets
 
-Store source brand files here, and place web-ready approved logo files in `public/brand/` (for example `public/brand/obimiz-logo.svg`). Once added, set `approvedLogoPath` in `src/content/brand.ts` so `BrandLogo` renders the approved logo automatically.
+Store approved source assets here, and place web-ready public files under `public/`:
+
+- **Brand logo**: `public/brand/obimiz-logo.svg` (or PNG) -> set `approvedLogoPath` in `src/content/brand.ts`.
+- **Project imagery**: `public/projects/kibroo.png`, `public/projects/zeller-resources.png`, `public/projects/image-grant-technology.png` -> set `imagePath` on each entry in `src/content/projects.ts`.
+
+Components fall back cleanly to brand-consistent architectural placeholders until approved media files are provided.

@@ -1,0 +1,11 @@
+export { HeroSection } from './hero-section';
+export { TractionSection } from './traction-section';
+export { AboutIntroSection } from './about-intro-section';
+export { ServicesSection } from './services-section';
+export { FeaturedProjectsSection } from './featured-projects-section';
+export { KibrooShowcaseSection } from './kibroo-showcase-section';
+export { IndustriesSection } from './industries-section';
+export { WhyObimizSection } from './why-obimiz-section';
+export { ProcessSection } from './process-section';
+export { TestimonialsSection } from './testimonials-section';
+export { FinalCTASection } from './final-cta-section';

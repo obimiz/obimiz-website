@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import { SiteShell } from '@/components/layout';
 import { SITE_METADATA } from '@/content';
 import './globals.css';
 
@@ -44,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       className={`${inter.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="bg-background text-foreground flex min-h-full flex-col font-sans">
-        {children}
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );
