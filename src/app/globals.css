@@ -5,10 +5,12 @@
   --brand-blue: #1d4ed8;
   --brand-blue-dark: #1e40af;
   --brand-blue-bright: #2563eb;
+  --brand-blue-electric: #3b82f6;
   --brand-blue-soft: #eff6ff;
   --brand-blue-border: #bfdbfe;
 
   /* Supporting Navy */
+  --brand-navy-deep: #071226;
   --brand-navy: #0b1b36;
   --brand-navy-surface: #11254a;
   --brand-navy-elevated: #16305e;
@@ -37,7 +39,7 @@
 
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --success: #059669;
+  --success: #047857;
   --success-soft: #ecfdf5;
   --warning: #b45309;
   --warning-soft: #fffbeb;
@@ -48,14 +50,14 @@
   --ring: #2563eb;
 
   /* Radius Scale */
-  --radius: 0.625rem;
+  --radius: 0.75rem;
 
   /* Elevation Shadows */
   --shadow-xs: 0 1px 2px 0 rgb(11 27 54 / 0.05);
-  --shadow-sm: 0 1px 3px 0 rgb(11 27 54 / 0.06), 0 1px 2px -1px rgb(11 27 54 / 0.04);
-  --shadow-md: 0 8px 20px -6px rgb(11 27 54 / 0.08), 0 2px 6px -2px rgb(11 27 54 / 0.04);
-  --shadow-lg: 0 18px 36px -10px rgb(11 27 54 / 0.12), 0 4px 12px -4px rgb(11 27 54 / 0.05);
-  --shadow-brand: 0 10px 24px -8px rgb(29 78 216 / 0.32);
+  --shadow-sm: 0 2px 6px -1px rgb(11 27 54 / 0.06), 0 1px 2px -1px rgb(11 27 54 / 0.04);
+  --shadow-md: 0 12px 28px -8px rgb(11 27 54 / 0.1), 0 4px 10px -4px rgb(11 27 54 / 0.05);
+  --shadow-lg: 0 24px 48px -12px rgb(11 27 54 / 0.16), 0 8px 18px -6px rgb(11 27 54 / 0.06);
+  --shadow-brand: 0 12px 28px -8px rgb(29 78 216 / 0.36);
 
   /* Motion */
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
@@ -71,9 +73,11 @@
   --color-brand-blue: var(--brand-blue);
   --color-brand-blue-dark: var(--brand-blue-dark);
   --color-brand-blue-bright: var(--brand-blue-bright);
+  --color-brand-blue-electric: var(--brand-blue-electric);
   --color-brand-blue-soft: var(--brand-blue-soft);
   --color-brand-blue-border: var(--brand-blue-border);
 
+  --color-brand-navy-deep: var(--brand-navy-deep);
   --color-brand-navy: var(--brand-navy);
   --color-brand-navy-surface: var(--brand-navy-surface);
   --color-brand-navy-elevated: var(--brand-navy-elevated);
@@ -142,6 +146,7 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
   }
 
   h1,
@@ -151,7 +156,7 @@
   h5,
   h6 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 
   :focus-visible {
@@ -165,7 +170,50 @@
   }
 }
 
-/* Subtle Architectural Patterns & Restrained Motion */
+/* Contemporary 2026 Ambient Surfaces & Refined Grids */
+.bg-hero-mesh {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(62% 54% at 80% 10%, rgb(37 99 235 / 0.085) 0%, transparent 72%),
+    radial-gradient(48% 46% at 14% 18%, rgb(56 189 248 / 0.07) 0%, transparent 70%),
+    radial-gradient(40% 35% at 50% 100%, rgb(29 78 216 / 0.04) 0%, transparent 75%);
+}
+
+.bg-navy-mesh {
+  background-color: #071226;
+  background-image:
+    radial-gradient(58% 58% at 82% 8%, rgb(37 99 235 / 0.24) 0%, transparent 72%),
+    radial-gradient(46% 48% at 12% 88%, rgb(56 189 248 / 0.14) 0%, transparent 70%),
+    linear-gradient(180deg, #071226 0%, #0b1b36 100%);
+}
+
+.bg-line-grid-light {
+  background-image:
+    linear-gradient(to right, rgb(11 27 54 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(11 27 54 / 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 78% at 50% 35%, #000 45%, transparent 100%);
+}
+
+.bg-line-grid-navy {
+  background-image:
+    linear-gradient(to right, rgb(148 163 184 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 163 184 / 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 88% 80% at 50% 40%, #000 40%, transparent 100%);
+}
+
+.bg-dot-grid-navy {
+  background-image: radial-gradient(rgb(148 163 184 / 0.2) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 82% 76% at 50% 42%, #000 35%, transparent 100%);
+}
+
+.section-divider-glow {
+  background: linear-gradient(90deg, transparent 0%, rgb(59 130 246 / 0.35) 50%, transparent 100%);
+}
+
+/* Restrained Motion Keyframes */
 @keyframes obimiz-fade-up {
   from {
     opacity: 0;
@@ -186,26 +234,77 @@
   }
 }
 
+@keyframes obimiz-mesh-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(1.5%, -1.5%, 0) scale(1.04);
+  }
+}
+
+@keyframes obimiz-float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes obimiz-border-sheen {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
 .animate-fade-up {
   animation: obimiz-fade-up 0.45s var(--ease-standard) both;
 }
 
 .animate-fade-in {
-  animation: obimiz-fade-in 0.35s var(--ease-standard) both;
+  animation: obimiz-fade-in 0.3s var(--ease-standard) both;
 }
 
-.surface-grid-light {
-  background-image:
-    linear-gradient(to right, rgb(15 23 42 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(15 23 42 / 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
+.animate-mesh-drift {
+  animation: obimiz-mesh-drift 18s ease-in-out infinite;
 }
 
-.surface-grid-navy {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
+.animate-float-slow {
+  animation: obimiz-float-slow 7s ease-in-out infinite;
+}
+
+.animated-border-glow {
+  background: linear-gradient(
+    120deg,
+    rgb(59 130 246 / 0.42),
+    rgb(30 58 110 / 0.35),
+    rgb(56 189 248 / 0.45),
+    rgb(30 58 110 / 0.35)
+  );
+  background-size: 260% 260%;
+  animation: obimiz-border-sheen 9s ease-in-out infinite;
+}
+
+/* Interactive Card Micro-elevation */
+.card-interactive-premium {
+  transition:
+    transform 260ms var(--ease-standard),
+    border-color 240ms ease,
+    box-shadow 260ms var(--ease-standard);
+}
+
+.card-interactive-premium:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -214,7 +313,14 @@
   }
 
   .animate-fade-up,
-  .animate-fade-in {
+  .animate-fade-in,
+  .animate-mesh-drift,
+  .animate-float-slow,
+  .animated-border-glow {
     animation: none;
+  }
+
+  .card-interactive-premium:hover {
+    transform: none;
   }
 }

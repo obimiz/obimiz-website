@@ -6,12 +6,15 @@ const OUT_DIR = path.resolve('out');
 const EXPECTED_FILES = [
   'index.html',
   'about/index.html',
+  'titus-obinna-mbanu/index.html',
   'titus-mbanu/index.html',
   'services/index.html',
   'projects/index.html',
   'projects/kibroo/index.html',
   'projects/zeller-resources/index.html',
   'projects/image-grant-technology/index.html',
+  'projects/eye-clinic-management-system/index.html',
+  'projects/clinic-management-system/index.html',
   'projects/kibroo-cosmetics-business/index.html',
   'projects/kibroo-security-surveillance/index.html',
   'projects/kibroo-kiddies-superstore/index.html',
@@ -22,7 +25,15 @@ const EXPECTED_FILES = [
   '404/index.html',
   'sitemap.xml',
   'robots.txt',
-  'icon.svg',
+  'icon.png',
+  'apple-icon.png',
+  'brand/obimiz-logo.png',
+  'brand/obimiz-logo-light.png',
+  'og-obimiz.png',
+  'founder/titus-obinna-mbanu.jpg',
+  'Kibroo-landingpage.jpg',
+  'Zeller-resources.jpg',
+  'imagegranttech.jpg',
   'manifest.webmanifest',
   '_headers',
 ];
@@ -31,7 +42,17 @@ const FORBIDDEN_PATTERNS = [
   { label: 'Starter template title', regex: /Create Next App/i },
   { label: 'Lorem ipsum placeholder', regex: /lorem ipsum/i },
   { label: 'Fabricated email address', regex: /hello@obimiz\.com/i },
+  { label: 'Outdated founder name without Obinna', regex: /\bTitus Mbanu\b/ },
   { label: 'Database connection string', regex: /DATABASE_URL|postgresql:\/\//i },
+  { label: 'Private Kibroo repository leak', regex: /business-mangt-sys/i },
+  {
+    label: 'Private Zeller GitHub repo leak',
+    regex: /github\.com\/obimiz\/zeller-resources-electronics-commerce/i,
+  },
+  {
+    label: 'Private Clinic GitHub repo leak',
+    regex: /github\.com\/obimiz\/clinic-management-system/i,
+  },
 ];
 
 function walkHtml(dir, list = []) {
@@ -67,6 +88,23 @@ for (const forbiddenDir of ['api', 'server']) {
   }
 }
 
+// 3. Verify sitemap.xml contains strictly absolute URLs (or empty urlset when domain is unset)
+const sitemapPath = path.join(OUT_DIR, 'sitemap.xml');
+if (fs.existsSync(sitemapPath)) {
+  const sitemapXml = fs.readFileSync(sitemapPath, 'utf8');
+  const locMatches = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  for (const loc of locMatches) {
+    if (!loc.startsWith('https://') && !loc.startsWith('http://')) {
+      failures.push(`sitemap.xml contains invalid non-absolute <loc> URL: ${loc}`);
+    }
+  }
+  if (process.env.NEXT_PUBLIC_SITE_URL?.trim() && locMatches.length < 16) {
+    failures.push(
+      `sitemap.xml expected at least 16 absolute URLs when NEXT_PUBLIC_SITE_URL is set, found ${locMatches.length}`,
+    );
+  }
+}
+
 const htmlFiles = walkHtml(OUT_DIR).filter((file) => !file.includes('_not-found'));
 const seenTitles = new Map();
 let internalLinksChecked = 0;
@@ -76,6 +114,7 @@ let jsonLdChecked = 0;
 for (const file of htmlFiles) {
   const rel = path.relative(OUT_DIR, file);
   const is404 = rel === '404.html' || rel === '404/index.html';
+  const isLegacyRedirect = rel === 'titus-mbanu/index.html';
   const html = fs.readFileSync(file, 'utf8');
 
   // Accessibility landmarks & language
@@ -109,11 +148,14 @@ for (const file of htmlFiles) {
   const descMatch = html.match(/<meta name="description" content="([^"]+)"/);
   const canonicalMatch = html.match(/<link rel="canonical" href="([^"]+)"/);
   const ogTitleMatch = html.match(/<meta property="og:title" content="([^"]+)"/);
+  const ogImageMatch = html.match(/<meta property="og:image" content="([^"]+)"/);
   const twitterCardMatch = html.match(/<meta name="twitter:card" content="([^"]+)"/);
+  const twitterImageMatch = html.match(/<meta name="twitter:image" content="([^"]+)"/);
+  const appleIconMatch = html.match(/<link rel="apple-touch-icon"/);
 
   if (!titleMatch) {
     failures.push(`${rel}: missing <title>`);
-  } else if (!is404) {
+  } else if (!is404 && !isLegacyRedirect) {
     if (seenTitles.has(titleMatch[1])) {
       failures.push(
         `${rel}: duplicate <title> "${titleMatch[1]}" also used on ${seenTitles.get(titleMatch[1])}`,
@@ -127,11 +169,20 @@ for (const file of htmlFiles) {
   if (!is404 && !canonicalMatch) {
     failures.push(`${rel}: missing canonical link`);
   }
-  if (!is404 && !ogTitleMatch) {
+  if (!is404 && !isLegacyRedirect && !ogTitleMatch) {
     failures.push(`${rel}: missing Open Graph og:title`);
   }
-  if (!is404 && !twitterCardMatch) {
+  if (!is404 && !isLegacyRedirect && !ogImageMatch) {
+    failures.push(`${rel}: missing Open Graph og:image`);
+  }
+  if (!is404 && !isLegacyRedirect && !twitterCardMatch) {
     failures.push(`${rel}: missing Twitter card metadata`);
+  }
+  if (!is404 && !isLegacyRedirect && !twitterImageMatch) {
+    failures.push(`${rel}: missing Twitter image metadata`);
+  }
+  if (!appleIconMatch) {
+    failures.push(`${rel}: missing apple-touch-icon link`);
   }
 
   // JSON-LD validation
@@ -158,7 +209,7 @@ for (const file of htmlFiles) {
     }
   }
 
-  // Forbidden content check
+  // Forbidden content & private repo leak checks
   for (const rule of FORBIDDEN_PATTERNS) {
     if (rule.regex.test(html)) {
       failures.push(`${rel}: matched forbidden pattern (${rule.label})`);
@@ -219,47 +270,109 @@ for (const file of htmlFiles) {
   }
 }
 
-// 3. Domain & content integrity assertions
+// 4. Domain & content integrity assertions
 const contentAssertions = [
   {
     file: 'index.html',
     snippets: [
-      'We Build Software That Moves Businesses Forward.',
-      'Building Software. Transforming Businesses.',
-      'not represented as verified active individual software accounts',
+      'Software Built for',
+      'Business Growth.',
+      'Start a Project',
+      'Explore Our Work',
+      '4 Years',
+      '5 Businesses',
+      '9+ Branches',
+      '3 Cities',
+      'Custom Software Development',
+      'SaaS Development',
+      'Website Development',
+      'Mobile Applications',
+      'E-Commerce Solutions',
+      'Business Automation',
       'Kibroo',
-      'Zeller Resources',
+      'Zeller Resources Enterprises',
       'Image Grant Technology',
+      '/Kibroo-landingpage.jpg',
+      '/Zeller-resources.jpg',
+      '/imagegranttech.jpg',
+      'Have a project in mind?',
+      '/brand/obimiz-logo.png',
+      '/brand/obimiz-logo-light.png',
+      'Titus Obinna Mbanu',
+      '/founder/titus-obinna-mbanu.jpg',
+      'founder@kibroo.com',
+      '+2347030616144',
     ],
   },
   {
     file: 'about/index.html',
-    snippets: ['Titus Mbanu', 'Obimiz'],
+    snippets: [
+      'Titus Obinna Mbanu',
+      'Founder &amp; Software Engineer, Obimiz',
+      '4 years in software development and engineering',
+      'B.Sc. in Communication Technology',
+      'National Open University of Nigeria',
+      'Certificate in Software Engineering',
+      'ALX Africa',
+      '/founder/titus-obinna-mbanu.jpg',
+      '/titus-obinna-mbanu/',
+    ],
+  },
+  {
+    file: 'titus-obinna-mbanu/index.html',
+    snippets: [
+      'Titus Obinna Mbanu',
+      'Founder &amp; Software Engineer, Obimiz',
+      '4 years in software development and engineering',
+      'B.Sc. in Communication Technology',
+      'National Open University of Nigeria',
+      'Certificate in Software Engineering',
+      'ALX Africa',
+      '/founder/titus-obinna-mbanu.jpg',
+      'https://www.linkedin.com/in/obinna-mbanu',
+      'https://github.com/obimiz',
+      'founder@kibroo.com',
+    ],
   },
   {
     file: 'titus-mbanu/index.html',
-    snippets: ['Titus Mbanu', 'SaaS Architecture', 'Database Design'],
+    snippets: ['http-equiv="refresh"', '/titus-obinna-mbanu/', 'Titus Obinna Mbanu'],
   },
   {
     file: 'services/index.html',
     snippets: [
-      'Business Management Systems',
-      'SaaS Product Development',
-      'E-commerce Solutions',
       'Custom Software Development',
-      'Web &amp; Mobile Application Development',
-      'Business Automation &amp; API Integration',
-      'Software Maintenance &amp; Support',
-      'Technology Consulting',
-      'Supermarkets',
-      'Cosmetics',
-      'Hospitality',
-      'Distribution',
+      'SaaS Development',
+      'Website Development',
+      'Mobile Applications',
+      'E-Commerce Solutions',
+      'Business Automation',
+      'Discovery',
+      'Design',
+      'Development',
+      'Launch &amp; Support',
+      'healthcare',
+    ],
+  },
+  {
+    file: 'projects/index.html',
+    snippets: [
+      'Live Proprietary Products',
+      'Completed Client Projects',
+      'Products in Development',
+      'Business Implementation Case Studies',
+      'Eye Clinic Management System',
+      'Clinic Management System',
     ],
   },
   {
     file: 'projects/kibroo/index.html',
     snippets: [
+      'https://kibroo.com',
+      'https://app.kibroo.com',
+      'expanding ERP-style capabilities',
+      'Payroll Management',
+      'Staff Wallet Management',
       'Multi-Branch Cosmetics Business',
       'Security &amp; Surveillance Equipment Business',
       'Kiddies Superstore',
@@ -271,17 +384,51 @@ const contentAssertions = [
   {
     file: 'projects/zeller-resources/index.html',
     snippets: [
+      'https://zeller-resources-electronics-commerce.onrender.com/',
       'FirstBank API integration remains pending',
       'direct partnership between Obimiz and FirstBank',
     ],
   },
   {
     file: 'projects/image-grant-technology/index.html',
-    snippets: ['https://imagegranttech.com', 'LED screen', 'digital bell'],
+    snippets: ['https://imagegranttech.com/', 'LED screen', 'digital bell'],
+  },
+  {
+    file: 'projects/eye-clinic-management-system/index.html',
+    snippets: [
+      'https://github.com/obimiz/eye-clinic-system-',
+      '~80% (Founder-reported estimate)',
+      'In Development',
+      'no existing healthcare customers are claimed',
+    ],
+  },
+  {
+    file: 'projects/clinic-management-system/index.html',
+    snippets: [
+      '40–50% (Founder-reported estimate)',
+      'In Development',
+      'Proprietary source code maintained privately by Obimiz.',
+      'no existing healthcare customers are claimed',
+    ],
   },
   {
     file: 'contact/index.html',
-    snippets: ['Send via WhatsApp', 'Send via Email', 'does not store form submissions'],
+    snippets: [
+      'Let&#x27;s Build Something Great Together',
+      'What Happens Next?',
+      'Initial Consultation',
+      'Solution &amp; Proposal',
+      'Project Kickoff',
+      'founder@kibroo.com',
+      '+2347030616144',
+      'https://wa.me/2347030616144',
+      'https://www.linkedin.com/in/obinna-mbanu',
+      'https://github.com/obimiz',
+      'Send via WhatsApp',
+      'Send via Email',
+      'Preview your enquiry',
+      'Your enquiry will open in WhatsApp or your email application for you to review and send.',
+    ],
   },
 ];
 
@@ -310,4 +457,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log('ALL STATIC EXPORT, SEO, ACCESSIBILITY & CONTENT CHECKS PASSED (0 issues).');
+console.log('ALL STATIC EXPORT, SEO, ACCESSIBILITY, PRIVACY & CONTENT CHECKS PASSED (0 issues).');

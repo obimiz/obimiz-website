@@ -9,25 +9,33 @@ export interface FounderPortraitProps {
 }
 
 export function FounderPortrait({ size = 'md', className }: FounderPortraitProps) {
-  const heightClass = size === 'lg' ? 'min-h-80 sm:min-h-96' : 'min-h-72';
+  const containerClass =
+    size === 'lg'
+      ? 'mx-auto w-full max-w-md aspect-[10/11.3]'
+      : 'mx-auto w-full max-w-sm aspect-[10/11.3]';
 
   if (FOUNDER_PROFILE.photoPath) {
     return (
-      <div
+      <figure
         className={cn(
           'border-border bg-surface-muted relative overflow-hidden rounded-2xl border shadow-md',
-          heightClass,
+          containerClass,
           className,
         )}
       >
         <Image
           src={FOUNDER_PROFILE.photoPath}
           alt={FOUNDER_PROFILE.photoAlt}
-          fill
-          className="object-cover object-top"
+          width={800}
+          height={907}
+          sizes="(max-width: 768px) 90vw, (max-width: 1024px) 420px, 380px"
+          className="h-full w-full object-cover object-top"
           priority={size === 'lg'}
         />
-      </div>
+        <figcaption className="sr-only">
+          {FOUNDER_PROFILE.name}, {FOUNDER_PROFILE.role}
+        </figcaption>
+      </figure>
     );
   }
 
@@ -35,7 +43,7 @@ export function FounderPortrait({ size = 'md', className }: FounderPortraitProps
     <div
       className={cn(
         'surface-grid-navy border-brand-navy-border bg-brand-navy relative flex flex-col justify-between overflow-hidden rounded-2xl border p-6 text-white shadow-lg sm:p-8',
-        heightClass,
+        size === 'lg' ? 'min-h-80 sm:min-h-96' : 'min-h-72',
         className,
       )}
     >
@@ -57,7 +65,7 @@ export function FounderPortrait({ size = 'md', className }: FounderPortraitProps
       </div>
 
       <div className="text-brand-navy-muted rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-center text-xs">
-        Approved founder portrait pending upload
+        Founder portrait
       </div>
     </div>
   );

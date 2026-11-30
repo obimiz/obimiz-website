@@ -5,9 +5,9 @@ import { ContactChannels, ProjectEnquiryForm } from '@/features/contact';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Contact & Project Enquiries',
+  title: 'Contact',
   description:
-    'Start a software project enquiry with Obimiz. Prepare and send a structured brief via WhatsApp or email for custom software, Kibroo SaaS, e-commerce, or business web platforms.',
+    'Start a software project enquiry with Obimiz via WhatsApp, email, or telephone for custom software, Kibroo SaaS, e-commerce, or websites.',
   path: '/contact/',
 });
 
@@ -26,7 +26,7 @@ export default function ContactPage() {
             <div className="lg:col-span-7">
               <ProjectEnquiryForm />
             </div>
-            <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-24 lg:col-span-5">
               <ContactChannels />
             </div>
           </div>

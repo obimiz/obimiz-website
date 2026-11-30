@@ -1,139 +1,219 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Check, Layers3 } from 'lucide-react';
-import { Container, Section, SectionHeading } from '@/components/shared';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import {
-  Badge,
-  Button,
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui';
-import { FEATURED_PROJECTS } from '@/content';
+  Container,
+  ProjectVisualStage,
+  Reveal,
+  Section,
+  SectionHeading,
+  StaggerGroup,
+  StaggerItem,
+  type ProjectVisualTheme,
+} from '@/components/shared';
+import { Button } from '@/components/ui';
+import { getProjectBySlug } from '@/content';
+
+const CLIENT_SPOTLIGHTS: readonly {
+  slug: string;
+  name: string;
+  category: string;
+  hostLabel: string;
+  statusLabel: string;
+  statusTone: 'success' | 'warning' | 'default';
+  theme: ProjectVisualTheme;
+  summary: string;
+}[] = [
+  {
+    slug: 'zeller-resources',
+    name: 'Zeller Resources Enterprises',
+    category: 'E-Commerce Platform',
+    hostLabel: 'zeller-resources-electronics-commerce.onrender.com',
+    statusLabel: 'Development Completed',
+    statusTone: 'warning',
+    theme: 'zeller',
+    summary:
+      'Electronics e-commerce platform built with structured catalogues and a dedicated asset-acquisition financing workflow.',
+  },
+  {
+    slug: 'image-grant-technology',
+    name: 'Image Grant Technology',
+    category: 'Commercial Corporate Website',
+    hostLabel: 'imagegranttech.com',
+    statusLabel: 'Completed & Live',
+    statusTone: 'success',
+    theme: 'image-grant',
+    summary:
+      'Product showcase, installation portfolio, and B2B quotation platform for commercial LED screen and digital bell systems.',
+  },
+];
 
 export function FeaturedProjectsSection() {
+  const kibroo = getProjectBySlug('kibroo');
+  const kibrooImage = kibroo?.coverImagePath ?? kibroo?.screenshots[0]?.src;
+
   return (
-    <Section id="featured-work" surface="white" spacing="md" bordered="bottom">
-      <Container className="flex flex-col gap-10">
-        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+    <Section
+      id="featured-work"
+      surface="muted"
+      spacing="md"
+      bordered="bottom"
+      aria-labelledby="featured-work-heading"
+    >
+      <Container className="flex flex-col gap-9">
+        <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <SectionHeading
-            eyebrow="Featured Projects"
-            title="Selected platforms built for real commercial use"
-            description="A transparent look at our flagship SaaS product and completed client platforms — including exact delivery status and integration notes."
+            headingId="featured-work-heading"
+            eyebrow="Selected Work"
+            title="Software delivered for real commercial use"
           />
 
-          <Button asChild variant="outline" size="default" className="w-fit shrink-0">
-            <Link href="/projects/">
-              View Full Portfolio
-              <ArrowRight aria-hidden="true" />
-            </Link>
-          </Button>
-        </div>
+          <Link
+            href="/projects/"
+            className="group text-brand-blue hover:text-brand-blue-dark inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold transition-colors"
+          >
+            View All Work
+            <ArrowRight
+              className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </Link>
+        </Reveal>
 
-        <div className="grid gap-6 lg:grid-cols-3">
-          {FEATURED_PROJECTS.map((project) => (
-            <Card
-              key={project.slug}
-              variant="interactive"
-              className="h-full justify-between overflow-hidden"
-            >
-              <div>
-                {/* Genuine Project Image Slot or Clean Architectural Visual Header */}
-                <div className="border-border bg-surface-muted relative flex h-44 flex-col justify-between border-b p-5">
-                  {project.imagePath ? (
-                    <Image
-                      src={project.imagePath}
-                      alt={project.imageAlt ?? project.name}
-                      fill
-                      className="object-cover"
-                    />
-                  ) : (
-                    <>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="border-brand-blue-border text-brand-blue inline-flex size-9 items-center justify-center rounded-lg border bg-white shadow-xs">
-                          <Layers3 className="size-4.5" aria-hidden="true" />
-                        </span>
-                        <Badge
-                          variant={
-                            project.statusTone === 'success'
-                              ? 'success'
-                              : project.statusTone === 'warning'
-                                ? 'warning'
-                                : 'soft'
-                          }
-                        >
-                          {project.status}
-                        </Badge>
-                      </div>
+        {/* Flagship Visual Spotlight: Kibroo */}
+        <Reveal>
+          <article className="group card-interactive-premium border-border hover:border-brand-blue/35 grid overflow-hidden rounded-2xl border bg-white lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <ProjectVisualStage
+                imageSrc={kibrooImage}
+                imageAlt={
+                  kibroo?.coverImageAlt ??
+                  'Kibroo integrated business management platform landing page'
+                }
+                hostLabel="app.kibroo.com"
+                categoryLabel="Kibroo · Flagship Commercial SaaS"
+                statusLabel="Live & Operational"
+                statusTone="success"
+                theme="kibroo"
+                aspect="video"
+                className="h-full"
+              />
+            </div>
 
-                      <div className="flex flex-col gap-1">
-                        <span className="text-brand-blue font-mono text-[11px] tracking-wider uppercase">
-                          {project.category}
-                        </span>
-                        <span className="font-display text-brand-navy text-2xl font-bold tracking-tight">
-                          {project.name}
-                        </span>
-                      </div>
-                    </>
-                  )}
-                </div>
-
-                <CardHeader className="pb-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <CardTitle className="text-brand-navy">{project.name}</CardTitle>
-                    {project.imagePath ? (
-                      <Badge
-                        variant={
-                          project.statusTone === 'success'
-                            ? 'success'
-                            : project.statusTone === 'warning'
-                              ? 'warning'
-                              : 'soft'
-                        }
-                      >
-                        {project.status}
-                      </Badge>
-                    ) : null}
-                  </div>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{project.summary}</p>
-                </CardHeader>
-
-                <CardContent className="pt-0">
-                  <ul className="flex flex-col gap-2">
-                    {project.highlights.map((item) => (
-                      <li
-                        key={item}
-                        className="text-brand-navy flex items-start gap-2 text-xs leading-relaxed"
-                      >
-                        <Check
-                          className="text-brand-blue mt-0.5 size-3.5 shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
+            <div className="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:col-span-5">
+              <div className="flex flex-col gap-3">
+                <p className="text-brand-blue text-xs font-semibold">
+                  Flagship Proprietary Product
+                </p>
+                <h3 className="font-display text-brand-navy text-2xl font-bold tracking-[-0.025em]">
+                  Kibroo
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  Integrated business management and operations platform unifying POS, inventory,
+                  accounting, storefront commerce, multi-branch controls, and payroll across five
+                  onboarded businesses.
+                </p>
               </div>
 
-              <CardFooter className="border-border/80 bg-surface-muted/60 flex flex-col items-start gap-3 border-t py-4">
-                {project.technicalNote ? (
-                  <p className="text-muted-foreground text-xs leading-relaxed">
-                    {project.technicalNote}
-                  </p>
-                ) : null}
-                <Button asChild variant="link" size="sm" className="px-0">
-                  <Link href={`/projects/${project.slug}/`}>
-                    Read Case Study
-                    <ArrowRight aria-hidden="true" />
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <Button asChild size="default" className="group/btn">
+                  <Link href="/projects/kibroo/">
+                    View Project
+                    <ArrowRight
+                      className="transition-transform duration-200 group-hover/btn:translate-x-0.5"
+                      aria-hidden="true"
+                    />
                   </Link>
                 </Button>
-              </CardFooter>
-            </Card>
-          ))}
-        </div>
+
+                {kibroo?.liveUrl ? (
+                  <a
+                    href={kibroo.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground hover:text-brand-blue inline-flex items-center gap-1 text-xs font-medium transition-colors"
+                  >
+                    kibroo.com
+                    <ExternalLink className="size-3" aria-hidden="true" />
+                  </a>
+                ) : null}
+
+                {kibroo?.appUrl ? (
+                  <a
+                    href={kibroo.appUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground hover:text-brand-blue inline-flex items-center gap-1 text-xs font-medium transition-colors"
+                  >
+                    Launch App
+                    <ExternalLink className="size-3" aria-hidden="true" />
+                  </a>
+                ) : null}
+              </div>
+            </div>
+          </article>
+        </Reveal>
+
+        {/* Image-Led Client Showcase Row */}
+        <StaggerGroup className="grid gap-6 md:grid-cols-2">
+          {CLIENT_SPOTLIGHTS.map((item) => {
+            const project = getProjectBySlug(item.slug);
+            const cover = project?.coverImagePath ?? project?.screenshots[0]?.src;
+
+            return (
+              <StaggerItem key={item.slug}>
+                <article className="group card-interactive-premium border-border hover:border-brand-blue/35 flex h-full flex-col justify-between overflow-hidden rounded-2xl border bg-white">
+                  <div>
+                    <ProjectVisualStage
+                      imageSrc={cover}
+                      imageAlt={project?.coverImageAlt ?? item.name}
+                      hostLabel={item.hostLabel}
+                      categoryLabel={item.category}
+                      statusLabel={item.statusLabel}
+                      statusTone={item.statusTone}
+                      theme={item.theme}
+                      aspect="video"
+                    />
+
+                    <div className="flex flex-col gap-2 p-6">
+                      <p className="text-brand-blue text-xs font-semibold">{item.category}</p>
+                      <h3 className="font-display text-brand-navy text-xl font-semibold">
+                        {item.name}
+                      </h3>
+                      <p className="text-muted-foreground text-sm leading-relaxed">
+                        {item.summary}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="border-border/80 flex items-center justify-between gap-4 border-t px-6 py-4">
+                    <Link
+                      href={`/projects/${item.slug}/`}
+                      className="text-brand-navy hover:text-brand-blue inline-flex items-center gap-1.5 text-sm font-semibold transition-colors"
+                    >
+                      View Project
+                      <ArrowRight
+                        className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </Link>
+
+                    {project?.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground hover:text-brand-blue inline-flex items-center gap-1 text-xs font-medium transition-colors"
+                      >
+                        Visit Website
+                        <ExternalLink className="size-3" aria-hidden="true" />
+                      </a>
+                    ) : null}
+                  </div>
+                </article>
+              </StaggerItem>
+            );
+          })}
+        </StaggerGroup>
       </Container>
     </Section>
   );

@@ -11,6 +11,15 @@ export interface ContactConfig {
   readonly responseNote: string;
 }
 
+export interface ContactChannelAvailability {
+  readonly whatsappReady: boolean;
+  readonly emailReady: boolean;
+  readonly phoneReady: boolean;
+  readonly githubReady: boolean;
+  readonly linkedinReady: boolean;
+  readonly anyEnquiryChannelReady: boolean;
+}
+
 export interface ProjectEnquiryFormValues {
   service: string;
   name: string;
@@ -22,57 +31,160 @@ export interface ProjectEnquiryFormValues {
   description: string;
 }
 
+const STRICT_EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+// Approved official Obimiz public contact defaults (overridable via NEXT_PUBLIC_* env vars)
+const OFFICIAL_CONTACT_DEFAULTS = {
+  email: 'founder@kibroo.com',
+  whatsappNumber: '2347030616144',
+  phone: '+2347030616144',
+  linkedinUrl: 'https://www.linkedin.com/in/obinna-mbanu',
+  githubUrl: 'https://github.com/obimiz',
+} as const;
+
 function cleanEnv(value: string | undefined): string | undefined {
   const trimmed = value?.trim();
   return trimmed ? trimmed : undefined;
 }
 
-function normalizePhoneDigits(value: string | undefined): string | undefined {
-  const cleaned = value?.replace(/[^\d]/g, '');
-  return cleaned && cleaned.length >= 7 ? cleaned : undefined;
+export function validateContactEmail(value: string | undefined): string | undefined {
+  const cleaned = cleanEnv(value);
+  if (!cleaned || !STRICT_EMAIL_REGEX.test(cleaned)) {
+    return undefined;
+  }
+  return cleaned;
 }
 
-const rawPhone = cleanEnv(process.env.NEXT_PUBLIC_CONTACT_PHONE);
-const rawWhatsapp = cleanEnv(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER);
+export function validateWhatsAppDigits(value: string | undefined): string | undefined {
+  const digits = value?.replace(/[^\d]/g, '');
+  if (!digits || digits.length < 8 || digits.length > 15) {
+    return undefined;
+  }
+  return digits;
+}
+
+export function validatePhoneNumber(
+  value: string | undefined,
+): { display: string; href: string } | undefined {
+  const cleaned = cleanEnv(value);
+  if (!cleaned) {
+    return undefined;
+  }
+  const normalized = cleaned.replace(/[^\d+]/g, '');
+  const digitsOnly = normalized.replace(/\D/g, '');
+  if (digitsOnly.length < 7 || digitsOnly.length > 15) {
+    return undefined;
+  }
+  return { display: cleaned, href: `tel:${normalized}` };
+}
+
+export function validateHttpsUrl(value: string | undefined): string | undefined {
+  const cleaned = cleanEnv(value);
+  if (!cleaned) {
+    return undefined;
+  }
+  try {
+    const parsed = new URL(cleaned);
+    return parsed.protocol === 'https:' ? parsed.toString() : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+const rawEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? OFFICIAL_CONTACT_DEFAULTS.email;
+const rawPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE ?? OFFICIAL_CONTACT_DEFAULTS.phone;
+const rawWhatsapp =
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? OFFICIAL_CONTACT_DEFAULTS.whatsappNumber;
+const rawGithub = process.env.NEXT_PUBLIC_GITHUB_URL ?? OFFICIAL_CONTACT_DEFAULTS.githubUrl;
+const rawLinkedin = process.env.NEXT_PUBLIC_LINKEDIN_URL ?? OFFICIAL_CONTACT_DEFAULTS.linkedinUrl;
+
+const validatedEmail = validateContactEmail(rawEmail);
+const validatedPhone = validatePhoneNumber(rawPhone);
+const validatedWhatsappDigits = validateWhatsAppDigits(rawWhatsapp);
+const validatedGithubUrl = validateHttpsUrl(rawGithub);
+const validatedLinkedinUrl = validateHttpsUrl(rawLinkedin);
 
 /**
- * Centralised Obimiz contact configuration.
- * Values remain undefined unless explicitly provided via verified configuration or environment variables —
- * never fabricated.
+ * Centralised Obimiz official contact configuration.
+ * Values are strictly validated and sourced from approved public env vars or verified defaults.
  */
 export const CONTACT_CONFIG: ContactConfig = {
   companyName: 'Obimiz',
-  email: cleanEnv(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
-  phoneDisplay: rawPhone,
-  phoneHref: rawPhone ? `tel:${rawPhone.replace(/[^\d+]/g, '')}` : undefined,
-  whatsappDigits: normalizePhoneDigits(rawWhatsapp),
-  whatsappDisplay: rawWhatsapp,
-  githubUrl: cleanEnv(process.env.NEXT_PUBLIC_GITHUB_URL),
-  linkedinUrl: cleanEnv(process.env.NEXT_PUBLIC_LINKEDIN_URL),
+  email: validatedEmail,
+  phoneDisplay: validatedPhone?.display,
+  phoneHref: validatedPhone?.href,
+  whatsappDigits: validatedWhatsappDigits,
+  whatsappDisplay: validatedWhatsappDigits ? `+${validatedWhatsappDigits}` : undefined,
+  githubUrl: validatedGithubUrl,
+  linkedinUrl: validatedLinkedinUrl,
   operatingLocations: ['Lagos', 'Abuja', 'Onitsha'],
   responseNote:
-    'Because this website is a frontend-only static application, enquiries are not stored on a server. Use the form to prepare a structured message and send it directly via WhatsApp or your email application.',
+    'Because this website is a frontend-only static application, enquiries are not stored on a server. Complete the form below and explicitly choose WhatsApp or Email to send your brief directly to Obimiz.',
+};
+
+export const CONTACT_AVAILABILITY: ContactChannelAvailability = {
+  whatsappReady: Boolean(CONTACT_CONFIG.whatsappDigits),
+  emailReady: Boolean(CONTACT_CONFIG.email),
+  phoneReady: Boolean(CONTACT_CONFIG.phoneHref),
+  githubReady: Boolean(CONTACT_CONFIG.githubUrl),
+  linkedinReady: Boolean(CONTACT_CONFIG.linkedinUrl),
+  anyEnquiryChannelReady: Boolean(CONTACT_CONFIG.whatsappDigits || CONTACT_CONFIG.email),
 };
 
 export const CONTACT_HERO = {
-  eyebrow: 'Contact & Project Enquiries',
-  title: 'Start a focused conversation about your software project.',
+  eyebrow: 'Contact Us',
+  title: "Let's Build Something Great Together",
   description:
-    'Share your business goals, target system, and timeline. Our enquiry builder formats your brief clearly so you can send it straight to Obimiz via WhatsApp or email.',
+    'Have a software project, operational challenge, or platform idea in mind? Share a few details below and we will help you turn it into a clear, practical plan.',
 } as const;
 
 export const ENQUIRY_SERVICE_OPTIONS: readonly string[] = [
-  'Kibroo Business Management SaaS Deployment',
-  'Business Management Systems',
-  'SaaS Product Development',
-  'E-commerce Solutions',
   'Custom Software Development',
-  'Web & Mobile Application Development',
-  'Business Automation & API Integration',
+  'SaaS Development',
+  'Website Development',
+  'Mobile Applications',
+  'E-Commerce Solutions',
+  'Business Automation',
+  'Kibroo Business Management Platform',
   'Software Maintenance & Support',
   'Technology Consulting',
-  'General / Other Enquiry',
+  'Not sure — I need guidance',
 ];
+
+const SERVICE_SLUG_MAP: Record<string, string> = {
+  'custom-software-development': 'Custom Software Development',
+  'custom-software': 'Custom Software Development',
+  'business-management-systems': 'Custom Software Development',
+  'saas-development': 'SaaS Development',
+  'saas-product-development': 'SaaS Development',
+  'website-development': 'Website Development',
+  websites: 'Website Development',
+  'mobile-applications': 'Mobile Applications',
+  'web-mobile-application-development': 'Mobile Applications',
+  'e-commerce-solutions': 'E-Commerce Solutions',
+  'e-commerce': 'E-Commerce Solutions',
+  'business-automation': 'Business Automation',
+  'business-automation-api-integration': 'Business Automation',
+  kibroo: 'Kibroo Business Management Platform',
+  'software-maintenance-support': 'Software Maintenance & Support',
+  'technology-consulting': 'Technology Consulting',
+  'not-sure': 'Not sure — I need guidance',
+};
+
+export function resolveEnquiryServiceParam(param: string | null | undefined): string {
+  const cleaned = param?.trim();
+  if (!cleaned) {
+    return '';
+  }
+
+  const lower = cleaned.toLowerCase();
+  if (lower in SERVICE_SLUG_MAP) {
+    return SERVICE_SLUG_MAP[lower];
+  }
+
+  const exactMatch = ENQUIRY_SERVICE_OPTIONS.find((option) => option.toLowerCase() === lower);
+  return exactMatch ?? '';
+}
 
 export const ENQUIRY_BUDGET_OPTIONS: readonly string[] = [
   'Focused Scope (Corporate Website / Advisory)',
@@ -98,10 +210,10 @@ export function formatEnquiryMessage(values: ProjectEnquiryFormValues): string {
     `Service: ${values.service.trim()}`,
     `Name: ${values.name.trim()}`,
     `Company / Business: ${values.company.trim() || 'Not specified'}`,
-    `Email: ${values.email.trim()}`,
+    `Email: ${values.email.trim() || 'Not specified'}`,
     `Phone / WhatsApp: ${values.phone.trim() || 'Not specified'}`,
-    `Budget Range: ${values.budgetRange.trim()}`,
-    `Expected Timeline: ${values.timeline.trim()}`,
+    `Budget Range: ${values.budgetRange.trim() || 'Not specified'}`,
+    `Expected Timeline: ${values.timeline.trim() || 'Not specified'}`,
     '',
     'Project Description:',
     values.description.trim(),
@@ -113,23 +225,27 @@ export function formatEnquiryMessage(values: ProjectEnquiryFormValues): string {
 export function buildWhatsAppEnquiryUrl(
   values: ProjectEnquiryFormValues,
   whatsappDigits = CONTACT_CONFIG.whatsappDigits,
-): string {
-  const encodedMessage = encodeURIComponent(formatEnquiryMessage(values));
-
-  if (whatsappDigits) {
-    return `https://wa.me/${whatsappDigits}?text=${encodedMessage}`;
+): string | undefined {
+  const validatedDigits = validateWhatsAppDigits(whatsappDigits);
+  if (!validatedDigits) {
+    return undefined;
   }
 
-  return `https://api.whatsapp.com/send?text=${encodedMessage}`;
+  const encodedMessage = encodeURIComponent(formatEnquiryMessage(values));
+  return `https://wa.me/${validatedDigits}?text=${encodedMessage}`;
 }
 
 export function buildEmailEnquiryUrl(
   values: ProjectEnquiryFormValues,
   recipientEmail = CONTACT_CONFIG.email,
-): string {
+): string | undefined {
+  const validatedRecipient = validateContactEmail(recipientEmail);
+  if (!validatedRecipient) {
+    return undefined;
+  }
+
   const subject = `Project Enquiry: ${values.service.trim()} — ${values.company.trim() || values.name.trim()}`;
   const body = formatEnquiryMessage(values);
-  const recipient = recipientEmail ? encodeURIComponent(recipientEmail) : '';
 
-  return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `mailto:${encodeURIComponent(validatedRecipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

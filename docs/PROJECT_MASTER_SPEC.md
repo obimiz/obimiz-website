@@ -11,7 +11,7 @@ Obimiz is a software development and business technology solutions company deliv
 ## 2. Core Scope & Integrity Standards
 
 - **Static-Export Only**: Zero runtime backend servers, databases, ORMs, authentication layers, CMS dashboards, Server Actions, or dynamic API routes.
-- **Commercial Brand Positioning**: Obimiz is the primary commercial brand; founder **Titus Mbanu** is presented with professional authority on `/about/` and dedicated portfolio `/titus-mbanu/`.
+- **Commercial Brand Positioning**: Obimiz is the primary commercial brand; founder **Titus Obinna Mbanu** is presented with professional authority on `/`, `/about/`, and dedicated portfolio `/titus-obinna-mbanu/` (with static redirect from `/titus-mbanu/`).
 - **Strict Factual Accuracy**:
   - Verified Kibroo footprint: **5 onboarded businesses**, **at least 9 documented branches**, **1 confirmed warehouse**, and **over 40 combined reported staff and users** across **Lagos, Abuja, and Onitsha** — always distinguished from verified active individual software accounts.
   - **Zeller Resources Enterprises**: Website development completed; FirstBank API integration explicitly identified as pending; no direct partnership between Obimiz and FirstBank implied.
@@ -28,8 +28,8 @@ Obimiz is a software development and business technology solutions company deliv
 ## 4. Delivered Site Architecture
 
 - **Home (`/`)**: Positioning hero, traction statistics, Obimiz intro, core services, featured projects, dedicated Kibroo showcase, industries, differentiators, process, conditional testimonials, and CTA.
-- **About (`/about/`)**: Story, mission, vision, values, engineering expertise, customer implementation proof, development philosophy, and Titus Mbanu spotlight.
-- **Founder Portfolio (`/titus-mbanu/`)**: Titus Mbanu introduction, engineering capabilities, experience, selected projects, résumé link/request flow, and professional links.
+- **About (`/about/`)**: Story, mission, vision, values, engineering expertise, customer implementation proof, development philosophy, and Titus Obinna Mbanu spotlight.
+- **Founder Portfolio (`/titus-obinna-mbanu/`)**: Titus Obinna Mbanu introduction (4 years experience, B.Sc. Communication Technology NOUN, Certificate in Software Engineering ALX Africa), engineering capabilities, experience, selected projects, résumé link/request flow, and professional links.
 - **Services (`/services/`)**: 8 detailed practice areas (challenges, solutions, deliverables, relevant project experience), 8 demonstrated industry sectors, process, and engagement models.
 - **Portfolio (`/projects/` & `/projects/[slug]/`)**: Category-filtered portfolio (`Our Products`, `Client Projects`, `Business Implementations`) with static detail case studies for Kibroo (plus all 5 customer implementations), Zeller Resources Enterprises, and Image Grant Technology.
 - **Contact (`/contact/`)**: Centralised typed contact channels and validated project enquiry builder sending encoded briefs via WhatsApp or Email without simulating server storage.

@@ -2,35 +2,37 @@
 
 ## 1. Application Architecture
 
-The Obimiz Website & Professional Portfolio is a **frontend-only Next.js 16 App Router application** compiled via static export (`output: 'export'`). Running `npm run build` outputs pure HTML, CSS, JavaScript, XML, and SVG assets into `out/` ready for global CDN/static hosting.
+The Obimiz Website & Professional Portfolio is a **frontend-only Next.js 16 App Router application** compiled via static export (`output: 'export'`) and prepared for production CDN hosting on **Vercel**. Running `npm run build` outputs pure HTML, CSS, JavaScript, XML, and static image assets into `out/` with zero backend servers, databases, authentication layers, or runtime API routes.
 
-## 2. Static Export & Hosting Configuration
+## 2. Static Export & Vercel Hosting Configuration
 
 - **`next.config.ts`**:
   - `output: 'export'` — produces static assets in `out/`.
-  - `trailingSlash: true` — outputs `/route/index.html` for clean static host routing.
-  - `images: { unoptimized: true }` — compatible with `next/image` without a Node.js image server.
+  - `trailingSlash: true` — outputs `/route/index.html` for clean static host routing on Vercel.
+  - `images: { unoptimized: true }` — compatible with `next/image` under static export without requiring a dynamic image server.
   - Excludes server-only flags (`cacheComponents`, `partialPrefetching`).
-- **Dynamic Routes**: `/projects/[slug]/` implements `generateStaticParams()` and `export const dynamicParams = false` to prerender all 8 case study routes statically.
+- **Dynamic Project Routes**: `/projects/[slug]/` implements `generateStaticParams()` and `export const dynamicParams = false` to prerender all 10 project and customer case study routes statically.
+- **Founder Route Compatibility**: `/titus-obinna-mbanu/` is the canonical founder portfolio route; `/titus-mbanu/` ships as a static-export-compatible redirect (`meta http-equiv="refresh"` + client redirect + canonical link + `noindex, follow`).
 - **Static Metadata Routes**: `sitemap.ts`, `robots.ts`, and `manifest.ts` export `export const dynamic = 'force-static'`.
-- **Hosting & Security Headers**: Configured in `public/_headers` (copied to `out/_headers` for Cloudflare Pages / Netlify) and `vercel.json` (for Vercel static hosting).
+- **Production URL Resolution (`src/lib/seo.ts`)**: Uses `NEXT_PUBLIC_SITE_URL` first and Vercel's build-time `VERCEL_PROJECT_PRODUCTION_URL` during live Vercel deployments while strictly rejecting `localhost` and never fabricating an unconfirmed custom domain.
+- **Vercel Headers & Caching**: Configured in `vercel.json` (primary host) and mirrored in `public/_headers`.
 
 ## 3. Codebase Structure
 
 ```text
-├── docs/                   # Specification, roadmap, deployment, maintenance & launch docs
-├── public/
-│   └── _headers            # Static security & cache headers
+├── docs/                   # Specification, roadmap, Vercel deployment, maintenance & launch docs
+├── public/                 # Approved logo variants, founder headshot, project screenshots, OG image, _headers
 ├── scripts/
-│   ├── verify-architecture.test.mjs  # Automated architecture & truthfulness tests
-│   └── verify-static-export.mjs      # Automated SEO, link, heading & export QA script
+│   ├── verify-architecture.test.mjs  # Automated architecture, contrast, privacy & contact tests
+│   └── verify-static-export.mjs      # Automated SEO, link, heading, asset & export QA script
+├── vercel.json             # Vercel static export build, routing, security & cache headers
 └── src/
-    ├── app/                # App Router pages, layout, custom 404, icon.svg, sitemap, robots, manifest
+    ├── app/                # App Router pages, layout, custom 404, icon.png, apple-icon.png, sitemap, robots, manifest
     ├── assets/             # Brand/media documentation
     ├── components/
     │   ├── ui/             # shadcn/ui primitives (Button, Card, Badge, Separator)
-    │   ├── shared/         # BrandLogo, Container, Section, SectionHeading, CTABanner, PageHeader, FounderPortrait, JsonLd
-    │   └── layout/         # SiteHeader, SiteFooter, SiteShell
+    │   ├── shared/         # BrandLogo, Container, Section, SectionHeading, PageHeader, Motion primitives, ProjectVisualStage, icon styles
+    │   └── layout/         # SiteHeader (sticky frosted nav), SiteFooter, SiteShell
     ├── content/            # Typed local content modules (brand, site, home, about, founder, services, projects, contact)
     ├── features/           # Domain-organised sections (home, about, founder, services, projects, contact)
     ├── lib/                # Pure utilities (cn, seo.ts, structured-data.ts)
@@ -42,6 +44,6 @@ The Obimiz Website & Professional Portfolio is a **frontend-only Next.js 16 App 
 - `npm run lint` — ESLint 9 (`eslint-config-next/core-web-vitals`, `typescript`, `prettier`)
 - `npm run type-check` — `next typegen && tsc --noEmit` (strict compiler flags)
 - `npm run format:check` — Prettier with Tailwind CSS class sorting
-- `npm test` — Node test suite validating static architecture & factual constraints
-- `npm run build` — Production static export into `out/`
-- `npm run verify:export` — Automated QA audit of all exported HTML, links, anchors, metadata, JSON-LD, headings, and disclosures
+- `npm test` — Node test suite validating static architecture, WCAG AA contrast, brand assets, privacy & enquiry behaviour
+- `npm run build` — Production static export into `out/` (24 static routes)
+- `npm run verify:export` — Automated QA audit of all exported HTML, links, anchors, metadata, JSON-LD, headings, assets, and disclosures

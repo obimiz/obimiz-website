@@ -3,69 +3,70 @@ import type { BrandIdentity, ServiceOffering } from '@/types/content';
 export const OBIMIZ_BRAND: BrandIdentity = {
   name: 'Obimiz',
   legalName: 'Obimiz',
-  headline: 'We Build Software That Moves Businesses Forward.',
+  headline: 'Software Built for Business Growth.',
   tagline: 'Building Software. Transforming Businesses.',
   summary:
-    'Obimiz is a software development and business technology solutions company building custom software, SaaS platforms, websites, mobile applications, e-commerce systems, and business automation tailored for real operational growth.',
+    'Obimiz builds custom business applications, SaaS platforms, websites, mobile applications, e-commerce systems, and business automation designed for real commercial operations.',
   operatingLocations: ['Lagos', 'Abuja', 'Onitsha'],
-  approvedLogoPath: undefined,
+  approvedLogoPath: '/brand/obimiz-logo.png',
+  approvedInverseLogoPath: '/brand/obimiz-logo-light.png',
   coreOfferings: [
-    'Custom Software',
-    'SaaS Platforms',
-    'Websites',
+    'Custom Software Development',
+    'SaaS Development',
+    'Website Development',
     'Mobile Applications',
-    'E-Commerce',
+    'E-Commerce Solutions',
     'Business Automation',
   ],
 };
 
 export const CORE_OFFERING_PILLARS: readonly ServiceOffering[] = [
   {
-    slug: 'custom-software',
-    title: 'Custom Software',
+    slug: 'custom-software-development',
+    title: 'Custom Software Development',
     shortDescription:
-      'Purpose-built business applications engineered around your exact operational rules, approvals, and reporting structures.',
-    outcome: 'Operational alignment without off-the-shelf workarounds',
+      'Business applications built around your exact operations, approvals, inventory, and reporting needs.',
+    outcome: 'Software shaped around how your team actually works',
     iconName: 'code-2',
   },
   {
-    slug: 'saas-platforms',
-    title: 'SaaS Platforms',
+    slug: 'saas-development',
+    title: 'SaaS Development',
     shortDescription:
-      'Multi-branch, cloud-ready software products architected for reliability, role-based access, and multi-location scalability.',
-    outcome: 'Built from firsthand experience shipping Kibroo',
+      'Multi-tenant cloud software designed for reliability, role-based access, and multi-branch growth.',
+    outcome: 'Grounded in building and operating Kibroo',
     iconName: 'layers',
   },
   {
-    slug: 'websites',
-    title: 'Websites & Digital Platforms',
+    slug: 'website-development',
+    title: 'Website Development',
     shortDescription:
-      'Fast, authoritative corporate websites and product showcases engineered for clarity, quotation capture, and search visibility.',
-    outcome: 'Credible digital presence that supports sales',
+      'Fast, clear corporate websites and product showcases built to build trust and convert enquiries.',
+    outcome: 'Credible digital presence across every device',
     iconName: 'globe',
   },
   {
     slug: 'mobile-applications',
     title: 'Mobile Applications',
     shortDescription:
-      'Dependable mobile software designed for field teams, store staff, and customers who need reliable access anywhere.',
-    outcome: 'Responsive workflows across devices',
+      'Dependable mobile apps for store staff, field operations, and customers on the move.',
+    outcome: 'Smooth workflows wherever your team operates',
     iconName: 'smartphone',
   },
   {
-    slug: 'e-commerce',
-    title: 'E-Commerce Systems',
+    slug: 'e-commerce-solutions',
+    title: 'E-Commerce Solutions',
     shortDescription:
-      'Structured online storefronts, catalogue management, and specialised purchasing or asset-acquisition workflows.',
-    outcome: 'Conversion-focused buying journeys',
+      'Online storefronts, structured product catalogues, and specialised checkout or financing workflows.',
+    outcome: 'Clear, reliable online buying experiences',
     iconName: 'shopping-bag',
   },
   {
     slug: 'business-automation',
     title: 'Business Automation',
     shortDescription:
-      'Connected digital tools that eliminate repetitive manual tasks across inventory, pricing, quotations, and daily controls.',
-    outcome: 'Faster execution with fewer operational errors',
+      'Connected tools and API integrations that remove repetitive manual entry across departments.',
+    outcome: 'Faster daily execution with fewer errors',
     iconName: 'workflow',
   },
 ];

@@ -6,15 +6,15 @@ const sectionVariants = cva('relative', {
   variants: {
     surface: {
       white: 'bg-background text-foreground',
-      muted: 'bg-surface-muted text-foreground',
-      tint: 'bg-brand-blue-soft/60 text-foreground',
+      muted: 'bg-surface-muted/70 text-foreground',
+      tint: 'bg-brand-blue-soft/50 text-foreground',
       navy: 'bg-brand-navy text-white',
     },
     spacing: {
       none: '',
-      sm: 'py-12 sm:py-16',
-      md: 'py-16 sm:py-20 lg:py-24',
-      lg: 'py-20 sm:py-24 lg:py-32',
+      sm: 'py-8 sm:py-10',
+      md: 'py-12 sm:py-16',
+      lg: 'py-14 sm:py-18 lg:py-20',
     },
     bordered: {
       none: '',

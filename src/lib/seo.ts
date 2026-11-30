@@ -1,18 +1,36 @@
 import type { Metadata } from 'next';
 import { SITE_METADATA } from '@/content/site';
 
+export const DEFAULT_OG_IMAGE = {
+  url: '/og-obimiz.png',
+  width: 1200,
+  height: 630,
+  alt: 'Obimiz — We Build Software That Moves Businesses Forward.',
+} as const;
+
 /**
- * Returns the verified production base URL only when explicitly configured via NEXT_PUBLIC_SITE_URL.
- * Does not invent an unverified domain when absent.
+ * Returns the verified production base URL when explicitly configured via NEXT_PUBLIC_SITE_URL,
+ * or via Vercel's build-time VERCEL_PROJECT_PRODUCTION_URL during live Vercel production builds.
+ * Never invents an unverified custom domain or falls back to localhost.
  */
 export function getVerifiedSiteUrl(): string | undefined {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (!raw) {
+  const explicitRaw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const vercelProdHost =
+    process.env.VERCEL === '1' ? process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim() : undefined;
+  const candidate = explicitRaw || (vercelProdHost ? `https://${vercelProdHost}` : undefined);
+
+  if (!candidate) {
     return undefined;
   }
 
   try {
-    const parsed = new URL(raw);
+    const parsed = new URL(candidate);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      return undefined;
+    }
+    if (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1') {
+      return undefined;
+    }
     return parsed.origin;
   } catch {
     return undefined;
@@ -35,6 +53,13 @@ export function buildAbsoluteOrRelativeUrl(path: string): string {
   return siteUrl ? `${siteUrl}${normalizedPath}` : normalizedPath;
 }
 
+export function buildAbsoluteAssetUrl(assetPath: string): string {
+  const normalizedAsset = assetPath.startsWith('/') ? assetPath : `/${assetPath}`;
+  const siteUrl = getVerifiedSiteUrl();
+
+  return siteUrl ? `${siteUrl}${normalizedAsset}` : normalizedAsset;
+}
+
 export interface PageMetadataOptions {
   title: string;
   description: string;
@@ -52,6 +77,7 @@ export function buildPageMetadata({
 }: PageMetadataOptions): Metadata {
   const canonicalUrl = buildAbsoluteOrRelativeUrl(path);
   const fullTitle = useAbsoluteTitle ? title : `${title} | ${SITE_METADATA.name}`;
+  const ogImageUrl = buildAbsoluteAssetUrl(DEFAULT_OG_IMAGE.url);
 
   return {
     title: useAbsoluteTitle ? { absolute: title } : title,
@@ -66,11 +92,20 @@ export function buildPageMetadata({
       title: fullTitle,
       description,
       url: canonicalUrl,
+      images: [
+        {
+          url: ogImageUrl,
+          width: DEFAULT_OG_IMAGE.width,
+          height: DEFAULT_OG_IMAGE.height,
+          alt: DEFAULT_OG_IMAGE.alt,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: fullTitle,
       description,
+      images: [ogImageUrl],
     },
   };
 }

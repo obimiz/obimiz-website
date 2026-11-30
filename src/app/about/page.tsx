@@ -1,19 +1,17 @@
 import type { Metadata } from 'next';
-import { Container, CTABanner, JsonLd, PageHeader, Section } from '@/components/shared';
-import { ABOUT_CTA, ABOUT_HERO } from '@/content';
-import {
-  CompanyStorySection,
-  ExpertiseExperienceSection,
-  FounderSpotlightSection,
-  PhilosophySection,
-} from '@/features/about';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { Container, JsonLd, PageHeader } from '@/components/shared';
+import { Button } from '@/components/ui';
+import { ABOUT_HERO } from '@/content';
+import { CompanyStorySection, FounderSpotlightSection } from '@/features/about';
 import { buildPageMetadata } from '@/lib/seo';
 import { buildPersonJsonLd } from '@/lib/structured-data';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'About Obimiz',
   description:
-    'Learn about Obimiz — a software development and business technology solutions company founded by Titus Mbanu, delivering Kibroo and custom commercial software.',
+    'Learn about Obimiz — a software development company founded by Titus Obinna Mbanu, delivering Kibroo and custom business software.',
   path: '/about/',
 });
 
@@ -29,22 +27,26 @@ export default function AboutPage() {
       />
 
       <CompanyStorySection />
-      <ExpertiseExperienceSection />
-      <PhilosophySection />
       <FounderSpotlightSection />
 
-      <Section surface="muted" spacing="md">
-        <Container>
-          <CTABanner
-            variant="navy"
-            eyebrow={ABOUT_CTA.eyebrow}
-            title={ABOUT_CTA.title}
-            description={ABOUT_CTA.description}
-            primaryAction={ABOUT_CTA.primaryAction}
-            secondaryAction={ABOUT_CTA.secondaryAction}
-          />
+      <section className="border-border bg-surface-muted/70 border-t py-10 sm:py-12">
+        <Container className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
+          <div>
+            <h2 className="font-display text-brand-navy text-xl font-semibold sm:text-2xl">
+              Planning a software project?
+            </h2>
+            <p className="text-muted-foreground mt-1 text-sm">
+              Speak with Obimiz about custom software, SaaS development, or Kibroo.
+            </p>
+          </div>
+          <Button asChild size="default">
+            <Link href="/contact/">
+              Start a Project
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          </Button>
         </Container>
-      </Section>
+      </section>
     </>
   );
 }

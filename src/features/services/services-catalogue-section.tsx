@@ -1,169 +1,142 @@
 import Link from 'next/link';
+import { ArrowRight, Code2, Globe, Layers, ShoppingBag, Smartphone, Workflow } from 'lucide-react';
 import {
-  AlertCircle,
-  ArrowRight,
-  Building2,
-  Check,
-  CheckCircle2,
-  Code2,
-  Compass,
-  Layers,
-  PackageCheck,
-  ShoppingBag,
-  Smartphone,
-  Workflow,
-  Wrench,
-  type LucideIcon,
-} from 'lucide-react';
-import { Container, Section, SectionHeading } from '@/components/shared';
-import { Badge, Button, Card } from '@/components/ui';
-import { DETAILED_SERVICES } from '@/content';
-import type { DetailedService } from '@/types/content';
+  Container,
+  Reveal,
+  Section,
+  SectionHeading,
+  SERVICE_ICON_BOX_CLASS,
+  StaggerGroup,
+  StaggerItem,
+} from '@/components/shared';
 
-const DETAILED_SERVICE_ICONS: Record<DetailedService['iconName'], LucideIcon> = {
-  'building-2': Building2,
-  layers: Layers,
-  'shopping-bag': ShoppingBag,
-  'code-2': Code2,
-  smartphone: Smartphone,
-  workflow: Workflow,
-  wrench: Wrench,
-  compass: Compass,
-};
+const CORE_SERVICES_LIST = [
+  {
+    slug: 'custom-software-development',
+    title: 'Custom Software Development',
+    description:
+      'Replace disconnected spreadsheets and manual workarounds with software tailored to your exact workflows — covering branch management, inventory control, accounting, job costing, and staff permissions across retail, supermarkets, wholesale, hospitality, and distribution.',
+    highlight:
+      'Proven through multi-branch commercial deployments and Kibroo operational controls.',
+    ctaLabel: 'Enquire About Custom Software',
+    icon: Code2,
+  },
+  {
+    slug: 'saas-development',
+    title: 'SaaS Development',
+    description:
+      'Launch dependable multi-tenant cloud software engineered for structured customer onboarding, role-based access control, and long-term product scalability — from commercial operations platforms to active internal healthcare software R&D.',
+    highlight: 'Grounded in building and operating Kibroo across active businesses.',
+    ctaLabel: 'Discuss a SaaS Project',
+    icon: Layers,
+  },
+  {
+    slug: 'website-development',
+    title: 'Website Development',
+    description:
+      'Present your company with speed and authority through custom corporate websites, technical product showcases, and structured quotation portals designed to build B2B buyer confidence and convert enquiries.',
+    highlight: 'Demonstrated through Image Grant Technology and high-clarity web platforms.',
+    ctaLabel: 'Request a Website Quote',
+    icon: Globe,
+  },
+  {
+    slug: 'mobile-applications',
+    title: 'Mobile Applications',
+    description:
+      'Keep store teams, field operators, and customers connected anywhere with responsive, dependable mobile applications built for fast access to orders, inventory visibility, and everyday business workflows.',
+    highlight: 'Engineered for consistent usability across modern mobile devices.',
+    ctaLabel: 'Discuss a Mobile App',
+    icon: Smartphone,
+  },
+  {
+    slug: 'e-commerce-solutions',
+    title: 'E-Commerce Solutions',
+    description:
+      'Turn browsers into confident buyers with structured online storefronts, specification-rich product catalogues, and tailored buying journeys — including specialised asset-acquisition and storefront-to-inventory workflows for electronics, cosmetics, and retail.',
+    highlight: 'Delivered for Zeller Resources Enterprises and integrated into Kibroo.',
+    ctaLabel: 'Plan an E-Commerce Store',
+    icon: ShoppingBag,
+  },
+  {
+    slug: 'business-automation',
+    title: 'Business Automation',
+    description:
+      'Eliminate repetitive manual reconciliation by connecting storefronts, stock records, financial workflows, and third-party APIs so your team works faster with fewer errors and cleaner reporting.',
+    highlight: 'Clean integration boundaries with realistic, transparent dependency management.',
+    ctaLabel: 'Explore Automation',
+    icon: Workflow,
+  },
+] as const;
 
 export function ServicesCatalogueSection() {
   return (
-    <Section id="service-catalogue" surface="muted" spacing="md" bordered="bottom">
-      <Container className="flex flex-col gap-10">
-        <SectionHeading
-          eyebrow="8 Core Practice Areas"
-          title="Structured software services built around business outcomes"
-          description="Every engagement is scoped clearly around real operational challenges, pragmatic architecture, and verifiable deliverables."
-        />
+    <Section surface="white" spacing="md" bordered="bottom">
+      <Container className="flex flex-col gap-9">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Core Services"
+            title="Six focused capabilities built for commercial clarity"
+            description="Every engagement is scoped around real operational outcomes, clean architecture, and long-term maintainability."
+          />
+        </Reveal>
 
-        <div className="flex flex-col gap-6">
-          {DETAILED_SERVICES.map((service) => {
-            const Icon = DETAILED_SERVICE_ICONS[service.iconName];
+        <StaggerGroup className="grid gap-5 md:grid-cols-2">
+          {CORE_SERVICES_LIST.map((service) => {
+            const Icon = service.icon;
 
             return (
-              <Card
-                key={service.slug}
-                id={service.slug}
-                variant="default"
-                className="scroll-mt-24 overflow-hidden bg-white"
-              >
-                {/* Service Header */}
-                <div className="border-border flex flex-col justify-between gap-4 border-b p-6 sm:p-7 lg:flex-row lg:items-start">
-                  <div className="flex items-start gap-4">
-                    <span className="border-brand-blue-border bg-brand-blue-soft text-brand-blue flex size-12 shrink-0 items-center justify-center rounded-xl border">
-                      <Icon className="size-5.5" aria-hidden="true" />
+              <StaggerItem key={service.slug}>
+                <article
+                  id={service.slug}
+                  className="group card-interactive-premium border-border hover:border-brand-blue/35 flex h-full scroll-mt-24 flex-col justify-between gap-5 rounded-2xl border bg-white p-6"
+                >
+                  <div className="flex flex-col gap-3.5">
+                    <span className={SERVICE_ICON_BOX_CLASS}>
+                      <Icon className="size-5" aria-hidden="true" />
                     </span>
 
-                    <div className="flex flex-col gap-1.5">
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <Badge variant="soft" className="font-mono text-[11px]">
-                          Service {service.number}
-                        </Badge>
-                        <span className="text-brand-blue text-xs font-medium">
-                          {service.tagline}
-                        </span>
-                      </div>
-                      <h3 className="font-display text-brand-navy text-xl font-semibold tracking-tight sm:text-2xl">
-                        {service.title}
-                      </h3>
-                      <p className="text-muted-foreground max-w-3xl text-sm leading-relaxed sm:text-base">
-                        {service.summary}
-                      </p>
-                    </div>
+                    <h3 className="font-display text-brand-navy text-lg font-semibold tracking-[-0.02em]">
+                      {service.title}
+                    </h3>
+
+                    <p className="text-muted-foreground text-sm leading-relaxed">
+                      {service.description}
+                    </p>
                   </div>
 
-                  <Button asChild size="sm" variant="outline" className="w-fit shrink-0">
-                    <Link href="/contact/">
-                      Enquire
-                      <ArrowRight aria-hidden="true" />
+                  <div className="border-border/80 flex flex-col gap-3 border-t pt-4">
+                    <p className="text-muted-foreground text-xs leading-relaxed">
+                      {service.highlight}
+                    </p>
+
+                    <Link
+                      href={`/contact/?service=${service.slug}`}
+                      className="text-brand-blue hover:text-brand-blue-dark inline-flex w-fit items-center gap-1.5 text-sm font-semibold transition-colors"
+                    >
+                      {service.ctaLabel}
+                      <ArrowRight
+                        className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
                     </Link>
-                  </Button>
-                </div>
-
-                {/* 3-Column Breakdown: Challenges, Solutions, Deliverables */}
-                <div className="divide-border grid divide-y lg:grid-cols-3 lg:divide-x lg:divide-y-0">
-                  <div className="flex flex-col gap-3 p-6">
-                    <div className="text-brand-navy flex items-center gap-2 text-xs font-semibold tracking-wider uppercase">
-                      <AlertCircle className="text-brand-blue size-4" aria-hidden="true" />
-                      Business Challenges Addressed
-                    </div>
-                    <ul className="flex flex-col gap-2.5">
-                      {service.challenges.map((challenge) => (
-                        <li
-                          key={challenge}
-                          className="text-muted-foreground flex items-start gap-2 text-sm leading-relaxed"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="bg-brand-blue/60 mt-2 size-1.5 shrink-0 rounded-full"
-                          />
-                          <span>{challenge}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
-
-                  <div className="flex flex-col gap-3 p-6">
-                    <div className="text-brand-navy flex items-center gap-2 text-xs font-semibold tracking-wider uppercase">
-                      <CheckCircle2 className="text-brand-blue size-4" aria-hidden="true" />
-                      Proposed Solutions
-                    </div>
-                    <ul className="flex flex-col gap-2.5">
-                      {service.solutions.map((solution) => (
-                        <li
-                          key={solution}
-                          className="text-brand-navy flex items-start gap-2 text-sm leading-relaxed"
-                        >
-                          <Check
-                            className="text-brand-blue mt-0.5 size-4 shrink-0"
-                            aria-hidden="true"
-                          />
-                          <span>{solution}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="bg-surface-muted/40 flex flex-col gap-3 p-6">
-                    <div className="text-brand-navy flex items-center gap-2 text-xs font-semibold tracking-wider uppercase">
-                      <PackageCheck className="text-brand-blue size-4" aria-hidden="true" />
-                      Key Deliverables
-                    </div>
-                    <ul className="flex flex-col gap-2.5">
-                      {service.deliverables.map((deliverable) => (
-                        <li
-                          key={deliverable}
-                          className="text-brand-navy flex items-start gap-2 text-sm leading-relaxed"
-                        >
-                          <Check
-                            className="text-brand-blue mt-0.5 size-4 shrink-0"
-                            aria-hidden="true"
-                          />
-                          <span>{deliverable}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Relevant Project Experience Footer */}
-                <div className="border-border bg-brand-blue-soft/55 border-t px-6 py-4">
-                  <p className="text-brand-navy text-xs leading-relaxed sm:text-sm">
-                    <span className="text-brand-blue font-semibold">
-                      Relevant Project Experience:{' '}
-                    </span>
-                    {service.relevantExperience}
-                  </p>
-                </div>
-              </Card>
+                </article>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGroup>
+
+        <Reveal>
+          <p className="text-muted-foreground text-sm">
+            Looking for ongoing software maintenance, technical consulting, or a Kibroo deployment?{' '}
+            <Link
+              href="/contact/?service=not-sure"
+              className="text-brand-blue font-semibold hover:underline"
+            >
+              Tell us about your requirements →
+            </Link>
+          </p>
+        </Reveal>
       </Container>
     </Section>
   );

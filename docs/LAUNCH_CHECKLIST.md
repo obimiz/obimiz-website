@@ -2,31 +2,38 @@
 
 Use this checklist before promoting the Obimiz Website & Professional Portfolio to a live custom domain.
 
-## 1. Required Business Inputs Before Public Go-Live
+## 1. Completed Brand, Profile & Contact Integrations
 
-- [ ] **Verified Production Domain**: Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://your-verified-domain.com`) in the hosting environment so canonical URLs, Open Graph URLs, `sitemap.xml`, `robots.txt`, and JSON-LD emit absolute production URLs.
-- [ ] **Official Contact Details**: Configure verified `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_CONTACT_EMAIL`, and `NEXT_PUBLIC_CONTACT_PHONE` (or set directly in `src/content/contact.ts`).
-- [ ] **Verified Social Links**: Configure `NEXT_PUBLIC_GITHUB_URL` and `NEXT_PUBLIC_LINKEDIN_URL` where approved.
-- [ ] **Approved Obimiz Logo**: Add logo asset to `public/brand/` and set `OBIMIZ_BRAND.approvedLogoPath` in `src/content/brand.ts`.
-- [ ] **Founder Portrait & Résumé**: Add approved Titus Mbanu portrait and PDF résumé to `public/founder/` and configure `src/content/founder.ts`.
-- [ ] **Genuine Project Screenshots & URLs**: Add verified screenshots for Kibroo, Zeller Resources Enterprises, Image Grant Technology, and approved Kibroo implementations to `public/projects/`; add public URLs for Kibroo and Zeller Resources once live.
+- [x] **Approved Obimiz Logo & Derived Brand Icons**: Integrated `public/brand/obimiz-logo.png`, logo-derived `src/app/icon.png` (`64×64`), `src/app/apple-icon.png` (`180×180`), and `public/og-obimiz.png` (`1200×630`).
+- [x] **Founder Identity & Credentials**: Integrated **Titus Obinna Mbanu** (_Founder & Software Engineer, Obimiz_, 4 years experience, B.Sc. Communication Technology — NOUN, Certificate in Software Engineering — ALX Africa) across `/`, `/about/`, `/titus-obinna-mbanu/` (plus static `/titus-mbanu/` redirect), and `Person` JSON-LD.
+- [x] **Founder Portrait**: Optimised headshot integrated at `public/founder/titus-obinna-mbanu.jpg`.
+- [x] **Official Contact Details**: Verified email (`founder@kibroo.com`), WhatsApp (`2347030616144`), telephone (`+2347030616144`), LinkedIn (`https://www.linkedin.com/in/obinna-mbanu`), and GitHub (`https://github.com/obimiz`) configured and integrated.
+- [x] **Live Product & Client URLs**: Configured `https://kibroo.com`, `https://app.kibroo.com`, `https://zeller-resources-electronics-commerce.onrender.com/`, `https://imagegranttech.com/`, and public repo `https://github.com/obimiz/eye-clinic-system-`.
 
-## 2. Engineering & Automated QA Gates (Completed)
+## 2. Remaining Inputs Required Before Public Custom-Domain Launch
+
+- [ ] **Verified Obimiz Production Domain**: Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://your-verified-domain.com`) in the hosting environment and rebuild so `sitemap.xml` emits all 16 absolute `<loc>` URLs, `robots.txt` includes `Sitemap:`, and `og:image`, canonical links, and JSON-LD resolve to the verified production domain.
+- [ ] **Approved Founder Résumé PDF**: Place approved PDF at `public/founder/titus-obinna-mbanu-resume.pdf` and set `resumePath: '/founder/titus-obinna-mbanu-resume.pdf'` in `src/content/founder.ts` (suggested filename `Titus_Obinna_Mbanu_Resume.pdf` is preconfigured).
+- [ ] **Genuine Project Screenshots**: Add verified screenshots for Kibroo, Zeller Resources Enterprises, Image Grant Technology, Eye Clinic Management System, Clinic Management System, and approved Kibroo customer implementations to `public/projects/`.
+
+## 3. Engineering, Privacy, Accessibility & QA Gates (Completed)
 
 - [x] `npm run lint` passes with 0 errors and 0 warnings.
 - [x] `npm run type-check` (`next typegen && tsc --noEmit`) passes with strict TypeScript.
 - [x] `npm run format:check` passes across all repository files.
-- [x] `npm test` architecture & content integrity tests pass.
-- [x] `npm run build` generates clean static export into `out/` (20/20 static routes & assets).
-- [x] `npm run verify:export` passes with 0 broken internal links, 0 heading hierarchy errors, valid JSON-LD, and verified disclosures.
-- [x] `npm audit` reviewed and relevant vulnerabilities resolved.
+- [x] `npm test` passes all architecture, WCAG 2.2 AA contrast, approved logo/icon/headshot, founder identity, mobile nav, form, local-font, repository privacy, and sitemap regression tests.
+- [x] `npm run build` generates clean offline-capable static export into `out/` using self-hosted SIL OFL 1.1 local fonts.
+- [x] `npm run verify:export` passes with 0 broken links, 0 private-repository leaks, 0 stale founder names, 0 heading hierarchy errors, valid `og:image`/`twitter:image`, valid `apple-touch-icon`, valid JSON-LD, and valid `sitemap.xml`.
+- [x] `npm audit` reports 0 vulnerabilities across all dependencies.
 - [x] No backend, database, auth, CMS, or exposed server secrets exist.
 
-## 3. Hosting, DNS & Post-Launch Verification
+## 4. Hosting, DNS & Post-Launch Verification
 
 - [ ] Connect GitHub repository to approved static host (Cloudflare Pages or Vercel) with build command `npm run build` and output directory `out`.
+- [ ] Configure `NEXT_PUBLIC_SITE_URL` and official `NEXT_PUBLIC_*` contact environment variables in the hosting dashboard.
 - [ ] Inspect Preview deployment across mobile (`375px`), tablet (`768px`), and desktop (`1280px+`) viewports.
-- [ ] Test WhatsApp enquiry handoff, Email (`mailto:`) handoff, click-to-call (`tel:`), and `https://imagegranttech.com` on a real mobile device and desktop browser.
+- [ ] Verify `/titus-mbanu/` redirects cleanly to `/titus-obinna-mbanu/`.
+- [ ] Test WhatsApp enquiry handoff (`2347030616144`), Email handoff (`founder@kibroo.com`), click-to-call (`+2347030616144`), and all external project/social URLs on a real device.
 - [ ] Verify custom 404 page renders on an unknown route (e.g. `/non-existent-route/`).
 - [ ] Configure custom domain DNS, enforce HTTPS redirect, and verify security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`).
-- [ ] Submit live `sitemap.xml` to Google Search Console and validate structured data with Google Rich Results Test.
+- [ ] Submit live `sitemap.xml` to Google Search Console and validate `og:image` preview cards and JSON-LD structured data.

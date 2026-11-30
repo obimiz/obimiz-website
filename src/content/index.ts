@@ -8,11 +8,14 @@ export {
   KIBROO_CAPABILITY_PILLARS,
   KIBROO_CUSTOMER_IMPLEMENTATIONS,
   PROJECT_CASE_STUDIES,
+  PRODUCTS_IN_DEVELOPMENT,
   getAllProjectSlugs,
   getProjectBySlug,
   getRelatedProjects,
 } from './projects';
 export {
+  HERO_CONTENT,
+  PRE_FOOTER_CTA,
   TRACTION_STATS,
   TRACTION_DISCLOSURE_NOTE,
   OBIMIZ_INTRO,
@@ -41,13 +44,20 @@ export {
 } from './services';
 export {
   CONTACT_CONFIG,
+  CONTACT_AVAILABILITY,
   CONTACT_HERO,
   ENQUIRY_SERVICE_OPTIONS,
   ENQUIRY_BUDGET_OPTIONS,
   ENQUIRY_TIMELINE_OPTIONS,
+  resolveEnquiryServiceParam,
+  validateContactEmail,
+  validateWhatsAppDigits,
+  validatePhoneNumber,
+  validateHttpsUrl,
   formatEnquiryMessage,
   buildWhatsAppEnquiryUrl,
   buildEmailEnquiryUrl,
   type ContactConfig,
+  type ContactChannelAvailability,
   type ProjectEnquiryFormValues,
 } from './contact';

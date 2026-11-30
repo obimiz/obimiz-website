@@ -6,6 +6,52 @@ import type {
   TractionStat,
 } from '@/types/content';
 
+export const HERO_CONTENT = {
+  positioningLabel: 'Software Engineering & Business Technology',
+  headline: 'Software Built for Business Growth.',
+  supportingText:
+    'Obimiz designs and builds custom business software, SaaS platforms, websites, mobile applications, e-commerce systems, and automation that simplify operations and support lasting growth.',
+  primaryCta: {
+    label: 'Start a Project',
+    href: '/contact/',
+  },
+  secondaryCta: {
+    label: 'Explore Our Work',
+    href: '/projects/',
+  },
+  credibilityIndicators: [
+    {
+      value: '4 Years',
+      label: 'Founder Engineering Experience',
+      detail: 'Titus Obinna Mbanu',
+    },
+    {
+      value: '5 Businesses',
+      label: 'Onboarded Through Kibroo',
+      detail: 'Active commercial onboarding',
+    },
+    {
+      value: '9+ Branches',
+      label: 'Documented Business Branches',
+      detail: 'Multi-branch retail operations',
+    },
+    {
+      value: '3 Cities',
+      label: 'Customer Operations Reach',
+      detail: 'Lagos, Abuja & Onitsha',
+    },
+  ],
+  credibilityNote:
+    'Founder engineering experience reflects Titus Obinna Mbanu’s career and is distinct from Obimiz’s company operating history.',
+} as const;
+
+export const PRE_FOOTER_CTA = {
+  heading: 'Have a project in mind?',
+  supportingText: "Let's build something that moves your business forward.",
+  ctaLabel: 'Discuss Your Project',
+  ctaHref: '/contact/',
+} as const;
+
 export const TRACTION_STATS: readonly TractionStat[] = [
   {
     id: 'businesses-onboarded',

@@ -1,117 +1,152 @@
-import { Check, CheckCircle2 } from 'lucide-react';
-import { Container, Section, SectionHeading } from '@/components/shared';
-import { Badge, Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui';
-import { FOUNDER_PROFILE } from '@/content';
+import Link from 'next/link';
+import { ArrowRight, ExternalLink } from 'lucide-react';
+import {
+  Container,
+  ProjectVisualStage,
+  Reveal,
+  Section,
+  SectionHeading,
+  StaggerGroup,
+  StaggerItem,
+  type ProjectVisualTheme,
+} from '@/components/shared';
+import { FOUNDER_PROFILE, PRODUCTS_IN_DEVELOPMENT, getProjectBySlug } from '@/content';
+
+const PROJECT_THEME_MAP: Record<string, ProjectVisualTheme> = {
+  kibroo: 'kibroo',
+  'zeller-resources': 'zeller',
+  'image-grant-technology': 'image-grant',
+};
 
 export function FounderExperienceSection() {
   return (
-    <>
-      {/* Software Development Experience */}
-      <Section surface="white" spacing="md" bordered="bottom">
-        <Container className="flex flex-col gap-10">
-          <SectionHeading
-            eyebrow="Software Development Experience"
-            title="Leadership rooted in shipped commercial platforms"
-            description="Focused experience building and implementing multi-branch business software, e-commerce systems, and commercial technology platforms through Obimiz."
-          />
-
-          <div className="grid gap-6 lg:grid-cols-2">
-            {FOUNDER_PROFILE.experienceTracks.map((track) => (
-              <Card key={track.title} variant="muted" padding="md" className="gap-4">
-                <div className="flex flex-col gap-1">
-                  <span className="text-brand-blue font-mono text-xs tracking-wider uppercase">
-                    {track.context}
-                  </span>
-                  <h3 className="font-display text-brand-navy text-lg font-semibold">
-                    {track.title}
-                  </h3>
-                  <p className="text-muted-foreground pt-1 text-sm leading-relaxed">
-                    {track.summary}
-                  </p>
-                </div>
-
-                <ul className="border-border flex flex-col gap-2.5 border-t pt-4">
-                  {track.focusPoints.map((point) => (
-                    <li
-                      key={point}
-                      className="text-brand-navy flex items-start gap-2.5 text-sm leading-relaxed"
-                    >
-                      <CheckCircle2
-                        className="text-brand-blue mt-0.5 size-4 shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </Card>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      {/* Selected Projects */}
-      <Section
-        id="selected-projects"
-        surface="navy"
-        spacing="md"
-        bordered="both"
-        className="surface-grid-navy"
-      >
-        <Container className="flex flex-col gap-10">
+    <Section id="selected-projects" surface="white" spacing="md">
+      <Container className="flex flex-col gap-9">
+        <Reveal>
           <SectionHeading
             eyebrow="Selected Projects"
-            title="Key platforms architected and delivered"
-            description="Production software projects led through Obimiz — covering multi-branch SaaS, electronics e-commerce, and commercial technology platforms."
-            tone="inverse"
+            title="Commercial platforms and active product engineering"
           />
+        </Reveal>
 
-          <div className="grid gap-6 lg:grid-cols-3">
-            {FOUNDER_PROFILE.selectedProjects.map((project) => (
-              <Card key={project.slug} variant="navy" className="h-full justify-between">
-                <div>
-                  <CardHeader className="pb-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] text-blue-300 uppercase">
-                        {project.category}
-                      </span>
-                      <Badge variant="inverse">{project.status}</Badge>
+        <StaggerGroup className="grid gap-6 lg:grid-cols-3">
+          {FOUNDER_PROFILE.selectedProjects.map((project) => {
+            const fullProject = getProjectBySlug(project.slug);
+            const cover = fullProject?.coverImagePath ?? fullProject?.screenshots[0]?.src;
+            const host = project.appUrl
+              ? new URL(project.appUrl).host
+              : project.liveUrl
+                ? new URL(project.liveUrl).host
+                : project.category;
+
+            return (
+              <StaggerItem key={project.slug}>
+                <article className="group card-interactive-premium border-border hover:border-brand-blue/35 flex h-full flex-col justify-between overflow-hidden rounded-2xl border bg-white">
+                  <div>
+                    <ProjectVisualStage
+                      imageSrc={cover}
+                      imageAlt={project.name}
+                      hostLabel={host}
+                      categoryLabel={project.name}
+                      statusLabel={project.status}
+                      statusTone={project.statusTone}
+                      theme={PROJECT_THEME_MAP[project.slug] ?? 'kibroo'}
+                      aspect="card"
+                    />
+
+                    <div className="flex flex-col gap-2 p-5">
+                      <p className="text-brand-blue text-xs font-semibold">{project.category}</p>
+                      <h3 className="font-display text-brand-navy text-lg font-semibold">
+                        {project.name}
+                      </h3>
+                      <p className="text-muted-foreground text-sm leading-relaxed">
+                        {project.engineeringFocus}
+                      </p>
+                      {project.note ? (
+                        <p className="text-muted-foreground text-xs leading-relaxed">
+                          {project.note}
+                        </p>
+                      ) : null}
                     </div>
-                    <CardTitle className="pt-1 text-white">{project.name}</CardTitle>
-                  </CardHeader>
+                  </div>
 
-                  <CardContent className="flex flex-col gap-4 pt-0">
-                    <p className="text-brand-navy-muted text-sm leading-relaxed">
-                      {project.engineeringFocus}
-                    </p>
+                  <div className="border-border/80 flex flex-wrap items-center gap-4 border-t px-5 py-3.5 text-sm">
+                    <Link
+                      href={`/projects/${project.slug}/`}
+                      className="text-brand-navy hover:text-brand-blue inline-flex items-center gap-1 font-semibold transition-colors"
+                    >
+                      View Project
+                      <ArrowRight
+                        className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </Link>
 
-                    <ul className="border-brand-navy-border flex flex-col gap-2 border-t pt-3.5">
-                      {project.technicalScope.map((scope) => (
-                        <li
-                          key={scope}
-                          className="flex items-start gap-2 text-xs leading-relaxed text-white/90"
-                        >
-                          <Check
-                            className="mt-0.5 size-3.5 shrink-0 text-blue-300"
-                            aria-hidden="true"
-                          />
-                          <span>{scope}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
+                    {project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground hover:text-brand-blue inline-flex items-center gap-1 text-xs font-medium transition-colors"
+                      >
+                        Website
+                        <ExternalLink className="size-3" aria-hidden="true" />
+                      </a>
+                    ) : null}
+
+                    {project.appUrl ? (
+                      <a
+                        href={project.appUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground hover:text-brand-blue inline-flex items-center gap-1 text-xs font-medium transition-colors"
+                      >
+                        App
+                        <ExternalLink className="size-3" aria-hidden="true" />
+                      </a>
+                    ) : null}
+                  </div>
+                </article>
+              </StaggerItem>
+            );
+          })}
+        </StaggerGroup>
+
+        {/* Concise Healthcare R&D Note */}
+        <Reveal>
+          <div className="border-border bg-surface-muted/70 rounded-2xl border p-6">
+            <div>
+              <h3 className="font-display text-brand-navy text-base font-semibold">
+                Products in Development (Healthcare R&amp;D)
+              </h3>
+              <p className="text-muted-foreground mt-0.5 text-xs">
+                Proprietary internal products under active engineering — not yet commercially
+                launched; detailed progress estimates are documented inside each project page.
+              </p>
+            </div>
+
+            <div className="border-border mt-4 grid gap-4 border-t pt-4 sm:grid-cols-2">
+              {PRODUCTS_IN_DEVELOPMENT.map((product) => (
+                <div key={product.slug} className="flex flex-col gap-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <Link
+                      href={`/projects/${product.slug}/`}
+                      className="font-display text-brand-navy hover:text-brand-blue text-sm font-semibold transition-colors"
+                    >
+                      {product.name}
+                    </Link>
+                    <span className="text-warning inline-flex items-center gap-1.5 text-xs font-medium">
+                      <span aria-hidden="true" className="bg-warning size-1.5 rounded-full" />
+                      In Development
+                    </span>
+                  </div>
+                  <p className="text-muted-foreground text-xs leading-relaxed">{product.tagline}</p>
                 </div>
-
-                {project.note ? (
-                  <CardFooter className="border-brand-navy-border bg-brand-navy/60 border-t py-3.5">
-                    <p className="text-brand-navy-muted text-xs leading-relaxed">{project.note}</p>
-                  </CardFooter>
-                ) : null}
-              </Card>
-            ))}
+              ))}
+            </div>
           </div>
-        </Container>
-      </Section>
-    </>
+        </Reveal>
+      </Container>
+    </Section>
   );
 }

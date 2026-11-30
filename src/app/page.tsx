@@ -5,13 +5,8 @@ import {
   FeaturedProjectsSection,
   FinalCTASection,
   HeroSection,
-  IndustriesSection,
-  KibrooShowcaseSection,
-  ProcessSection,
   ServicesSection,
-  TestimonialsSection,
   TractionSection,
-  WhyObimizSection,
 } from '@/features/home';
 import { buildPageMetadata } from '@/lib/seo';
 
@@ -27,14 +22,9 @@ export default function HomePage() {
     <>
       <HeroSection />
       <TractionSection />
-      <AboutIntroSection />
       <ServicesSection />
       <FeaturedProjectsSection />
-      <KibrooShowcaseSection />
-      <IndustriesSection />
-      <WhyObimizSection />
-      <ProcessSection />
-      <TestimonialsSection />
+      <AboutIntroSection />
       <FinalCTASection />
     </>
   );

@@ -7,5 +7,6 @@ export { KibrooShowcaseSection } from './kibroo-showcase-section';
 export { IndustriesSection } from './industries-section';
 export { WhyObimizSection } from './why-obimiz-section';
 export { ProcessSection } from './process-section';
+export { HomeFounderSection } from './founder-section';
 export { TestimonialsSection } from './testimonials-section';
 export { FinalCTASection } from './final-cta-section';

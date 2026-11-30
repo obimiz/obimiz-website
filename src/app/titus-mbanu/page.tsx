@@ -1,30 +1,60 @@
 import type { Metadata } from 'next';
-import { JsonLd } from '@/components/shared';
-import {
-  FounderContactSection,
-  FounderExperienceSection,
-  FounderHeroSection,
-  FounderSkillsSection,
-} from '@/features/founder';
-import { buildPageMetadata } from '@/lib/seo';
-import { buildPersonJsonLd } from '@/lib/structured-data';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { Container, Section } from '@/components/shared';
+import { StaticRedirect } from '@/components/shared/static-redirect';
+import { Badge, Button, Card } from '@/components/ui';
+import { FOUNDER_PROFILE } from '@/content';
+import { buildAbsoluteOrRelativeUrl } from '@/lib/seo';
 
-export const metadata: Metadata = buildPageMetadata({
-  title: 'Titus Mbanu — Founder & Principal Software Engineer',
+const TARGET_PATH = FOUNDER_PROFILE.portfolioPath;
+
+export const metadata: Metadata = {
+  title: 'Redirecting to Titus Obinna Mbanu — Founder Portfolio',
   description:
-    'Professional portfolio of Titus Mbanu, Founder of Obimiz — specialising in SaaS architecture, full-stack development, database design, integrations, and deployment.',
-  path: '/titus-mbanu/',
-  type: 'profile',
-});
+    'This legacy route redirects to the updated founder portfolio for Titus Obinna Mbanu at /titus-obinna-mbanu/.',
+  alternates: {
+    canonical: buildAbsoluteOrRelativeUrl(TARGET_PATH),
+  },
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 
-export default function FounderPortfolioPage() {
+export default function LegacyFounderRoutePage() {
   return (
     <>
-      <JsonLd data={buildPersonJsonLd()} />
-      <FounderHeroSection />
-      <FounderSkillsSection />
-      <FounderExperienceSection />
-      <FounderContactSection />
+      <meta httpEquiv="refresh" content={`0; url=${TARGET_PATH}`} />
+      <StaticRedirect to={TARGET_PATH} />
+
+      <Section surface="white" spacing="lg" className="surface-grid-light">
+        <Container size="narrow">
+          <Card variant="elevated" padding="lg" className="gap-5 bg-white">
+            <Badge variant="soft" className="font-mono text-[11px] uppercase">
+              Updated Route
+            </Badge>
+            <h1 className="font-display text-brand-navy text-2xl font-bold tracking-tight sm:text-3xl">
+              Redirecting to {FOUNDER_PROFILE.name}&apos;s Portfolio
+            </h1>
+            <p className="text-muted-foreground text-sm leading-relaxed sm:text-base">
+              The founder portfolio route has moved to{' '}
+              <code className="bg-surface-subtle text-brand-navy rounded px-1.5 py-0.5 font-mono text-xs">
+                {TARGET_PATH}
+              </code>
+              . If you are not redirected automatically, select the button below.
+            </p>
+            <div>
+              <Button asChild size="lg">
+                <Link href={TARGET_PATH}>
+                  Continue to Founder Portfolio
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
+          </Card>
+        </Container>
+      </Section>
     </>
   );
 }

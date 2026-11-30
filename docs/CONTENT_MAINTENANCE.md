@@ -39,9 +39,9 @@ npm run format && npm run lint && npm run type-check && npm test && npm run buil
 ## 4. Updating Founder Profile, Portrait & Résumé
 
 - **File**: `src/content/founder.ts`
-- **Portrait**: Place an optimised image in `public/founder/titus-mbanu.webp` (or `.jpg`) and set `photoPath: '/founder/titus-mbanu.webp'`.
-- **Résumé**: Place the approved PDF in `public/founder/titus-mbanu-resume.pdf` and set `resumePath: '/founder/titus-mbanu-resume.pdf'`. Both `/about` and `/titus-mbanu` automatically switch from "Request Résumé" to a direct PDF download button.
-- **External links**: Set verified URLs in `FOUNDER_PROFILE.links` (or via environment variables).
+- **Portrait**: Optimised founder headshot is integrated at `public/founder/titus-obinna-mbanu.jpg`.
+- **Résumé**: Place the approved PDF at `public/founder/titus-obinna-mbanu-resume.pdf` and set `resumePath: '/founder/titus-obinna-mbanu-resume.pdf'`. The homepage, `/about/`, and `/titus-obinna-mbanu/` automatically switch from "Request Résumé" to a direct PDF download (`Titus_Obinna_Mbanu_Resume.pdf`).
+- **External links**: Verified GitHub, LinkedIn, and email URLs flow automatically from `CONTACT_CONFIG`.
 
 ## 5. Updating Contact Details
 

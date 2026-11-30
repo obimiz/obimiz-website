@@ -1,31 +1,36 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import { SiteShell } from '@/components/layout';
 import { JsonLd } from '@/components/shared';
 import { SITE_METADATA } from '@/content';
-import { getVerifiedSiteUrl } from '@/lib/seo';
+import { buildAbsoluteAssetUrl, DEFAULT_OG_IMAGE, getVerifiedSiteUrl } from '@/lib/seo';
 import { buildOrganizationJsonLd } from '@/lib/structured-data';
 import './globals.css';
 
-const inter = Inter({
+// Self-hosted SIL OFL 1.1 licensed variable fonts (zero build-time Google Fonts network dependency)
+const inter = localFont({
+  src: '../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
   variable: '--font-inter',
-  subsets: ['latin'],
   display: 'swap',
+  weight: '100 900',
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const plusJakartaSans = localFont({
+  src: '../../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2',
   variable: '--font-plus-jakarta',
-  subsets: ['latin'],
   display: 'swap',
+  weight: '200 800',
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const jetbrainsMono = localFont({
+  src: '../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2',
   variable: '--font-jetbrains-mono',
-  subsets: ['latin'],
   display: 'swap',
+  weight: '100 800',
 });
 
 const verifiedSiteUrl = getVerifiedSiteUrl();
+const ogImageUrl = buildAbsoluteAssetUrl(DEFAULT_OG_IMAGE.url);
 
 export const metadata: Metadata = {
   ...(verifiedSiteUrl ? { metadataBase: new URL(verifiedSiteUrl) } : {}),
@@ -44,11 +49,20 @@ export const metadata: Metadata = {
     siteName: SITE_METADATA.name,
     title: SITE_METADATA.title,
     description: SITE_METADATA.description,
+    images: [
+      {
+        url: ogImageUrl,
+        width: DEFAULT_OG_IMAGE.width,
+        height: DEFAULT_OG_IMAGE.height,
+        alt: DEFAULT_OG_IMAGE.alt,
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: SITE_METADATA.title,
     description: SITE_METADATA.description,
+    images: [ogImageUrl],
   },
   robots: {
     index: true,

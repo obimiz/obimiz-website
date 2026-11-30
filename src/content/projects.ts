@@ -9,9 +9,9 @@ import type {
 
 export const PORTFOLIO_HERO = {
   eyebrow: 'Our Work & Case Studies',
-  title: 'Production software products, client platforms, and real business implementations.',
+  title: 'Live proprietary platforms, completed client projects, and software in development.',
   description:
-    'Explore Obimiz’s flagship multi-tenant business management SaaS (Kibroo), completed client platforms for Zeller Resources Enterprises and Image Grant Technology, and five documented customer implementations.',
+    'Explore Obimiz’s flagship business management platform (Kibroo), completed client platforms for Zeller Resources Enterprises and Image Grant Technology, five documented customer implementations, and proprietary healthcare products currently in active development.',
 } as const;
 
 export const PORTFOLIO_CATEGORIES: readonly {
@@ -22,21 +22,26 @@ export const PORTFOLIO_CATEGORIES: readonly {
   {
     id: 'all',
     label: 'All Work',
-    description: 'Products, client platforms, and customer implementations',
+    description: 'All live products, client projects, in-development builds, and implementations',
   },
   {
-    id: 'our-products',
-    label: 'Our Products',
-    description: 'Flagship Obimiz SaaS software',
+    id: 'live-proprietary-products',
+    label: 'Live Proprietary Products',
+    description: 'Commercial software products built and operated by Obimiz',
   },
   {
-    id: 'client-projects',
-    label: 'Client Projects',
-    description: 'Completed bespoke commercial platforms',
+    id: 'completed-client-projects',
+    label: 'Completed Client Projects',
+    description: 'Completed commercial platforms delivered for clients',
+  },
+  {
+    id: 'products-in-development',
+    label: 'Products in Development',
+    description: 'Future Obimiz proprietary products under active engineering',
   },
   {
     id: 'business-implementations',
-    label: 'Business Implementations',
+    label: 'Business Implementation Case Studies',
     description: 'Documented Kibroo customer deployments',
   },
 ];
@@ -45,48 +50,51 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
   {
     slug: 'kibroo',
     name: 'Kibroo',
-    category: 'Flagship Business Management SaaS',
-    status: 'Active Deployment',
+    category: 'Proprietary Commercial SaaS Product',
+    status: 'Live & Operational',
     statusTone: 'success',
     summary:
-      'Integrated multi-tenant business management SaaS built by Obimiz to unify retail operations, POS, inventory, accounting, online storefronts, suppliers, stock taking, project and job costing, price levels, trading-day controls, and staff access.',
+      'Integrated Business Management and Operations Platform with expanding ERP-style capabilities — unifying POS, sales, inventory, accounting, storefront, suppliers, stock taking, job costing, credit & debtor tracking, expenses, analytics, roles, trading-day controls, and newly implemented payroll and staff wallet management.',
     highlights: [
-      'Retail POS, inventory, stock taking & warehouse controls',
-      'Integrated accounting, suppliers & project/job costing',
-      'Online storefront, price levels, trading-day & staff access controls',
+      'POS, inventory, accounting, storefront, suppliers & stock taking',
+      'Credit & debtor tracking, expense management, analytics & job costing',
+      'Branch & warehouse controls, roles, payroll & staff wallet management',
     ],
     technicalNote:
-      'Five businesses onboarded with at least nine documented branches, one confirmed warehouse, and over 40 combined reported staff and users across Lagos, Abuja, and Onitsha.',
-    liveUrl: undefined,
-    imagePath: undefined,
-    imageAlt: 'Kibroo business management SaaS interface preview',
+      'Live at kibroo.com and app.kibroo.com. Five businesses onboarded across Lagos, Abuja, and Onitsha (9+ documented branches, 1 confirmed warehouse, 40+ reported staff and users).',
+    liveUrl: 'https://kibroo.com',
+    appUrl: 'https://app.kibroo.com',
+    imagePath: '/Kibroo-landingpage.jpg',
+    imageAlt:
+      'Kibroo business management platform landing page showing workspace overview and operations modules',
     featured: true,
   },
   {
     slug: 'zeller-resources',
     name: 'Zeller Resources Enterprises',
-    category: 'Electronics E-Commerce Platform',
-    status: 'Completed · API Pending',
+    category: 'Client Project — Electronics E-commerce',
+    status: 'Development Completed',
     statusTone: 'warning',
     summary:
-      'Completed electronics e-commerce platform featuring structured product catalogues, technical specifications, commerce workflows, and a FirstBank-related asset acquisition financing workflow.',
+      'Completed electronics e-commerce platform featuring structured product catalogues, technical specifications, commerce and order workflows, and a FirstBank-related asset acquisition financing workflow.',
     highlights: [
       'Electronics product catalogue, specifications & commerce flows',
       'FirstBank-related asset acquisition financing workflow',
       'Order & administrative management capabilities',
     ],
     technicalNote:
-      'Website development is completed; FirstBank API integration remains pending. Does not represent a direct partnership between Obimiz and FirstBank.',
-    liveUrl: undefined,
-    imagePath: undefined,
-    imageAlt: 'Zeller Resources Enterprises electronics e-commerce platform preview',
+      'Development completed; FirstBank API integration remains pending. Does not imply a direct partnership between Obimiz and FirstBank.',
+    liveUrl: 'https://zeller-resources-electronics-commerce.onrender.com/',
+    imagePath: '/Zeller-resources.jpg',
+    imageAlt:
+      'Zeller Resources Enterprises electronics e-commerce storefront with featured products and FirstBank financing workflow',
     featured: true,
   },
   {
     slug: 'image-grant-technology',
     name: 'Image Grant Technology',
-    category: 'Commercial Technology Platform',
-    status: 'Completed · Live',
+    category: 'Client Project — LED Screen & Digital Bell Solutions',
+    status: 'Completed & Live',
     statusTone: 'default',
     summary:
       'Completed LED screen and digital bell solutions platform presenting product sales displays, project showcases and galleries, quotation requests, and specialised business application capabilities.',
@@ -95,19 +103,20 @@ export const FEATURED_PROJECTS: readonly FeaturedProject[] = [
       'Completed project showcases and media galleries',
       'Structured project quotation requests & specialised web workflows',
     ],
-    technicalNote: 'Live website available at imagegranttech.com.',
-    liveUrl: 'https://imagegranttech.com',
-    imagePath: undefined,
-    imageAlt: 'Image Grant Technology LED screen and digital bell solutions platform preview',
+    technicalNote: 'Completed and live at imagegranttech.com.',
+    liveUrl: 'https://imagegranttech.com/',
+    imagePath: '/imagegranttech.jpg',
+    imageAlt:
+      'Image Grant Technology website showcasing LED screen and automatic digital bell solutions',
     featured: true,
   },
 ];
 
 export const KIBROO_MODULES: readonly KibrooModule[] = [
   {
-    name: 'Retail Operations',
+    name: 'POS & Sales Management',
     description:
-      'Streamlined point-of-sale and counter workflows built for multi-branch retail teams.',
+      'Streamlined point-of-sale and counter sales workflows for retail and wholesale teams.',
     iconName: 'store',
   },
   {
@@ -117,19 +126,19 @@ export const KIBROO_MODULES: readonly KibrooModule[] = [
     iconName: 'boxes',
   },
   {
-    name: 'Accounting',
+    name: 'Integrated Accounting',
     description:
-      'Integrated financial tracking aligned directly with day-to-day commercial activity.',
+      'Financial tracking aligned directly with day-to-day commercial sales and operations.',
     iconName: 'calculator',
   },
   {
-    name: 'Online Storefront',
+    name: 'Storefront & Digital Commerce',
     description:
-      'Customer-facing commerce connected to live product catalogues and stock controls.',
+      'Customer-facing commerce connected to structured product catalogues and stock controls.',
     iconName: 'globe',
   },
   {
-    name: 'Suppliers',
+    name: 'Suppliers & Procurement',
     description: 'Structured vendor records, procurement tracking, and replenishment visibility.',
     iconName: 'truck',
   },
@@ -146,7 +155,7 @@ export const KIBROO_MODULES: readonly KibrooModule[] = [
     iconName: 'briefcase',
   },
   {
-    name: 'Price Levels',
+    name: 'Configured Price Levels',
     description:
       'Flexible pricing tiers for retail, wholesale, and customer-specific commercial terms.',
     iconName: 'tags',
@@ -157,10 +166,51 @@ export const KIBROO_MODULES: readonly KibrooModule[] = [
     iconName: 'calendar-clock',
   },
   {
-    name: 'Staff Access',
-    description:
-      'Role-based permissions governing what each staff member can view, process, or approve.',
+    name: 'Staff Access Controls',
+    description: 'Operational boundaries governing what staff can view, process, or approve.',
     iconName: 'shield-check',
+  },
+  {
+    name: 'Branch & Warehouse Management',
+    description: 'Coordinate multi-branch shelves and central warehouse stock holdings seamlessly.',
+    iconName: 'building-2',
+  },
+  {
+    name: 'Credit & Debtor Management',
+    description:
+      'Track customer credit sales, outstanding debtor balances, and settlement history.',
+    iconName: 'credit-card',
+  },
+  {
+    name: 'Expense Management',
+    description:
+      'Structured operational expenditure recording and categorisation across locations.',
+    iconName: 'receipt',
+  },
+  {
+    name: 'Reporting & Analytics',
+    description:
+      'Operational summaries covering sales performance, stock status, and daily trading.',
+    iconName: 'bar-chart-3',
+  },
+  {
+    name: 'Roles & Permissions',
+    description:
+      'Granular role definitions separating cashiers, storekeepers, managers, and owners.',
+    iconName: 'user-cog',
+  },
+  {
+    name: 'Payroll Management',
+    description: 'Internal staff payroll tracking and structured salary cycle administration.',
+    isNew: true,
+    iconName: 'banknote',
+  },
+  {
+    name: 'Staff Wallet Management',
+    description:
+      'Internal operational staff wallet and balance tracking within business workflows.',
+    isNew: true,
+    iconName: 'wallet',
   },
 ];
 
@@ -172,8 +222,8 @@ export const KIBROO_CAPABILITY_PILLARS: readonly KibrooCapabilityPillar[] = [
       'Engineered to onboard and isolate multiple distinct businesses while sharing a disciplined, maintainable core platform.',
     details: [
       'Clean tenant separation across customer businesses, branches, users, and configurations',
-      'Modular capability activation aligned to retail, wholesale, hospitality, or project-based businesses',
-      'Centralised updates and consistent operational reliability across deployments',
+      'Modular capability structure aligned to retail, wholesale, hospitality, and technical businesses',
+      'Expanding ERP-style operational coverage without sacrificing ease of adoption',
     ],
   },
   {
@@ -188,14 +238,14 @@ export const KIBROO_CAPABILITY_PILLARS: readonly KibrooCapabilityPillar[] = [
     ],
   },
   {
-    id: 'integrated-accounting',
-    title: 'Integrated Accounting & Financial Management',
+    id: 'integrated-accounting-expenses',
+    title: 'Integrated Accounting, Credit, Debtors & Expenses',
     summary:
-      'Connects everyday commercial transactions directly to financial records for stronger oversight.',
+      'Connects everyday commercial transactions, customer credit balances, and operational expenses for clearer financial oversight.',
     details: [
-      'Unified sales, expense, and operational financial visibility',
-      'Reduced manual double-entry between sales counters and accounting records',
-      'Clearer financial accountability across multi-branch operations',
+      'Integrated accounting aligned directly with sales, procurement, and daily operations',
+      'Credit and debtor management tracking balances, receivables, and repayments',
+      'Structured expense management recording branch and company operating costs',
     ],
   },
   {
@@ -216,62 +266,65 @@ export const KIBROO_CAPABILITY_PILLARS: readonly KibrooCapabilityPillar[] = [
       'Brings structure to vendor purchasing, restocking, and routine physical inventory audits.',
     details: [
       'Centralised supplier records and procurement tracking',
-      'Structured stock-taking workflows to compare physical counts against system stock',
+      'Structured stock-taking workflows comparing physical counts against system records',
       'Variance visibility supporting loss prevention and replenishment planning',
     ],
   },
   {
-    id: 'project-job-costing',
-    title: 'Project & Job Costing',
+    id: 'project-job-costing-pricing',
+    title: 'Project & Job Costing + Configured Price Levels',
     summary:
-      'Tracks direct materials, project expenses, and commercial performance across installation or service jobs.',
+      'Supports project-based expenditures alongside structured retail, wholesale, and trade pricing rules.',
     details: [
-      'Structured job records linking issued stock and project costs',
-      'Clear visibility into project-level expenditures for contracting and technical businesses',
-      'Operational accountability from quotation and material allocation through completion',
-    ],
-  },
-  {
-    id: 'configured-price-levels',
-    title: 'Configured Price Levels',
-    summary:
-      'Supports multi-tier pricing rules cleanly across retail buyers, bulk purchasers, and trade accounts.',
-    details: [
-      'Pre-configured pricing tiers preventing ad-hoc or unauthorised counter discounting',
+      'Project and job costing linking issued materials and project expenses cleanly',
+      'Configured price levels preventing unauthorised counter discounting',
       'Consistent pricing enforcement across branches and staff roles',
-      'Flexible commercial structures for mixed retail and wholesale businesses',
     ],
   },
   {
-    id: 'trading-day-staff-access',
-    title: 'Trading-Day & Staff Access Controls',
+    id: 'branch-warehouse-trading-day',
+    title: 'Branch, Warehouse & Trading-Day Controls',
     summary:
-      'Enforces operational discipline around when sales can be recorded and who can execute sensitive actions.',
+      'Coordinates central warehouses and operating branches under disciplined daily trading controls.',
     details: [
-      'Controlled trading-day opening, closing, and daily operational cutoffs',
-      'Granular staff access restrictions limiting actions by branch and responsibility',
-      'Clear audit trail supporting owner oversight across remote locations',
-    ],
-  },
-  {
-    id: 'branch-warehouse-management',
-    title: 'Branch & Warehouse Management',
-    summary: 'Coordinates stock between central warehouses and operating retail or sales branches.',
-    details: [
-      'Dedicated multi-branch and central warehouse separation',
-      'Visibility into warehouse stock vs. branch shelf availability',
+      'Dedicated branch and warehouse separation for stock movements and holdings',
+      'Trading-day opening, closing, and daily reconciliation controls across locations',
       'Proven across businesses operating up to six branches across Lagos, Abuja, and Onitsha',
     ],
   },
   {
-    id: 'permissions-reporting-accountability',
-    title: 'Staff Permissions, Reporting & Accountability',
+    id: 'roles-permissions-analytics',
+    title: 'Roles, Permissions, Staff Access & Analytics',
     summary:
       'Gives business owners structured operational reporting and traceable staff accountability.',
     details: [
-      'Role-based permission sets separating cashiers, storekeepers, supervisors, and owners',
-      'Consolidated operational views across branches, stock taking, and daily trading',
-      'Reduced reliance on verbal updates or unverified end-of-day summaries',
+      'Granular roles, permissions, and staff access controls per branch and duty',
+      'Reporting and analytics across sales, inventory, expenses, and daily performance',
+      'Clear audit trail supporting owner oversight across remote operating locations',
+    ],
+  },
+  {
+    id: 'payroll-management',
+    title: 'Payroll Management',
+    summary:
+      'Newly implemented internal payroll workflows helping businesses structure staff compensation records alongside daily operations.',
+    isNew: true,
+    details: [
+      'Centralised staff payroll records within the Kibroo operations workspace',
+      'Structured salary cycle tracking aligned with internal expense oversight',
+      'Designed as an internal business administration module (not a regulated banking service)',
+    ],
+  },
+  {
+    id: 'staff-wallet-management',
+    title: 'Staff Wallet Management',
+    summary:
+      'Newly implemented internal staff wallet tracking supporting operational allowances, internal balances, and accountability.',
+    isNew: true,
+    details: [
+      'Internal balance and transaction tracking for authorised staff operational workflows',
+      'Clear visibility and role-governed oversight for business administrators',
+      'Strictly internal operational ledger tooling — does not represent banking or regulated financial services',
     ],
   },
 ];
@@ -284,7 +337,8 @@ export const KIBROO_CUSTOMER_IMPLEMENTATIONS: readonly KibrooCustomerImplementat
     footprintSummary: '3 branches · 1 warehouse · 10 reported staff',
     branchesCount: '3 branches',
     warehouseCount: '1 warehouse',
-    reportedUsersOrStaff: '10 reported staff (distinct from verified active software accounts)',
+    reportedUsersOrStaff:
+      '10 reported staff (not represented as verified active software accounts)',
     businessChallenges: [
       'Managing a wide catalogue of cosmetic products and variants across three retail branches and a central warehouse.',
       'Maintaining accurate stock visibility between warehouse replenishment and individual branch shelves.',
@@ -314,7 +368,7 @@ export const KIBROO_CUSTOMER_IMPLEMENTATIONS: readonly KibrooCustomerImplementat
     locations: 'Lagos, Abuja & Onitsha',
     branchesCount: '6 branches',
     reportedUsersOrStaff:
-      'Over 15 reported staff (distinct from verified active software accounts)',
+      'Over 15 reported staff (not represented as verified active software accounts)',
     businessChallenges: [
       'Coordinating sales, technical inventory, and daily operational controls across six geographically dispersed branches in Lagos, Abuja, and Onitsha.',
       'Tracking hardware stock, installation jobs, and multi-tier customer pricing without fragmented branch spreadsheets.',
@@ -341,7 +395,7 @@ export const KIBROO_CUSTOMER_IMPLEMENTATIONS: readonly KibrooCustomerImplementat
     title: 'Kiddies Superstore',
     sector: 'Retail & Family Superstore',
     footprintSummary: 'Onboarded on Kibroo · 3 reported users',
-    reportedUsersOrStaff: '3 reported users (distinct from verified active software accounts)',
+    reportedUsersOrStaff: '3 reported users (not represented as verified active software accounts)',
     businessChallenges: [
       'Tracking diverse retail inventory across children’s merchandise and everyday store items accurately.',
       'Keeping daily counter sales, stock replenishment, and store records organised without manual bookkeeping gaps.',
@@ -365,7 +419,7 @@ export const KIBROO_CUSTOMER_IMPLEMENTATIONS: readonly KibrooCustomerImplementat
     title: 'REEDIT Supermarket',
     sector: 'Supermarket & Grocery Retail',
     footprintSummary: 'Onboarded on Kibroo · 5 reported users',
-    reportedUsersOrStaff: '5 reported users (distinct from verified active software accounts)',
+    reportedUsersOrStaff: '5 reported users (not represented as verified active software accounts)',
     businessChallenges: [
       'Handling fast-moving supermarket items, frequent restocking, and high-frequency daily counter sales.',
       'Maintaining tight stock-taking accountability and clear daily trading-day reconciliations across store staff.',
@@ -389,7 +443,7 @@ export const KIBROO_CUSTOMER_IMPLEMENTATIONS: readonly KibrooCustomerImplementat
     title: 'Lounge & Restaurant Business',
     sector: 'Hospitality, Lounge & Dining',
     footprintSummary: 'Onboarded on Kibroo · 7 reported users',
-    reportedUsersOrStaff: '7 reported users (distinct from verified active software accounts)',
+    reportedUsersOrStaff: '7 reported users (not represented as verified active software accounts)',
     businessChallenges: [
       'Coordinating daily hospitality sales, bar/kitchen stock control, and shift accountability across a seven-person team.',
       'Preventing stock discrepancies and maintaining clean daily trading-day reconciliations.',
@@ -416,11 +470,13 @@ const KIBROO_IMPLEMENTATION_CASE_STUDIES: readonly ProjectCaseStudy[] =
     name: impl.title,
     shortCategory: impl.sector,
     category: 'business-implementations',
-    categoryLabel: 'Business Implementations',
+    categoryLabel: 'Business Implementation Case Studies',
     status: 'Onboarded on Kibroo',
     statusTone: 'success',
     tagline: `Kibroo Customer Implementation — ${impl.footprintSummary}`,
     summary: `${impl.title} (${impl.sector}) onboarded through Kibroo to bring structured operational control across sales, inventory, daily trading, and staff accountability.`,
+    primaryActionLabel: 'View Case Study',
+    sourceCodeNotice: 'Deployed on Obimiz’s proprietary Kibroo SaaS platform.',
     screenshots: [],
     pendingMediaAreas: [
       'Client-approved operational overview or anonymised Kibroo workspace screenshots (pending approval)',
@@ -432,7 +488,7 @@ const KIBROO_IMPLEMENTATION_CASE_STUDIES: readonly ProjectCaseStudy[] =
       'Stock Taking & Operational Reporting',
     ],
     techStackNote:
-      'Implemented on Obimiz’s Kibroo platform. Specific internal infrastructure details are kept concise to preserve customer privacy.',
+      'Implemented on Obimiz’s Kibroo platform. Specific customer configuration details are kept concise to respect client confidentiality.',
     keyFacts: [
       { label: 'Platform', value: 'Kibroo SaaS' },
       { label: 'Sector', value: impl.sector },
@@ -457,92 +513,116 @@ export const PROJECT_CASE_STUDIES: readonly ProjectCaseStudy[] = [
   {
     slug: 'kibroo',
     name: 'Kibroo',
-    shortCategory: 'Multi-Tenant Business Management SaaS',
-    category: 'our-products',
-    categoryLabel: 'Our Products',
-    status: 'Active Deployment',
+    shortCategory: 'Proprietary Commercial SaaS Product',
+    category: 'live-proprietary-products',
+    categoryLabel: 'Live Proprietary Products',
+    status: 'Live & Operational',
     statusTone: 'success',
-    tagline: 'Integrated multi-branch business management SaaS engineered by Obimiz.',
+    tagline:
+      'Integrated Business Management and Operations Platform with expanding ERP-style capabilities.',
     summary:
-      'Kibroo unifies POS, sales, inventory, integrated accounting, digital storefronts, suppliers, stock taking, project and job costing, configured price levels, trading-day controls, branch and warehouse management, and role-based staff access into one platform.',
-    liveUrl: undefined,
-    liveUrlLabel: undefined,
-    coverImagePath: undefined,
-    coverImageAlt: 'Kibroo business management SaaS overview',
-    screenshots: [],
+      'Kibroo is Obimiz’s live commercial SaaS platform unifying POS and sales management, inventory, integrated accounting, storefront and digital commerce, suppliers and procurement, stock taking, project and job costing, configured price levels, trading-day controls, branch and warehouse management, credit and debtor management, expense management, reporting and analytics, roles and permissions, and newly implemented payroll and staff wallet management.',
+    liveUrl: 'https://kibroo.com',
+    liveUrlLabel: 'Visit Website',
+    appUrl: 'https://app.kibroo.com',
+    appUrlLabel: 'Launch Application',
+    primaryActionLabel: 'View Case Study',
+    sourceCodeNotice: 'Proprietary commercial source code maintained privately by Obimiz.',
+    coverImagePath: '/Kibroo-landingpage.jpg',
+    coverImageAlt:
+      'Kibroo integrated business management platform landing page showing workspace overview and operations modules',
+    screenshots: [
+      {
+        src: '/Kibroo-landingpage.jpg',
+        alt: 'Kibroo landing page highlighting sales readiness, inventory control, customer records, and business reporting',
+        caption: 'Kibroo marketing and workspace overview at kibroo.com',
+      },
+    ],
     pendingMediaAreas: [
-      'Multi-branch dashboard & trading-day control workspace',
-      'POS sales counter & configured price-level interface',
+      'Multi-branch operations dashboard & trading-day control workspace',
+      'POS sales counter, credit/debtor tracking & configured price-level interface',
       'Inventory, warehouse transfers & stock-taking reconciliation view',
-      'Integrated accounting, supplier procurement & job costing views',
+      'Integrated accounting, expense management, payroll & staff wallet modules',
     ],
     techStack: [
       'Multi-Tenant SaaS Architecture',
       'POS & Inventory Engine',
-      'Integrated Accounting Module',
+      'Integrated Accounting & Expenses',
       'Digital Storefront',
-      'Role-Based Access Control',
-      'Branch & Warehouse Management',
+      'Roles, Permissions & Analytics',
+      'Payroll & Staff Wallet Modules',
     ],
     techStackNote:
-      'Lists verified functional and architectural layers of Kibroo. Public product URL and application screenshots will be added once verified assets are provided.',
+      'Lists verified functional and architectural layers of Kibroo. Proprietary source code is maintained privately by Obimiz.',
     keyFacts: [
-      { label: 'Businesses Onboarded', value: '5 Businesses' },
-      { label: 'Documented Branches', value: '9+ Branches' },
-      { label: 'Confirmed Warehouse', value: '1 Warehouse' },
-      { label: 'Combined Staff & Users', value: '40+ Reported' },
-      { label: 'Operating Cities', value: 'Lagos · Abuja · Onitsha' },
+      { label: 'Product Category', value: 'Proprietary Commercial SaaS' },
+      { label: 'Status', value: 'Live & Operational' },
+      { label: 'Marketing Website', value: 'kibroo.com' },
+      { label: 'Live Application', value: 'app.kibroo.com' },
+      { label: 'Businesses Onboarded', value: '5 Businesses · 9+ Branches · 1 Warehouse' },
+      { label: 'Combined Staff & Users', value: '40+ Reported (Lagos · Abuja · Onitsha)' },
     ],
     businessChallenges: [
       'Growing retail, wholesale, hospitality, and technical businesses struggle with disconnected spreadsheets, manual stock books, and unverified branch reporting.',
-      'Owners operating multiple branches and warehouses lack real-time visibility into inventory movement, pricing compliance, supplier procurement, and daily trading closures.',
-      'Off-the-shelf foreign tools often miss practical local trading controls such as configured price tiers, strict trading-day cutoffs, job costing, and granular staff access restrictions.',
+      'Owners operating multiple branches and warehouses lack real-time visibility into inventory movement, customer credit/debtors, expenses, pricing compliance, and daily trading closures.',
+      'Off-the-shelf foreign tools often miss practical local trading controls such as configured price tiers, strict trading-day cutoffs, job costing, internal payroll tracking, and granular staff access restrictions.',
     ],
     operationalRequirements: [
       'A single multi-tenant platform capable of serving diverse commercial businesses without sacrificing branch isolation or operational speed.',
-      'Unified coverage across POS, inventory, accounting, online storefront, suppliers, stock taking, project/job costing, and staff permissions.',
+      'Unified coverage across POS, inventory, accounting, storefront, suppliers, stock taking, job costing, credit/debtor tracking, expenses, analytics, roles, payroll, and staff wallet workflows.',
       'Strong daily accountability across branches, warehouses, and distributed teams.',
     ],
     solutionOverview:
-      'Obimiz designed and engineered Kibroo as an integrated multi-tenant business management SaaS built specifically around real commercial workflows. Every module — from counter sales and stock taking to accounting, job costing, and trading-day controls — works within one cohesive system.',
+      'Obimiz designed and operates Kibroo as an Integrated Business Management and Operations Platform with expanding ERP-style capabilities. Built specifically around real commercial workflows, Kibroo connects daily counter sales, inventory, accounting, credit and expense tracking, branch/warehouse controls, and newly implemented payroll and staff wallet management in one cohesive platform.',
     implementedFeatures: [
       'Multi-tenant SaaS architecture isolating customer businesses and branch structures',
-      'POS, sales invoicing, and live branch/warehouse inventory management',
-      'Integrated accounting and financial management tied to operational activity',
-      'Connected storefront and digital commerce capability',
-      'Suppliers, procurement tracking, and structured stock-taking workflows',
-      'Project and job costing for service and installation-driven operations',
-      'Configured price levels across retail, wholesale, and trade tiers',
-      'Trading-day opening/closing controls and granular role-based staff access',
-      'Operational reporting and staff accountability across locations',
+      'POS and sales management linked directly to live inventory management',
+      'Integrated accounting, credit and debtor management, and expense management',
+      'Storefront and digital commerce aligned with catalogue records',
+      'Suppliers, procurement tracking, and auditable stock-taking workflows',
+      'Project and job costing plus configured price levels across customer tiers',
+      'Branch and warehouse management with trading-day controls',
+      'Reporting and analytics, roles and permissions, and staff access controls',
+      'Payroll management (newly implemented) and staff wallet management (newly implemented)',
     ],
     verifiedOutcomes: [
+      'Live and operational across marketing site (kibroo.com) and application portal (app.kibroo.com).',
       'Five commercial businesses onboarded across cosmetics, security & surveillance, retail superstore, supermarket, and hospitality sectors.',
-      'At least nine documented operating branches and one confirmed warehouse represented across deployments.',
-      'Over 40 combined staff and users represented across customer businesses operating across Lagos, Abuja, and Onitsha.',
+      'At least nine documented operating branches, one confirmed warehouse, and over 40 combined reported staff and users spanning Lagos, Abuja, and Onitsha.',
     ],
     importantNotices: [
       'Transparency disclosure: The 40+ combined staff and users figure reflects reported staff and user counts across the five onboarded businesses and is not represented as verified active individual software accounts.',
+      'Platform scope clarity: Kibroo is an integrated business management and operations platform with expanding ERP-style capabilities. It does not claim full enterprise ERP coverage, banking services, or regulated financial services.',
     ],
     isKibrooFlagship: true,
   },
   {
     slug: 'zeller-resources',
     name: 'Zeller Resources Enterprises',
-    shortCategory: 'Electronics E-Commerce Platform',
-    category: 'client-projects',
-    categoryLabel: 'Client Projects',
-    status: 'Completed · API Pending',
+    shortCategory: 'Client Project — Electronics E-commerce',
+    category: 'completed-client-projects',
+    categoryLabel: 'Completed Client Projects',
+    status: 'Development Completed',
     statusTone: 'warning',
     tagline:
       'Electronics e-commerce platform with a FirstBank-related asset acquisition financing workflow.',
     summary:
-      'A completed electronics e-commerce platform built for Zeller Resources Enterprises, combining structured product catalogues, technical specifications, commerce workflows, order administration, and a FirstBank-related asset acquisition financing workflow.',
-    liveUrl: undefined,
-    liveUrlLabel: undefined,
-    coverImagePath: undefined,
-    coverImageAlt: 'Zeller Resources Enterprises electronics e-commerce platform',
-    screenshots: [],
+      'Completed electronics e-commerce platform delivered for Zeller Resources Enterprises, combining structured product catalogues, technical specifications, commerce and order administration workflows, and a FirstBank-related asset acquisition financing workflow.',
+    liveUrl: 'https://zeller-resources-electronics-commerce.onrender.com/',
+    liveUrlLabel: 'Visit Website',
+    primaryActionLabel: 'View Case Study',
+    sourceCodeNotice: 'Client-confidential proprietary source code (private repository).',
+    coverImagePath: '/Zeller-resources.jpg',
+    coverImageAlt:
+      'Zeller Resources Enterprises electronics e-commerce storefront featuring product catalogue and FirstBank financing workflow',
+    screenshots: [
+      {
+        src: '/Zeller-resources.jpg',
+        alt: 'Zeller Resources Enterprises homepage showcasing electronics categories, featured Samsung OLED TV, and FirstBank asset financing options',
+        caption:
+          'Zeller Resources Enterprises electronics storefront and asset financing discovery view',
+      },
+    ],
     pendingMediaAreas: [
       'Electronics storefront homepage & category discovery layout',
       'Product detail view with technical specifications',
@@ -557,11 +637,11 @@ export const PROJECT_CASE_STUDIES: readonly ProjectCaseStudy[] = [
       'API-Ready Integration Layer',
     ],
     techStackNote:
-      'Reflects verified platform capabilities. Specific production framework/stack identifiers and verified live URL will be added once confirmed.',
+      'Reflects verified platform capabilities. Source code is maintained privately for client confidentiality.',
     keyFacts: [
       { label: 'Client', value: 'Zeller Resources Enterprises' },
-      { label: 'Sector', value: 'Electronics Retail & E-Commerce' },
-      { label: 'Development Status', value: 'Website Completed' },
+      { label: 'Category', value: 'Client Project — Electronics E-commerce' },
+      { label: 'Status', value: 'Development Completed' },
       { label: 'Integration Status', value: 'FirstBank API Pending' },
     ],
     businessChallenges: [
@@ -585,7 +665,7 @@ export const PROJECT_CASE_STUDIES: readonly ProjectCaseStudy[] = [
       'Integration-ready architecture prepared for pending FirstBank API connection',
     ],
     verifiedOutcomes: [
-      'Full electronics e-commerce website and asset-acquisition workflow development completed.',
+      'Website development completed and accessible online.',
       'Platform architecture cleanly supports customer discovery, specifications review, and order management while awaiting external banking API integration.',
     ],
     importantNotices: [
@@ -596,20 +676,29 @@ export const PROJECT_CASE_STUDIES: readonly ProjectCaseStudy[] = [
   {
     slug: 'image-grant-technology',
     name: 'Image Grant Technology',
-    shortCategory: 'LED Screen & Digital Bell Solutions Platform',
-    category: 'client-projects',
-    categoryLabel: 'Client Projects',
-    status: 'Completed · Live',
+    shortCategory: 'Client Project — LED Screen & Digital Bell Solutions',
+    category: 'completed-client-projects',
+    categoryLabel: 'Completed Client Projects',
+    status: 'Completed & Live',
     statusTone: 'default',
     tagline:
       'Commercial platform for LED screen and digital bell product sales, project galleries, and quotation requests.',
     summary:
       'Completed commercial technology platform for Image Grant Technology showcasing LED screens and digital bell solutions, structured product sales displays, installation galleries, project quotation requests, and specialised business web application capabilities.',
-    liveUrl: 'https://imagegranttech.com',
-    liveUrlLabel: 'Visit imagegranttech.com',
-    coverImagePath: undefined,
-    coverImageAlt: 'Image Grant Technology LED screen and digital bell platform',
-    screenshots: [],
+    liveUrl: 'https://imagegranttech.com/',
+    liveUrlLabel: 'Visit Website',
+    primaryActionLabel: 'View Case Study',
+    sourceCodeNotice: 'Client commercial platform delivered by Obimiz.',
+    coverImagePath: '/imagegranttech.jpg',
+    coverImageAlt:
+      'Image Grant Technology website showcasing LED screen and automatic digital bell solutions',
+    screenshots: [
+      {
+        src: '/imagegranttech.jpg',
+        alt: 'Image Grant Technology homepage displaying LED screen and automatic digital bell solutions with product and quotation navigation',
+        caption: 'Image Grant Technology live commercial website at imagegranttech.com',
+      },
+    ],
     pendingMediaAreas: [
       'LED screen & digital bell product display catalogue',
       'Completed project showcases and installation galleries',
@@ -623,10 +712,10 @@ export const PROJECT_CASE_STUDIES: readonly ProjectCaseStudy[] = [
       'Specialised Business Application',
     ],
     techStackNote:
-      'Reflects verified live platform capabilities at imagegranttech.com. Verified internal stack specifics and approved screenshots can be added as provided.',
+      'Reflects verified live platform capabilities at imagegranttech.com. Approved screenshots will be added once supplied.',
     keyFacts: [
       { label: 'Client', value: 'Image Grant Technology' },
-      { label: 'Sector', value: 'LED Screens & Digital Bell Solutions' },
+      { label: 'Category', value: 'LED Screen & Digital Bell Solutions' },
       { label: 'Status', value: 'Completed & Live' },
       { label: 'Live Website', value: 'imagegranttech.com' },
     ],
@@ -650,12 +739,153 @@ export const PROJECT_CASE_STUDIES: readonly ProjectCaseStudy[] = [
       'Responsive presentation across desktop, tablet, and mobile devices',
     ],
     verifiedOutcomes: [
-      'Completed and deployed live at https://imagegranttech.com.',
+      'Completed and deployed live at https://imagegranttech.com/.',
       'Provides Image Grant Technology with a structured digital platform for product displays, project showcases, and buyer quotation requests.',
     ],
   },
+  {
+    slug: 'eye-clinic-management-system',
+    name: 'Eye Clinic Management System',
+    shortCategory: 'Proprietary Healthcare Software',
+    category: 'products-in-development',
+    categoryLabel: 'Products in Development',
+    status: 'In Development',
+    statusTone: 'warning',
+    tagline:
+      'Proprietary clinical operations platform under active development for specialist eye clinics.',
+    summary:
+      'A future Obimiz proprietary healthcare application currently in active development (founder-reported estimate: ~80% progress), designed to streamline eye clinic operations, patient management, appointments, eye examinations, prescriptions, billing, and clinical administration.',
+    publicRepoUrl: 'https://github.com/obimiz/eye-clinic-system-',
+    primaryActionLabel: 'View Project',
+    sourceCodeNotice: 'Approved public repository available on GitHub.',
+    developmentProgressLabel: '~80% (Founder-reported estimate)',
+    developmentProgressPercent: 80,
+    coverImagePath: undefined,
+    coverImageAlt: 'Eye Clinic Management System development preview',
+    screenshots: [],
+    pendingMediaAreas: [
+      'Patient record & appointment scheduling workspace (in development)',
+      'Eye examination & prescription management workflow (in development)',
+      'Clinical billing & administration views (in development)',
+    ],
+    techStack: [
+      'Healthcare Workflow Architecture',
+      'Patient & Appointment Management',
+      'Clinical Examination & Prescription Modules',
+      'Billing & Clinic Administration',
+    ],
+    techStackNote:
+      'Active development build with public GitHub repository. Not yet commercially launched.',
+    keyFacts: [
+      { label: 'Category', value: 'Proprietary Healthcare Software' },
+      { label: 'Status', value: 'In Development (Not Launched)' },
+      { label: 'Estimated Progress', value: '~80% (Founder-reported estimate)' },
+      { label: 'Source Code', value: 'Public GitHub Repository' },
+    ],
+    businessChallenges: [
+      'Specialist eye clinics frequently juggle paper patient folders, manual appointment books, disconnected optical prescription notes, and separate billing sheets.',
+      'Clinical teams need structured patient visit histories and examination records that stay easy to navigate during busy consultation hours.',
+    ],
+    operationalRequirements: [
+      'Unified patient registration, appointment scheduling, and consultation visit tracking.',
+      'Dedicated eye examination documentation and structured prescription workflows.',
+      'Connected clinic billing and administrative oversight.',
+    ],
+    solutionOverview:
+      'Obimiz is actively engineering the Eye Clinic Management System as a focused, proprietary healthcare software product. Development prioritises practical clinical usability across reception, optometry/ophthalmology examinations, prescriptions, and clinic administration prior to any future commercial rollout.',
+    implementedFeatures: [
+      'Core application architecture and foundational clinical workflow modules under active engineering',
+      'Patient management, appointment structure, and examination workflow foundations in progress',
+      'Public codebase available for inspection on GitHub during ongoing development',
+    ],
+    plannedCapabilities: [
+      'End-to-end eye clinic operations covering patient management and appointment scheduling',
+      'Structured eye examination recording and clinical history views',
+      'Prescription management workflows tailored to eye care practices',
+      'Integrated clinical billing, administrative reporting, and production launch readiness',
+    ],
+    verifiedOutcomes: [
+      'Founder-reported development progress stands at an estimated 80%.',
+      'Demonstrates Obimiz’s active healthcare software engineering capability; product is not yet completed or commercially launched.',
+    ],
+    importantNotices: [
+      'Development status notice: This is a future Obimiz product currently in active development (founder-reported 80% estimate). It is not completed, not commercially launched, and no existing healthcare customers are claimed.',
+    ],
+    isInDevelopment: true,
+  },
+  {
+    slug: 'clinic-management-system',
+    name: 'Clinic Management System',
+    shortCategory: 'Proprietary Multi-tenant Healthcare SaaS',
+    category: 'products-in-development',
+    categoryLabel: 'Products in Development',
+    status: 'In Development',
+    statusTone: 'warning',
+    tagline:
+      'Proprietary multi-tenant healthcare SaaS under active development for general clinics.',
+    summary:
+      'A future Obimiz multi-tenant healthcare SaaS product currently in active development (founder-reported estimate: 40–50% progress), designed to manage patients, appointments, consultations, billing, staff, and day-to-day clinic operations.',
+    primaryActionLabel: 'View Project',
+    sourceCodeNotice: 'Proprietary source code maintained privately by Obimiz.',
+    developmentProgressLabel: '40–50% (Founder-reported estimate)',
+    developmentProgressPercent: 45,
+    coverImagePath: undefined,
+    coverImageAlt: 'Clinic Management System multi-tenant SaaS preview',
+    screenshots: [],
+    pendingMediaAreas: [
+      'Multi-tenant clinic administration & staff workspace (planned / in development)',
+      'Patient intake, appointments & consultation modules (in development)',
+      'Clinic billing & operational overview views (planned)',
+    ],
+    techStack: [
+      'Multi-Tenant Healthcare SaaS Architecture',
+      'Patient & Consultation Workflows',
+      'Appointment & Staff Management',
+      'Clinic Billing Foundations',
+    ],
+    techStackNote:
+      'Proprietary source code maintained privately by Obimiz. Product is in active development and not yet commercially launched.',
+    keyFacts: [
+      { label: 'Category', value: 'Proprietary Multi-tenant Healthcare SaaS' },
+      { label: 'Status', value: 'In Development (Not Launched)' },
+      { label: 'Estimated Progress', value: '40–50% (Founder-reported estimate)' },
+      { label: 'Source Code', value: 'Proprietary (Private)' },
+    ],
+    businessChallenges: [
+      'Outpatient clinics often rely on fragmented desk registers, manual consultation notes, and separate billing ledgers that slow down patient care and complicate administration.',
+      'Growing clinic operators need multi-tenant cloud software capable of supporting distinct clinics, staff roles, and structured operational records securely.',
+    ],
+    operationalRequirements: [
+      'Multi-tenant SaaS isolation enabling multiple clinics to operate independently on one core platform.',
+      'Coordinated management of patients, appointments, consultations, billing, and clinic staff.',
+      'Clear daily clinic administration workflows designed for reliability and role separation.',
+    ],
+    solutionOverview:
+      'Building on Obimiz’s multi-tenant SaaS architecture experience from Kibroo, the Clinic Management System is being engineered as a future proprietary healthcare SaaS platform for everyday clinic operations.',
+    implementedFeatures: [
+      'Multi-tenant SaaS foundations and core clinic domain models under active development',
+      'Early-to-mid stage patient, appointment, and operational workflow modules in progress',
+    ],
+    plannedCapabilities: [
+      'Complete patient records, appointment scheduling, and consultation management',
+      'Structured clinic billing and administrative oversight workflows',
+      'Staff management, role-based access, and multi-clinic SaaS onboarding readiness',
+    ],
+    verifiedOutcomes: [
+      'Founder-reported development progress stands at an estimated 40–50%.',
+      'Demonstrates Obimiz’s expanding healthcare SaaS engineering capability; product is not yet completed or commercially launched.',
+    ],
+    importantNotices: [
+      'Development status notice: This is a future Obimiz product currently in active development (founder-reported 40–50% estimate). It is not completed, not commercially launched, and no existing healthcare customers are claimed.',
+    ],
+    isInDevelopment: true,
+  },
   ...KIBROO_IMPLEMENTATION_CASE_STUDIES,
 ];
+
+export const PRODUCTS_IN_DEVELOPMENT: readonly ProjectCaseStudy[] = PROJECT_CASE_STUDIES.filter(
+  (project) => project.category === 'products-in-development',
+);
 
 export function getAllProjectSlugs(): string[] {
   return PROJECT_CASE_STUDIES.map((project) => project.slug);

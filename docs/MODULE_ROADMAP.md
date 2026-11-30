@@ -19,7 +19,7 @@ The Obimiz Website & Professional Portfolio is organised into **6 Phases and 12 
 ## Phase 3: Company Profile, Founder Portfolio & Services
 
 - **Module 5 — About Obimiz & Founder Portfolio** ✅
-  - Delivered `/about` company overview and dedicated `/titus-mbanu` founder portfolio preserving Obimiz as the primary commercial brand.
+  - Delivered `/about` company overview and dedicated `/titus-obinna-mbanu` founder portfolio (with static `/titus-mbanu` redirect) preserving Obimiz as the primary commercial brand.
 - **Module 6 — Services & Industry Solutions** ✅
   - Delivered `/services` detailing all 8 core practice areas, 8 demonstrated industry sectors, development process, engagement models, and project enquiry CTAs.
 

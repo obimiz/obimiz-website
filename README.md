@@ -16,10 +16,10 @@ Built as a fast, accessible, **frontend-only statically exported** Next.js 16 ap
 
 - `/` — Company homepage (hero, traction metrics, services, featured projects, Kibroo flagship showcase, industries, process, CTA)
 - `/about/` — About Obimiz (story, mission, vision, values, expertise, implementation experience, founder spotlight)
-- `/titus-mbanu/` — Dedicated Founder Portfolio (Titus Mbanu)
+- `/titus-obinna-mbanu/` — Dedicated Founder Portfolio (Titus Obinna Mbanu; legacy `/titus-mbanu/` redirects statically)
 - `/services/` — 8 core services, 8 demonstrated industry sectors, process & engagement approach
-- `/projects/` — Filterable portfolio showcase (`Our Products`, `Client Projects`, `Business Implementations`)
-- `/projects/[slug]/` — Static case studies for **Kibroo**, **Zeller Resources Enterprises**, **Image Grant Technology**, and all **5 Kibroo customer implementations**
+- `/projects/` — Four-category filterable portfolio (`Live Proprietary Products`, `Completed Client Projects`, `Products in Development`, `Business Implementation Case Studies`)
+- `/projects/[slug]/` — Static pages for **Kibroo**, **Zeller Resources Enterprises**, **Image Grant Technology**, **Eye Clinic Management System**, **Clinic Management System**, and all **5 Kibroo customer implementations**
 - `/contact/` — Validated project enquiry builder (WhatsApp & Email dispatch) and centralised direct channels
 - `/404/` — Custom static 404 page
 - `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/icon.svg` — Static SEO & brand assets

@@ -31,9 +31,10 @@ export const HEADER_CTA = {
 } as const;
 
 export const FOOTER_SOLUTIONS: readonly NavigationItem[] = [
-  { label: 'Kibroo Business SaaS', href: '/projects/kibroo/' },
-  { label: 'Business Management Systems', href: '/services/#business-management-systems' },
+  { label: 'Custom Software Development', href: '/services/#custom-software-development' },
+  { label: 'SaaS Development', href: '/services/#saas-development' },
+  { label: 'Website Development', href: '/services/#website-development' },
   { label: 'E-Commerce Solutions', href: '/services/#e-commerce-solutions' },
-  { label: 'Custom Software', href: '/services/#custom-software-development' },
-  { label: 'Automation & API Integration', href: '/services/#business-automation-api-integration' },
+  { label: 'Business Automation', href: '/services/#business-automation' },
+  { label: 'Kibroo Platform', href: '/projects/kibroo/' },
 ];

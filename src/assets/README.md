@@ -1,10 +1,8 @@
 # Obimiz Brand, Founder & Project Assets
 
-Store approved source assets here, and place web-ready public files under `public/`:
+Approved public assets live under `public/`:
 
-- **Brand logo**: `public/brand/obimiz-logo.svg` (or PNG) -> set `approvedLogoPath` in `src/content/brand.ts`.
-- **Founder photograph**: `public/founder/titus-mbanu.jpg` (or WebP/PNG) -> set `photoPath` in `src/content/founder.ts`.
-- **Founder résumé**: `public/founder/titus-mbanu-resume.pdf` -> set `resumePath` in `src/content/founder.ts`.
-- **Project imagery**: `public/projects/kibroo.png`, `public/projects/zeller-resources.png`, `public/projects/image-grant-technology.png` -> set `imagePath` on each entry in `src/content/projects.ts`.
-
-All components fall back cleanly to brand-consistent architectural views until approved files are provided.
+- **Approved Obimiz logo**: `public/brand/obimiz-logo.png` (configured via `OBIMIZ_BRAND.approvedLogoPath` in `src/content/brand.ts`) — derived browser favicon at `src/app/icon.png`, Apple touch icon at `src/app/apple-icon.png`, and Open Graph image at `public/og-obimiz.png`.
+- **Approved founder photograph**: `public/founder/titus-obinna-mbanu.jpg` (configured via `FOUNDER_PROFILE.photoPath` in `src/content/founder.ts`).
+- **Founder résumé PDF (pending upload)**: Place approved PDF at `public/founder/titus-obinna-mbanu-resume.pdf` and set `resumePath: '/founder/titus-obinna-mbanu-resume.pdf'` in `src/content/founder.ts` (suggested download filename `Titus_Obinna_Mbanu_Resume.pdf` is preconfigured).
+- **Project imagery (pending upload)**: `public/projects/kibroo.png`, `public/projects/zeller-resources.png`, `public/projects/image-grant-technology.png`, etc. -> set `imagePath` / `screenshots` in `src/content/projects.ts`.

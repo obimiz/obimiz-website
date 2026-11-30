@@ -1,8 +1,17 @@
 import Link from 'next/link';
-import { ArrowRight, Download, ExternalLink, FileText, Globe, Mail } from 'lucide-react';
-import { Container, Section } from '@/components/shared';
+import {
+  ArrowRight,
+  Download,
+  ExternalLink,
+  FileText,
+  Globe,
+  Mail,
+  MessageSquare,
+  Phone,
+} from 'lucide-react';
+import { Container, GitHubIcon, LinkedInIcon, Section } from '@/components/shared';
 import { Badge, Button, Card } from '@/components/ui';
-import { FOUNDER_PROFILE } from '@/content';
+import { CONTACT_CONFIG, FOUNDER_PROFILE } from '@/content';
 
 export function FounderContactSection() {
   const { githubUrl, linkedinUrl, email } = FOUNDER_PROFILE.links;
@@ -21,38 +30,59 @@ export function FounderContactSection() {
               </h2>
               <p className="text-muted-foreground text-base leading-relaxed">
                 Commercial software projects, SaaS engagements, and Kibroo deployments are delivered
-                through Obimiz. Use the links below to start a project conversation or request a
-                copy of Titus Mbanu&apos;s résumé.
+                through Obimiz. Connect directly via LinkedIn, GitHub, email, WhatsApp, or start a
+                structured enquiry.
               </p>
 
               <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                {githubUrl ? (
-                  <Button asChild size="sm" variant="outline">
-                    <a href={githubUrl} target="_blank" rel="noopener noreferrer">
-                      GitHub Profile
-                      <ExternalLink aria-hidden="true" />
-                    </a>
-                  </Button>
-                ) : (
-                  <Badge variant="neutral">GitHub URL pending verification</Badge>
-                )}
-
                 {linkedinUrl ? (
                   <Button asChild size="sm" variant="outline">
                     <a href={linkedinUrl} target="_blank" rel="noopener noreferrer">
-                      LinkedIn Profile
+                      <LinkedInIcon className="size-4" />
+                      LinkedIn
                       <ExternalLink aria-hidden="true" />
                     </a>
                   </Button>
-                ) : (
-                  <Badge variant="neutral">LinkedIn URL pending verification</Badge>
-                )}
+                ) : null}
+
+                {githubUrl ? (
+                  <Button asChild size="sm" variant="outline">
+                    <a href={githubUrl} target="_blank" rel="noopener noreferrer">
+                      <GitHubIcon className="size-4" />
+                      GitHub
+                      <ExternalLink aria-hidden="true" />
+                    </a>
+                  </Button>
+                ) : null}
 
                 {email ? (
                   <Button asChild size="sm" variant="outline">
                     <a href={`mailto:${email}`}>
                       <Mail aria-hidden="true" />
                       {email}
+                    </a>
+                  </Button>
+                ) : null}
+
+                {CONTACT_CONFIG.whatsappDigits ? (
+                  <Button asChild size="sm" variant="outline">
+                    <a
+                      href={`https://wa.me/${CONTACT_CONFIG.whatsappDigits}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <MessageSquare aria-hidden="true" />
+                      WhatsApp
+                      <ExternalLink aria-hidden="true" />
+                    </a>
+                  </Button>
+                ) : null}
+
+                {CONTACT_CONFIG.phoneHref && CONTACT_CONFIG.phoneDisplay ? (
+                  <Button asChild size="sm" variant="outline">
+                    <a href={CONTACT_CONFIG.phoneHref}>
+                      <Phone aria-hidden="true" />
+                      {CONTACT_CONFIG.phoneDisplay}
                     </a>
                   </Button>
                 ) : null}
@@ -76,7 +106,10 @@ export function FounderContactSection() {
 
               {FOUNDER_PROFILE.resumePath ? (
                 <Button asChild size="lg" variant="outline" className="w-full sm:w-auto lg:w-full">
-                  <a href={FOUNDER_PROFILE.resumePath} download>
+                  <a
+                    href={FOUNDER_PROFILE.resumePath}
+                    download={FOUNDER_PROFILE.resumeDownloadFilename}
+                  >
                     <Download aria-hidden="true" />
                     Download Résumé (PDF)
                   </a>

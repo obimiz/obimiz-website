@@ -1,16 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { Container, CTABanner, PageHeader, Section } from '@/components/shared';
+import { Container, PageHeader, Reveal, Section } from '@/components/shared';
 import { Button } from '@/components/ui';
-import { PORTFOLIO_HERO } from '@/content';
 import { PortfolioBrowser } from '@/features/projects';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Our Work & Case Studies',
+  title: 'Our Work',
   description:
-    'Explore Obimiz products, client projects, and Kibroo business implementations — including Kibroo SaaS, Zeller Resources Enterprises, and Image Grant Technology.',
+    'Explore Obimiz flagship commercial SaaS (Kibroo), completed client platforms (Zeller Resources Enterprises, Image Grant Technology), products in development, and customer case studies.',
   path: '/projects/',
 });
 
@@ -18,41 +17,41 @@ export default function ProjectsPage() {
   return (
     <>
       <PageHeader
-        eyebrow={PORTFOLIO_HERO.eyebrow}
-        title={PORTFOLIO_HERO.title}
-        description={PORTFOLIO_HERO.description}
-      >
-        <div className="flex flex-wrap items-center gap-3 pt-1">
-          <Button asChild size="lg">
-            <Link href="/projects/kibroo/">
-              Read Kibroo Case Study
-              <ArrowRight aria-hidden="true" />
-            </Link>
-          </Button>
-          <Button asChild size="lg" variant="outline">
-            <Link href="/contact/">Start a Project Enquiry</Link>
-          </Button>
-        </div>
-      </PageHeader>
+        surface="navy"
+        eyebrow="Our Work"
+        title="Software engineered for real commercial operations."
+        description="Explore our flagship business platform Kibroo, completed client systems, active healthcare R&D, and documented multi-branch customer deployments."
+      />
 
-      <Section surface="muted" spacing="md" bordered="bottom">
+      <Section surface="white" spacing="md" bordered="bottom">
         <Container>
           <PortfolioBrowser />
         </Container>
       </Section>
 
-      <Section surface="white" spacing="md">
+      <section className="bg-surface-muted/70 py-12 sm:py-14">
         <Container>
-          <CTABanner
-            variant="navy"
-            eyebrow="Build With Obimiz"
-            title="Planning a SaaS product, e-commerce store, or custom business platform?"
-            description="Let us walk through your business requirements and design a clear, realistic implementation plan."
-            primaryAction={{ label: 'Start a Project Enquiry', href: '/contact/' }}
-            secondaryAction={{ label: 'Explore Services', href: '/services/' }}
-          />
+          <Reveal className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
+            <div>
+              <h2 className="font-display text-brand-navy text-2xl font-semibold">
+                Planning a custom software or SaaS project?
+              </h2>
+              <p className="text-muted-foreground mt-1 text-sm">
+                Share your requirements and let&apos;s outline a clear, realistic engineering plan.
+              </p>
+            </div>
+            <Button asChild size="lg" className="group w-full sm:w-auto">
+              <Link href="/contact/">
+                Start a Project
+                <ArrowRight
+                  className="transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </Button>
+          </Reveal>
         </Container>
-      </Section>
+      </section>
     </>
   );
 }

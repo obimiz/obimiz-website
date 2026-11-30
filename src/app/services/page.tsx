@@ -1,20 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { Container, CTABanner, PageHeader, Section } from '@/components/shared';
+import { Container, PageHeader, Reveal } from '@/components/shared';
 import { Button } from '@/components/ui';
-import { DETAILED_SERVICES, SERVICES_CTA, SERVICES_HERO } from '@/content';
-import {
-  EngagementProcessSection,
-  IndustrySolutionsSection,
-  ServicesCatalogueSection,
-} from '@/features/services';
+import { EngagementProcessSection, ServicesCatalogueSection } from '@/features/services';
 import { buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Services & Industry Solutions',
+  title: 'Services',
   description:
-    'Explore Obimiz software engineering services — business management systems, SaaS development, e-commerce, custom software, web & mobile apps, automation, maintenance, and consulting.',
+    'Custom software development, SaaS development, websites, mobile applications, e-commerce solutions, and business automation by Obimiz.',
   path: '/services/',
 });
 
@@ -22,52 +17,72 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeader
-        eyebrow={SERVICES_HERO.eyebrow}
-        title={SERVICES_HERO.title}
-        description={SERVICES_HERO.description}
+        eyebrow="Services"
+        title="Software development built around business outcomes."
+        description="From custom operational systems and SaaS platforms to e-commerce storefronts and workflow automation, we build dependable technology tailored to growing businesses."
       >
-        <div className="flex flex-wrap items-center gap-3 pt-1">
-          <Button asChild size="lg">
+        <div>
+          <Button asChild size="default" className="group">
             <Link href="/contact/">
-              Start a Project Enquiry
-              <ArrowRight aria-hidden="true" />
+              Start a Project
+              <ArrowRight
+                className="transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </Link>
           </Button>
-          <Button asChild size="lg" variant="outline">
-            <a href="#industries">Industry Experience</a>
-          </Button>
         </div>
-
-        {/* Quick-Jump Service Index */}
-        <nav aria-label="Service jump links" className="flex flex-wrap gap-2 pt-3">
-          {DETAILED_SERVICES.map((service) => (
-            <a
-              key={service.slug}
-              href={`#${service.slug}`}
-              className="border-border text-brand-navy hover:border-brand-blue/40 hover:bg-brand-blue-soft hover:text-brand-blue rounded-full border bg-white px-3.5 py-1.5 text-xs font-medium transition-colors"
-            >
-              {service.number}. {service.title}
-            </a>
-          ))}
-        </nav>
       </PageHeader>
 
       <ServicesCatalogueSection />
-      <IndustrySolutionsSection />
       <EngagementProcessSection />
 
-      <Section surface="muted" spacing="md">
+      {/* Compelling Final Services CTA */}
+      <section aria-labelledby="services-cta-heading" className="bg-background py-12 sm:py-16">
         <Container>
-          <CTABanner
-            variant="navy"
-            eyebrow={SERVICES_CTA.eyebrow}
-            title={SERVICES_CTA.title}
-            description={SERVICES_CTA.description}
-            primaryAction={SERVICES_CTA.primaryAction}
-            secondaryAction={SERVICES_CTA.secondaryAction}
-          />
+          <Reveal>
+            <div className="animated-border-glow rounded-2xl p-[1px] shadow-lg">
+              <div className="bg-navy-mesh relative overflow-hidden rounded-[15px] px-7 py-10 text-white sm:px-10 sm:py-12">
+                <div
+                  aria-hidden="true"
+                  className="bg-dot-grid-navy pointer-events-none absolute inset-0 opacity-70"
+                />
+
+                <div className="relative z-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+                  <div className="max-w-xl">
+                    <p className="text-sm font-semibold text-sky-300">Ready to Get Started?</p>
+                    <h2
+                      id="services-cta-heading"
+                      className="font-display mt-2 text-2xl font-bold tracking-[-0.025em] text-white sm:text-3xl"
+                    >
+                      Have a software project in mind?
+                    </h2>
+                    <p className="text-brand-navy-muted mt-2 text-base leading-relaxed">
+                      Share your business goals and we will recommend a clear, practical software
+                      approach tailored to your scope and timeline.
+                    </p>
+                  </div>
+
+                  <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
+                    <Button asChild variant="inverse" size="lg" className="group w-full sm:w-auto">
+                      <Link href="/contact/">
+                        Discuss Your Project
+                        <ArrowRight
+                          className="transition-transform duration-200 group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </Button>
+                    <Button asChild variant="inverseOutline" size="lg" className="w-full sm:w-auto">
+                      <Link href="/projects/">Explore Our Work</Link>
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
         </Container>
-      </Section>
+      </section>
     </>
   );
 }

@@ -6,6 +6,7 @@ export interface BrandIdentity {
   readonly summary: string;
   readonly operatingLocations: readonly string[];
   readonly approvedLogoPath?: string;
+  readonly approvedInverseLogoPath?: string;
   readonly coreOfferings: readonly string[];
 }
 
@@ -74,7 +75,11 @@ export interface TractionStat {
   readonly badge?: string;
 }
 
-export type ProjectCategory = 'our-products' | 'client-projects' | 'business-implementations';
+export type ProjectCategory =
+  | 'live-proprietary-products'
+  | 'completed-client-projects'
+  | 'products-in-development'
+  | 'business-implementations';
 
 export interface ProjectScreenshot {
   readonly src: string;
@@ -92,6 +97,7 @@ export interface FeaturedProject {
   readonly highlights: readonly string[];
   readonly technicalNote?: string;
   readonly liveUrl?: string;
+  readonly appUrl?: string;
   readonly imagePath?: string;
   readonly imageAlt?: string;
   readonly featured: boolean;
@@ -100,6 +106,7 @@ export interface FeaturedProject {
 export interface KibrooModule {
   readonly name: string;
   readonly description: string;
+  readonly isNew?: boolean;
   readonly iconName:
     | 'store'
     | 'boxes'
@@ -110,13 +117,21 @@ export interface KibrooModule {
     | 'briefcase'
     | 'tags'
     | 'calendar-clock'
-    | 'shield-check';
+    | 'shield-check'
+    | 'building-2'
+    | 'credit-card'
+    | 'receipt'
+    | 'bar-chart-3'
+    | 'user-cog'
+    | 'banknote'
+    | 'wallet';
 }
 
 export interface KibrooCapabilityPillar {
   readonly id: string;
   readonly title: string;
   readonly summary: string;
+  readonly isNew?: boolean;
   readonly details: readonly string[];
 }
 
@@ -147,6 +162,13 @@ export interface ProjectCaseStudy {
   readonly summary: string;
   readonly liveUrl?: string;
   readonly liveUrlLabel?: string;
+  readonly appUrl?: string;
+  readonly appUrlLabel?: string;
+  readonly publicRepoUrl?: string;
+  readonly sourceCodeNotice?: string;
+  readonly developmentProgressLabel?: string;
+  readonly developmentProgressPercent?: number;
+  readonly primaryActionLabel?: string;
   readonly coverImagePath?: string;
   readonly coverImageAlt?: string;
   readonly screenshots: readonly ProjectScreenshot[];
@@ -158,9 +180,11 @@ export interface ProjectCaseStudy {
   readonly operationalRequirements?: readonly string[];
   readonly solutionOverview: string;
   readonly implementedFeatures: readonly string[];
+  readonly plannedCapabilities?: readonly string[];
   readonly verifiedOutcomes: readonly string[];
   readonly importantNotices?: readonly string[];
   readonly isKibrooFlagship?: boolean;
+  readonly isInDevelopment?: boolean;
 }
 
 export interface IndustryItem {
@@ -223,6 +247,9 @@ export interface FounderProjectFocus {
   readonly statusTone: 'default' | 'success' | 'warning';
   readonly engineeringFocus: string;
   readonly technicalScope: readonly string[];
+  readonly liveUrl?: string;
+  readonly appUrl?: string;
+  readonly publicRepoUrl?: string;
   readonly note?: string;
 }
 
@@ -231,12 +258,23 @@ export interface FounderProfile {
   readonly initials: string;
   readonly role: string;
   readonly companyRole: string;
+  readonly experienceSummary: string;
+  readonly education: {
+    readonly degree: string;
+    readonly institution: string;
+  };
+  readonly certification: {
+    readonly title: string;
+    readonly issuer: string;
+  };
   readonly headline: string;
   readonly shortBio: string;
   readonly fullBio: readonly string[];
-  readonly photoPath?: string;
+  readonly photoPath: string;
   readonly photoAlt: string;
   readonly resumePath?: string;
+  readonly expectedResumePath: string;
+  readonly resumeDownloadFilename: string;
   readonly portfolioPath: string;
   readonly links: {
     readonly githubUrl?: string;

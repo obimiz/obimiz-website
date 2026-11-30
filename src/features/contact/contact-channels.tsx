@@ -1,16 +1,34 @@
-import Link from 'next/link';
+import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import {
-  ArrowRight,
-  ExternalLink,
-  Info,
-  Mail,
-  MapPin,
-  MessageSquare,
-  Phone,
-  UserRound,
-} from 'lucide-react';
-import { Badge, Button, Card, Separator } from '@/components/ui';
+  GitHubIcon,
+  LinkedInIcon,
+  Reveal,
+  SERVICE_ICON_BOX_CLASS,
+  WHATSAPP_ICON_BOX_CLASS,
+  WhatsAppIcon,
+} from '@/components/shared';
 import { CONTACT_CONFIG, FOUNDER_PROFILE } from '@/content';
+
+const NEXT_STEPS = [
+  {
+    step: '01',
+    title: 'Initial Consultation',
+    description:
+      'We review your enquiry and discuss your business goals, workflows, and priorities.',
+  },
+  {
+    step: '02',
+    title: 'Solution & Proposal',
+    description:
+      'You receive a clear scope, recommended technical approach, and realistic timeline.',
+  },
+  {
+    step: '03',
+    title: 'Project Kickoff',
+    description:
+      'Once approved, we move smoothly into design, milestone-driven development, and launch.',
+  },
+] as const;
 
 export function ContactChannels() {
   const githubUrl = CONTACT_CONFIG.githubUrl ?? FOUNDER_PROFILE.links.githubUrl;
@@ -18,200 +36,162 @@ export function ContactChannels() {
   const email = CONTACT_CONFIG.email ?? FOUNDER_PROFILE.links.email;
 
   return (
-    <div className="flex flex-col gap-5">
-      <Card variant="default" padding="md" className="gap-5 bg-white">
-        <div className="flex flex-col gap-1.5">
-          <Badge variant="soft" className="font-mono text-[11px] uppercase">
-            Direct Channels
-          </Badge>
-          <h2 className="font-display text-brand-navy text-xl font-semibold">
-            Connect directly with Obimiz
-          </h2>
-          <p className="text-muted-foreground text-sm leading-relaxed">
-            Use the structured project enquiry builder or reach out through verified direct channels
-            as they are configured.
+    <Reveal delay={0.08} className="flex flex-col gap-5">
+      {/* Direct Contact Card */}
+      <div className="border-border flex flex-col gap-5 rounded-2xl border bg-white p-6 shadow-xs">
+        <div>
+          <h2 className="font-display text-brand-navy text-lg font-semibold">Direct Contact</h2>
+          <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
+            Prefer to reach out directly? Connect with Obimiz on WhatsApp, email, or phone.
           </p>
         </div>
 
-        <div className="flex flex-col gap-3">
-          {/* WhatsApp */}
-          <div className="border-border bg-surface-muted/60 flex items-start justify-between gap-3 rounded-xl border p-4">
-            <div className="flex items-start gap-3">
-              <span className="border-brand-blue-border text-brand-blue flex size-9 shrink-0 items-center justify-center rounded-lg border bg-white">
-                <MessageSquare className="size-4.5" aria-hidden="true" />
-              </span>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-brand-navy text-sm font-semibold">WhatsApp</span>
-                {CONTACT_CONFIG.whatsappDigits ? (
-                  <a
-                    href={`https://wa.me/${CONTACT_CONFIG.whatsappDigits}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-brand-blue text-sm font-medium hover:underline"
-                  >
-                    {CONTACT_CONFIG.whatsappDisplay ?? CONTACT_CONFIG.whatsappDigits}
-                  </a>
-                ) : (
-                  <span className="text-muted-foreground text-xs">
-                    Verified WhatsApp number pending configuration
+        <ul className="divide-border flex flex-col divide-y text-sm">
+          {CONTACT_CONFIG.whatsappDigits ? (
+            <li className="py-3.5 first:pt-0">
+              <a
+                href={`https://wa.me/${CONTACT_CONFIG.whatsappDigits}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-3 rounded-lg transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <span className={WHATSAPP_ICON_BOX_CLASS}>
+                    <WhatsAppIcon className="size-4.5" />
                   </span>
-                )}
-              </div>
-            </div>
-
-            {CONTACT_CONFIG.whatsappDigits ? (
-              <Button asChild size="sm" variant="outline">
-                <a
-                  href={`https://wa.me/${CONTACT_CONFIG.whatsappDigits}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                  <div>
+                    <p className="text-brand-navy font-semibold transition-colors group-hover:text-[#15803D]">
+                      WhatsApp
+                    </p>
+                    <p className="text-muted-foreground text-xs">
+                      {CONTACT_CONFIG.whatsappDisplay ?? CONTACT_CONFIG.whatsappDigits}
+                    </p>
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#15803D]">
                   Chat
-                  <ExternalLink aria-hidden="true" />
-                </a>
-              </Button>
-            ) : (
-              <Badge variant="neutral">Pending</Badge>
-            )}
-          </div>
+                  <ExternalLink className="size-3" aria-hidden="true" />
+                </span>
+              </a>
+            </li>
+          ) : null}
 
-          {/* Email */}
-          <div className="border-border bg-surface-muted/60 flex items-start justify-between gap-3 rounded-xl border p-4">
-            <div className="flex items-start gap-3">
-              <span className="border-brand-blue-border text-brand-blue flex size-9 shrink-0 items-center justify-center rounded-lg border bg-white">
-                <Mail className="size-4.5" aria-hidden="true" />
-              </span>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-brand-navy text-sm font-semibold">Email</span>
-                {email ? (
-                  <a
-                    href={`mailto:${email}`}
-                    className="text-brand-blue text-sm font-medium hover:underline"
-                  >
-                    {email}
-                  </a>
-                ) : (
-                  <span className="text-muted-foreground text-xs">
-                    Verified company email pending configuration
+          {email ? (
+            <li className="py-3.5">
+              <a
+                href={`mailto:${email}`}
+                className="group flex items-center justify-between gap-3 rounded-lg transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <span className={SERVICE_ICON_BOX_CLASS}>
+                    <Mail className="size-4.5" aria-hidden="true" />
                   </span>
-                )}
-              </div>
-            </div>
+                  <div>
+                    <p className="text-brand-navy group-hover:text-brand-blue font-semibold transition-colors">
+                      Email
+                    </p>
+                    <p className="text-muted-foreground text-xs">{email}</p>
+                  </div>
+                </div>
+                <span className="text-brand-blue text-xs font-semibold">Send Email</span>
+              </a>
+            </li>
+          ) : null}
 
-            {email ? (
-              <Button asChild size="sm" variant="outline">
-                <a href={`mailto:${email}`}>Email</a>
-              </Button>
-            ) : (
-              <Badge variant="neutral">Pending</Badge>
-            )}
-          </div>
-
-          {/* Click-to-Call */}
-          <div className="border-border bg-surface-muted/60 flex items-start justify-between gap-3 rounded-xl border p-4">
-            <div className="flex items-start gap-3">
-              <span className="border-brand-blue-border text-brand-blue flex size-9 shrink-0 items-center justify-center rounded-lg border bg-white">
-                <Phone className="size-4.5" aria-hidden="true" />
-              </span>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-brand-navy text-sm font-semibold">Phone (Click-to-Call)</span>
-                {CONTACT_CONFIG.phoneHref && CONTACT_CONFIG.phoneDisplay ? (
-                  <a
-                    href={CONTACT_CONFIG.phoneHref}
-                    className="text-brand-blue text-sm font-medium hover:underline"
-                  >
-                    {CONTACT_CONFIG.phoneDisplay}
-                  </a>
-                ) : (
-                  <span className="text-muted-foreground text-xs">
-                    Verified phone number pending configuration
+          {CONTACT_CONFIG.phoneHref && CONTACT_CONFIG.phoneDisplay ? (
+            <li className="py-3.5">
+              <a
+                href={CONTACT_CONFIG.phoneHref}
+                className="group flex items-center justify-between gap-3 rounded-lg transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <span className={SERVICE_ICON_BOX_CLASS}>
+                    <Phone className="size-4.5" aria-hidden="true" />
                   </span>
-                )}
-              </div>
+                  <div>
+                    <p className="text-brand-navy group-hover:text-brand-blue font-semibold transition-colors">
+                      Telephone
+                    </p>
+                    <p className="text-muted-foreground text-xs">{CONTACT_CONFIG.phoneDisplay}</p>
+                  </div>
+                </div>
+                <span className="text-brand-blue text-xs font-semibold">Call</span>
+              </a>
+            </li>
+          ) : null}
+
+          <li className="group flex items-start gap-3 pt-3.5">
+            <span className={SERVICE_ICON_BOX_CLASS}>
+              <MapPin className="size-4.5" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-brand-navy font-semibold">Operating Footprint</p>
+              <p className="text-muted-foreground text-xs leading-relaxed">
+                {CONTACT_CONFIG.operatingLocations.join(' · ')}, Nigeria (and remote projects)
+              </p>
             </div>
+          </li>
+        </ul>
 
-            {CONTACT_CONFIG.phoneHref ? (
-              <Button asChild size="sm" variant="outline">
-                <a href={CONTACT_CONFIG.phoneHref}>Call</a>
-              </Button>
-            ) : (
-              <Badge variant="neutral">Pending</Badge>
-            )}
+        <div className="border-border flex flex-wrap items-center gap-4 border-t pt-4 text-xs font-medium">
+          {linkedinUrl ? (
+            <a
+              href={linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-brand-navy inline-flex items-center gap-1.5 transition-colors"
+            >
+              <LinkedInIcon className="size-4" />
+              LinkedIn
+            </a>
+          ) : null}
+
+          {githubUrl ? (
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-brand-navy inline-flex items-center gap-1.5 transition-colors"
+            >
+              <GitHubIcon className="size-4" />
+              GitHub
+            </a>
+          ) : null}
+        </div>
+      </div>
+
+      {/* What Happens Next Card */}
+      <div className="bg-navy-mesh border-brand-navy-border relative overflow-hidden rounded-2xl border p-6 text-white shadow-sm">
+        <div
+          aria-hidden="true"
+          className="bg-dot-grid-navy pointer-events-none absolute inset-0 opacity-65"
+        />
+
+        <div className="relative z-10 flex flex-col gap-4">
+          <div>
+            <p className="text-xs font-semibold text-sky-300">Clear Process</p>
+            <h2 className="font-display mt-1 text-lg font-semibold text-white">
+              What Happens Next?
+            </h2>
           </div>
+
+          <ol className="flex flex-col gap-4">
+            {NEXT_STEPS.map((item) => (
+              <li key={item.title} className="flex items-start gap-3">
+                <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/10 font-mono text-xs font-semibold text-sky-300">
+                  {item.step}
+                </span>
+                <div className="flex flex-col gap-0.5">
+                  <p className="font-display text-sm font-semibold text-white">{item.title}</p>
+                  <p className="text-brand-navy-muted text-xs leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
-
-        <Separator />
-
-        {/* Operating Footprint */}
-        <div className="flex items-start gap-3">
-          <MapPin className="text-brand-blue mt-0.5 size-4.5 shrink-0" aria-hidden="true" />
-          <div className="flex flex-col gap-0.5">
-            <span className="text-brand-navy text-sm font-semibold">Commercial Footprint</span>
-            <p className="text-muted-foreground text-xs leading-relaxed">
-              Supporting client operations across {CONTACT_CONFIG.operatingLocations.join(', ')} and
-              remote commercial engagements.
-            </p>
-          </div>
-        </div>
-
-        <Separator />
-
-        {/* Professional Profiles */}
-        <div className="flex flex-col gap-3">
-          <span className="text-muted-foreground font-mono text-[11px] font-semibold tracking-wider uppercase">
-            Professional Links
-          </span>
-          <div className="flex flex-wrap gap-2">
-            {githubUrl ? (
-              <Button asChild size="sm" variant="outline">
-                <a href={githubUrl} target="_blank" rel="noopener noreferrer">
-                  GitHub
-                  <ExternalLink aria-hidden="true" />
-                </a>
-              </Button>
-            ) : (
-              <Badge variant="neutral">GitHub pending verification</Badge>
-            )}
-
-            {linkedinUrl ? (
-              <Button asChild size="sm" variant="outline">
-                <a href={linkedinUrl} target="_blank" rel="noopener noreferrer">
-                  LinkedIn
-                  <ExternalLink aria-hidden="true" />
-                </a>
-              </Button>
-            ) : (
-              <Badge variant="neutral">LinkedIn pending verification</Badge>
-            )}
-          </div>
-        </div>
-      </Card>
-
-      {/* Honest Static Delivery Note */}
-      <Card variant="navy" padding="md" className="gap-4">
-        <div className="flex items-start gap-3">
-          <Info className="mt-0.5 size-4.5 shrink-0 text-blue-300" aria-hidden="true" />
-          <div className="flex flex-col gap-1.5">
-            <h3 className="font-display text-base font-semibold text-white">
-              How Project Enquiries Are Sent
-            </h3>
-            <p className="text-brand-navy-muted text-xs leading-relaxed">
-              {CONTACT_CONFIG.responseNote}
-            </p>
-          </div>
-        </div>
-
-        <div className="border-brand-navy-border border-t pt-3.5">
-          <Link
-            href={FOUNDER_PROFILE.portfolioPath}
-            className="inline-flex items-center gap-2 text-xs font-medium text-blue-200 transition-colors hover:text-white"
-          >
-            <UserRound className="size-4" aria-hidden="true" />
-            <span>View Founder Portfolio ({FOUNDER_PROFILE.name})</span>
-            <ArrowRight className="size-3.5" aria-hidden="true" />
-          </Link>
-        </div>
-      </Card>
-    </div>
+      </div>
+    </Reveal>
   );
 }

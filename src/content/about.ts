@@ -2,18 +2,17 @@ import type { CompanyValue, ExpertiseDomain } from '@/types/content';
 
 export const ABOUT_HERO = {
   eyebrow: 'About Obimiz',
-  title: 'A software engineering company built around real business operations.',
+  title: 'Software built around real business operations.',
   description:
-    'Building Software. Transforming Businesses. Obimiz designs and engineers custom software, SaaS platforms, e-commerce systems, and business technology solutions that help organisations work with greater structure and control.',
+    'Obimiz is a software development company helping growing organisations replace manual bottlenecks with clear, dependable digital systems.',
 } as const;
 
 export const COMPANY_STORY = {
-  eyebrow: 'Company Background',
-  title: 'Closing the gap between commercial realities and modern software',
+  eyebrow: 'Who We Are',
+  title: 'Practical engineering for everyday commercial work',
   paragraphs: [
-    'Many growing businesses outgrow disconnected spreadsheets, manual stock books, and rigid off-the-shelf tools long before they adopt purpose-built software. Daily operations across branches, warehouses, suppliers, pricing tiers, and customer orders quickly become difficult to track accurately.',
-    'Obimiz was established to solve these operational bottlenecks directly through disciplined software engineering. Rather than shipping generic templates, we study how businesses trade, manage stock, process orders, and serve customers — then build reliable software structured around those realities.',
-    'That practical focus shaped Kibroo, our flagship integrated business management SaaS, alongside completed client platforms including Zeller Resources and Image Grant Technology.',
+    'Growing businesses frequently outgrow spreadsheets, manual stock books, and rigid off-the-shelf software. Managing multiple branches, inventory, pricing, customer orders, and staff permissions requires tools shaped around how teams actually operate.',
+    'Obimiz builds structured software to solve those operational challenges directly — demonstrated through Kibroo, our proprietary business management platform, and completed client platforms including Zeller Resources Enterprises and Image Grant Technology.',
   ],
 } as const;
 
@@ -21,12 +20,12 @@ export const MISSION_VISION = {
   mission: {
     label: 'Our Mission',
     statement:
-      'To build dependable, well-structured software and business technology solutions that simplify daily operations, improve visibility, and move businesses forward.',
+      'Build reliable, easy-to-use software that simplifies daily operations, improves visibility, and helps businesses grow with structure.',
   },
   vision: {
-    label: 'Our Vision',
+    label: 'Business Approach',
     statement:
-      'To be a trusted long-term engineering partner for commercial enterprises — recognised for practical software products, clear execution, and systems that stand up to everyday business use.',
+      'Start with the real workflow, design clean architecture that stays maintainable, and communicate progress, trade-offs, and external dependencies honestly.',
   },
 } as const;
 
@@ -34,22 +33,17 @@ export const CORE_VALUES: readonly CompanyValue[] = [
   {
     title: 'Operational Clarity',
     description:
-      'Software should reduce friction, not add complexity. We design interfaces and workflows that teams can adopt with confidence.',
+      'Software should remove friction, not create it. We design straightforward workflows teams can rely on every day.',
   },
   {
     title: 'Engineering Rigour',
     description:
-      'Clean architecture, structured data models, strict type safety, and disciplined testing underpin every platform we build.',
+      'Clean architecture, dependable data models, and disciplined quality checks underpin every product we deliver.',
   },
   {
     title: 'Honest Communication',
     description:
-      'We report project progress, technical trade-offs, and external integration dependencies transparently — without inflated claims.',
-  },
-  {
-    title: 'Built for Continuity',
-    description:
-      'From multi-branch controls to maintainable documentation, we build systems engineered to support businesses over the long term.',
+      'We report timelines, completed scope, and external integration dependencies transparently — without inflated claims.',
   },
 ];
 
@@ -57,11 +51,11 @@ export const ENGINEERING_EXPERTISE: readonly ExpertiseDomain[] = [
   {
     title: 'Business Management & SaaS Architecture',
     description:
-      'Designing multi-branch business platforms that unify sales, inventory, accounting, access permissions, and daily operational controls.',
+      'Designing multi-tenant business and healthcare platforms that unify daily operations, inventory, accounting, access permissions, and expanding ERP-style controls.',
     capabilities: [
-      'Multi-branch & warehouse data modelling',
-      'Role-based staff permissions & trading-day controls',
-      'Scalable modular SaaS product architecture',
+      'Multi-tenant, multi-branch & warehouse data modelling',
+      'Roles, permissions, trading-day, payroll & staff wallet controls',
+      'Healthcare software development (active internal R&D)',
     ],
   },
   {

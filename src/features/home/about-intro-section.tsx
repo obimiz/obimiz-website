@@ -1,52 +1,77 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
-import { Container, Section, SectionHeading } from '@/components/shared';
-import { Button, Card } from '@/components/ui';
-import { OBIMIZ_INTRO } from '@/content';
+import { ArrowRight } from 'lucide-react';
+import { Container, Reveal, Section, SectionHeading } from '@/components/shared';
+import { FOUNDER_PROFILE } from '@/content';
 
 export function AboutIntroSection() {
   return (
-    <Section surface="white" spacing="md" bordered="bottom">
+    <Section surface="white" spacing="md" bordered="bottom" aria-labelledby="about-obimiz-heading">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="flex flex-col items-start gap-5 lg:col-span-6">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <Reveal className="flex flex-col items-start gap-4 lg:col-span-7">
             <SectionHeading
-              eyebrow={OBIMIZ_INTRO.eyebrow}
-              title={OBIMIZ_INTRO.title}
-              description={OBIMIZ_INTRO.description}
+              headingId="about-obimiz-heading"
+              eyebrow="About Obimiz"
+              title="Practical engineering built around everyday business workflows"
             />
 
-            <p className="text-muted-foreground text-base leading-relaxed">{OBIMIZ_INTRO.body}</p>
+            <p className="text-muted-foreground max-w-2xl text-base leading-relaxed">
+              Obimiz partners with growing organisations to replace fragmented spreadsheets and
+              manual bottlenecks with dependable software. From our flagship Kibroo platform to
+              bespoke client systems, we focus on clarity, reliability, and maintainable delivery.
+            </p>
 
-            <Button asChild variant="outline" size="lg" className="mt-1">
-              <Link href="/about/">
+            <div className="flex flex-wrap items-center gap-6 pt-2">
+              <Link
+                href="/about/"
+                className="group text-brand-blue hover:text-brand-blue-dark inline-flex items-center gap-1.5 text-sm font-semibold transition-colors"
+              >
                 Learn More About Obimiz
-                <ArrowRight aria-hidden="true" />
+                <ArrowRight
+                  className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </Link>
-            </Button>
-          </div>
+              <Link
+                href={FOUNDER_PROFILE.portfolioPath}
+                className="text-muted-foreground hover:text-brand-navy text-sm font-medium transition-colors"
+              >
+                Founder Portfolio →
+              </Link>
+            </div>
+          </Reveal>
 
-          <div className="flex flex-col gap-4 lg:col-span-6">
-            {OBIMIZ_INTRO.principles.map((principle, index) => (
-              <Card key={principle.title} variant="muted" padding="md" className="gap-2.5">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <CheckCircle2
-                      className="text-brand-blue size-4.5 shrink-0"
-                      aria-hidden="true"
-                    />
-                    <h3 className="font-display text-brand-navy text-base font-semibold">
-                      {principle.title}
-                    </h3>
-                  </div>
-                  <span className="text-muted-foreground font-mono text-xs">0{index + 1}</span>
+          <Reveal delay={0.08} className="lg:col-span-5">
+            <div className="border-border bg-surface-muted/70 relative overflow-hidden rounded-2xl border p-5 shadow-xs">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-12 -right-12 size-36 rounded-full bg-blue-500/10 blur-2xl"
+              />
+
+              <div className="relative z-10 flex items-center gap-4">
+                <div className="border-brand-blue-border relative size-20 shrink-0 overflow-hidden rounded-2xl border bg-white shadow-xs">
+                  <Image
+                    src={FOUNDER_PROFILE.photoPath}
+                    alt={FOUNDER_PROFILE.photoAlt}
+                    width={160}
+                    height={180}
+                    className="h-full w-full object-cover object-top"
+                  />
                 </div>
-                <p className="text-muted-foreground pl-7 text-sm leading-relaxed">
-                  {principle.description}
-                </p>
-              </Card>
-            ))}
-          </div>
+
+                <div className="flex flex-col gap-1">
+                  <p className="text-brand-blue text-xs font-semibold">Founder-Led Engineering</p>
+                  <p className="font-display text-brand-navy text-lg font-semibold">
+                    {FOUNDER_PROFILE.name}
+                  </p>
+                  <p className="text-muted-foreground text-xs leading-relaxed">
+                    {FOUNDER_PROFILE.role} · {FOUNDER_PROFILE.experienceSummary}.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </Container>
     </Section>

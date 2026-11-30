@@ -32,7 +32,7 @@ export const DETAILED_SERVICES: readonly DetailedService[] = [
       'Onboarding documentation & deployment setup',
     ],
     relevantExperience:
-      'Demonstrated directly through Kibroo — Obimiz’s flagship business management SaaS onboarded across five businesses, at least nine documented branches, and one confirmed warehouse spanning Lagos, Abuja, and Onitsha.',
+      'Demonstrated directly through Kibroo (kibroo.com / app.kibroo.com) — Obimiz’s live integrated business management and operations platform with expanding ERP-style capabilities, onboarded across five businesses, at least nine documented branches, and one confirmed warehouse spanning Lagos, Abuja, and Onitsha.',
     iconName: 'building-2',
   },
   {
@@ -59,7 +59,7 @@ export const DETAILED_SERVICES: readonly DetailedService[] = [
       'Production deployment & maintainability documentation',
     ],
     relevantExperience:
-      'Proven firsthand through building, deploying, and evolving Kibroo across multiple operating businesses and commercial workflows.',
+      'Proven firsthand through building and operating Kibroo across five commercial businesses, alongside active multi-tenant healthcare SaaS development (Clinic Management System and Eye Clinic Management System — proprietary products currently in development, with no existing healthcare customers claimed).',
     iconName: 'layers',
   },
   {
@@ -113,7 +113,7 @@ export const DETAILED_SERVICES: readonly DetailedService[] = [
       'Production deployment & handover support',
     ],
     relevantExperience:
-      'Reflected across Obimiz’s custom operational engineering for Kibroo modules, Zeller Resources’ specialised acquisition workflow, and Image Grant Technology’s quotation platform.',
+      'Reflected across Obimiz’s custom operational engineering for Kibroo modules (including newly implemented payroll and staff wallet management), Zeller Resources Enterprises’ specialised acquisition workflow, Image Grant Technology’s quotation platform, and active healthcare software engineering.',
     iconName: 'code-2',
   },
   {

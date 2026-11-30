@@ -1,4 +1,3 @@
-import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 
 export interface SectionHeadingProps {
@@ -27,23 +26,28 @@ export function SectionHeading({
 
   const headingSizeClass =
     HeadingTag === 'h1'
-      ? 'text-3xl font-bold tracking-[-0.03em] leading-[1.08] sm:text-5xl lg:text-[3.25rem]'
+      ? 'text-3xl font-bold tracking-[-0.03em] leading-[1.12] sm:text-4xl lg:text-[2.625rem]'
       : HeadingTag === 'h2'
-        ? 'text-2xl font-semibold tracking-[-0.025em] leading-[1.18] sm:text-3xl lg:text-4xl'
-        : 'text-xl font-semibold tracking-[-0.02em] leading-[1.25] sm:text-2xl';
+        ? 'text-2xl font-semibold tracking-[-0.025em] leading-[1.2] sm:text-3xl'
+        : 'text-xl font-semibold tracking-[-0.02em] leading-[1.25]';
 
   return (
     <div
       className={cn(
-        'flex flex-col gap-3.5',
-        isCentered ? 'mx-auto max-w-3xl items-center text-center' : 'max-w-2xl items-start',
+        'flex flex-col gap-2.5',
+        isCentered ? 'mx-auto max-w-2xl items-center text-center' : 'max-w-2xl items-start',
         className,
       )}
     >
       {eyebrow ? (
-        <Badge variant={isInverse ? 'inverse' : 'soft'} className="font-mono text-[11px] uppercase">
+        <p
+          className={cn(
+            'text-sm font-semibold tracking-[-0.01em]',
+            isInverse ? 'text-blue-300' : 'text-brand-blue',
+          )}
+        >
           {eyebrow}
-        </Badge>
+        </p>
       ) : null}
 
       <HeadingTag
@@ -60,7 +64,7 @@ export function SectionHeading({
       {description ? (
         <p
           className={cn(
-            'text-base leading-relaxed text-pretty sm:text-lg',
+            'text-base leading-relaxed text-pretty',
             isInverse ? 'text-brand-navy-muted' : 'text-muted-foreground',
           )}
         >
