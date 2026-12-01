@@ -3,7 +3,12 @@ import localFont from 'next/font/local';
 import { SiteShell } from '@/components/layout';
 import { JsonLd } from '@/components/shared';
 import { SITE_METADATA } from '@/content';
-import { buildAbsoluteAssetUrl, DEFAULT_OG_IMAGE, getVerifiedSiteUrl } from '@/lib/seo';
+import {
+  buildAbsoluteAssetUrl,
+  buildAbsoluteUrl,
+  DEFAULT_OG_IMAGE,
+  getMetadataBase,
+} from '@/lib/seo';
 import { buildOrganizationJsonLd } from '@/lib/structured-data';
 import './globals.css';
 
@@ -29,11 +34,10 @@ const jetbrainsMono = localFont({
   weight: '100 800',
 });
 
-const verifiedSiteUrl = getVerifiedSiteUrl();
 const ogImageUrl = buildAbsoluteAssetUrl(DEFAULT_OG_IMAGE.url);
 
 export const metadata: Metadata = {
-  ...(verifiedSiteUrl ? { metadataBase: new URL(verifiedSiteUrl) } : {}),
+  metadataBase: getMetadataBase(),
   title: {
     default: SITE_METADATA.title,
     template: SITE_METADATA.titleTemplate,
@@ -47,6 +51,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: SITE_METADATA.locale,
     siteName: SITE_METADATA.name,
+    url: buildAbsoluteUrl('/'),
     title: SITE_METADATA.title,
     description: SITE_METADATA.description,
     images: [

@@ -1,9 +1,9 @@
 import { CONTACT_CONFIG, FOUNDER_PROFILE, OBIMIZ_BRAND } from '@/content';
-import { buildAbsoluteAssetUrl, buildAbsoluteOrRelativeUrl, getVerifiedSiteUrl } from '@/lib/seo';
+import { buildAbsoluteAssetUrl, buildAbsoluteUrl } from '@/lib/seo';
 import type { ProjectCaseStudy } from '@/types/content';
 
 export function buildOrganizationJsonLd(): Record<string, unknown> {
-  const siteUrl = getVerifiedSiteUrl();
+  const siteUrl = buildAbsoluteUrl('/');
   const sameAs = [CONTACT_CONFIG.githubUrl, CONTACT_CONFIG.linkedinUrl].filter(
     (value): value is string => Boolean(value),
   );
@@ -16,7 +16,7 @@ export function buildOrganizationJsonLd(): Record<string, unknown> {
     slogan: OBIMIZ_BRAND.tagline,
     description: OBIMIZ_BRAND.summary,
     logo: logoUrl,
-    ...(siteUrl ? { url: `${siteUrl}/` } : {}),
+    url: siteUrl,
     ...(CONTACT_CONFIG.email ? { email: CONTACT_CONFIG.email } : {}),
     ...(CONTACT_CONFIG.phoneDisplay ? { telephone: CONTACT_CONFIG.phoneDisplay } : {}),
     ...(sameAs.length > 0 ? { sameAs } : {}),
@@ -46,7 +46,7 @@ export function buildOrganizationJsonLd(): Record<string, unknown> {
 }
 
 export function buildPersonJsonLd(): Record<string, unknown> {
-  const siteUrl = getVerifiedSiteUrl();
+  const siteUrl = buildAbsoluteUrl('/');
   const sameAs = [
     FOUNDER_PROFILE.links.githubUrl ?? CONTACT_CONFIG.githubUrl,
     FOUNDER_PROFILE.links.linkedinUrl ?? CONTACT_CONFIG.linkedinUrl,
@@ -60,7 +60,7 @@ export function buildPersonJsonLd(): Record<string, unknown> {
     description: FOUNDER_PROFILE.shortBio,
     image: buildAbsoluteAssetUrl(FOUNDER_PROFILE.photoPath),
     ...(FOUNDER_PROFILE.links.email ? { email: FOUNDER_PROFILE.links.email } : {}),
-    ...(siteUrl ? { url: buildAbsoluteOrRelativeUrl(FOUNDER_PROFILE.portfolioPath) } : {}),
+    url: buildAbsoluteUrl(FOUNDER_PROFILE.portfolioPath),
     ...(sameAs.length > 0 ? { sameAs } : {}),
     alumniOf: {
       '@type': 'CollegeOrUniversity',
@@ -88,16 +88,13 @@ export function buildPersonJsonLd(): Record<string, unknown> {
     worksFor: {
       '@type': 'Organization',
       name: OBIMIZ_BRAND.name,
-      ...(siteUrl ? { url: `${siteUrl}/` } : {}),
+      url: siteUrl,
     },
   };
 }
 
 export function buildProjectJsonLd(project: ProjectCaseStudy): Record<string, unknown> {
-  const siteUrl = getVerifiedSiteUrl();
-  const caseStudyUrl = siteUrl
-    ? buildAbsoluteOrRelativeUrl(`/projects/${project.slug}/`)
-    : undefined;
+  const caseStudyUrl = buildAbsoluteUrl(`/projects/${project.slug}/`);
 
   if (project.isKibrooFlagship || project.isInDevelopment) {
     return {
@@ -107,7 +104,7 @@ export function buildProjectJsonLd(project: ProjectCaseStudy): Record<string, un
       applicationCategory: project.isKibrooFlagship ? 'BusinessApplication' : 'HealthApplication',
       operatingSystem: 'Web',
       description: project.summary,
-      ...(project.liveUrl ? { url: project.liveUrl } : caseStudyUrl ? { url: caseStudyUrl } : {}),
+      url: project.liveUrl ?? caseStudyUrl,
       ...(project.publicRepoUrl ? { sameAs: project.publicRepoUrl } : {}),
       creator: {
         '@type': 'Organization',
@@ -122,7 +119,7 @@ export function buildProjectJsonLd(project: ProjectCaseStudy): Record<string, un
     name: project.name,
     description: project.summary,
     genre: project.shortCategory,
-    ...(project.liveUrl ? { url: project.liveUrl } : caseStudyUrl ? { url: caseStudyUrl } : {}),
+    url: project.liveUrl ?? caseStudyUrl,
     creator: {
       '@type': 'Organization',
       name: OBIMIZ_BRAND.name,

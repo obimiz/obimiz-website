@@ -12,7 +12,7 @@ Use this checklist before promoting the Obimiz Website & Professional Portfolio 
 
 ## 2. Remaining Inputs Required Before Public Custom-Domain Launch
 
-- [ ] **Verified Obimiz Production Domain**: Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://your-verified-domain.com`) in the hosting environment and rebuild so `sitemap.xml` emits all 16 absolute `<loc>` URLs, `robots.txt` includes `Sitemap:`, and `og:image`, canonical links, and JSON-LD resolve to the verified production domain.
+- [ ] **Custom Production Domain Override (Optional / Post-Vercel Launch)**: `NEXT_PUBLIC_SITE_URL` defaults to `https://www.obimiz.vercel.app` (or Vercel's `VERCEL_PROJECT_PRODUCTION_URL` during Vercel builds), emitting all 16 absolute `<loc>` URLs in `sitemap.xml`, `Sitemap:` in `robots.txt`, and absolute `og:image`, `twitter:image`, canonical links, and JSON-LD. Once a custom company domain is attached in Vercel, set `NEXT_PUBLIC_SITE_URL` to that exact `https://` origin and trigger a fresh Production redeploy.
 - [ ] **Approved Founder Résumé PDF**: Place approved PDF at `public/founder/titus-obinna-mbanu-resume.pdf` and set `resumePath: '/founder/titus-obinna-mbanu-resume.pdf'` in `src/content/founder.ts` (suggested filename `Titus_Obinna_Mbanu_Resume.pdf` is preconfigured).
 - [ ] **Genuine Project Screenshots**: Add verified screenshots for Kibroo, Zeller Resources Enterprises, Image Grant Technology, Eye Clinic Management System, Clinic Management System, and approved Kibroo customer implementations to `public/projects/`.
 

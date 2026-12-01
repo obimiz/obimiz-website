@@ -231,12 +231,15 @@ test('repository privacy: private repository names and URLs are never exposed in
   }
 });
 
-test('sitemap omits invalid relative URLs when NEXT_PUBLIC_SITE_URL is unset and uses /titus-obinna-mbanu/', () => {
+test('sitemap emits absolute production URLs and uses /titus-obinna-mbanu/', () => {
   const sitemapSource = readProjectFile('src/app/sitemap.ts');
-  assert.match(sitemapSource, /const siteUrl = getVerifiedSiteUrl\(\)/);
-  assert.match(sitemapSource, /if \(!siteUrl\)\s*\{\s*return \[\];\s*\}/);
+  assert.match(sitemapSource, /buildAbsoluteUrl/);
   assert.match(sitemapSource, /\/titus-obinna-mbanu\//);
   assert.doesNotMatch(sitemapSource, /\/titus-mbanu\//);
+
+  const robotsSource = readProjectFile('src/app/robots.ts');
+  assert.match(robotsSource, /getSiteUrl\(\)/);
+  assert.match(robotsSource, /sitemap:\s*`\$\{siteUrl\}\/sitemap\.xml`/);
 });
 
 test('testimonials remain empty until genuine approved quotes are added', () => {
@@ -267,12 +270,18 @@ test('portfolio covers all 4 categories, Kibroo updates, live links, and Product
   assert.match(projectsSource, /not represented as verified active individual software accounts/);
 });
 
-test('SEO helpers avoid inventing an unverified production domain and support Vercel safely', () => {
+test('SEO helpers centralise production URL, configure metadataBase, and prevent localhost leaks', () => {
   const seoSource = readProjectFile('src/lib/seo.ts');
   assert.doesNotMatch(seoSource, /https:\/\/obimiz\.com/);
+  assert.match(seoSource, /DEFAULT_PRODUCTION_SITE_URL\s*=\s*'https:\/\/www\.obimiz\.vercel\.app'/);
   assert.match(seoSource, /NEXT_PUBLIC_SITE_URL/);
   assert.match(seoSource, /VERCEL_PROJECT_PRODUCTION_URL/);
+  assert.match(seoSource, /isLocalHostname/);
+  assert.match(seoSource, /parsed\.protocol !== 'https:'/);
   assert.match(seoSource, /\/og-obimiz\.png/);
+
+  const layoutSource = readProjectFile('src/app/layout.tsx');
+  assert.match(layoutSource, /metadataBase:\s*getMetadataBase\(\)/);
 
   const vercelConfig = JSON.parse(readProjectFile('vercel.json'));
   assert.equal(vercelConfig.outputDirectory, 'out');

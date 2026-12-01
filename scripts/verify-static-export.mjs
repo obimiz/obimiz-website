@@ -44,6 +44,10 @@ const FORBIDDEN_PATTERNS = [
   { label: 'Fabricated email address', regex: /hello@obimiz\.com/i },
   { label: 'Outdated founder name without Obinna', regex: /\bTitus Mbanu\b/ },
   { label: 'Database connection string', regex: /DATABASE_URL|postgresql:\/\//i },
+  {
+    label: 'Localhost or loopback URL in production export',
+    regex: /https?:\/\/(?:localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])(?::\d+)?/i,
+  },
   { label: 'Private Kibroo repository leak', regex: /business-mangt-sys/i },
   {
     label: 'Private Zeller GitHub repo leak',
@@ -88,20 +92,41 @@ for (const forbiddenDir of ['api', 'server']) {
   }
 }
 
-// 3. Verify sitemap.xml contains strictly absolute URLs (or empty urlset when domain is unset)
+// 3. Verify sitemap.xml contains strictly absolute HTTPS production URLs (never localhost or empty)
 const sitemapPath = path.join(OUT_DIR, 'sitemap.xml');
 if (fs.existsSync(sitemapPath)) {
   const sitemapXml = fs.readFileSync(sitemapPath, 'utf8');
   const locMatches = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  if (locMatches.length < 16) {
+    failures.push(
+      `sitemap.xml expected at least 16 absolute HTTPS URLs, found ${locMatches.length}`,
+    );
+  }
   for (const loc of locMatches) {
-    if (!loc.startsWith('https://') && !loc.startsWith('http://')) {
-      failures.push(`sitemap.xml contains invalid non-absolute <loc> URL: ${loc}`);
+    if (!loc.startsWith('https://')) {
+      failures.push(`sitemap.xml contains invalid non-HTTPS <loc> URL: ${loc}`);
+    }
+    if (/localhost|127\.0\.0\.1|0\.0\.0\.0/i.test(loc)) {
+      failures.push(`sitemap.xml contains localhost/loopback <loc> URL: ${loc}`);
     }
   }
-  if (process.env.NEXT_PUBLIC_SITE_URL?.trim() && locMatches.length < 16) {
-    failures.push(
-      `sitemap.xml expected at least 16 absolute URLs when NEXT_PUBLIC_SITE_URL is set, found ${locMatches.length}`,
-    );
+}
+
+// 3b. Verify robots.txt emits an absolute HTTPS Sitemap directive (never localhost)
+const robotsPath = path.join(OUT_DIR, 'robots.txt');
+if (fs.existsSync(robotsPath)) {
+  const robotsTxt = fs.readFileSync(robotsPath, 'utf8');
+  const sitemapLine = robotsTxt.match(/^Sitemap:\s*(.+)$/m);
+  if (!sitemapLine) {
+    failures.push('robots.txt is missing an absolute Sitemap directive');
+  } else {
+    const sitemapUrl = sitemapLine[1].trim();
+    if (!sitemapUrl.startsWith('https://') || !sitemapUrl.endsWith('/sitemap.xml')) {
+      failures.push(`robots.txt Sitemap directive must be an absolute HTTPS URL: ${sitemapUrl}`);
+    }
+    if (/localhost|127\.0\.0\.1|0\.0\.0\.0/i.test(sitemapUrl)) {
+      failures.push(`robots.txt Sitemap directive contains localhost/loopback URL: ${sitemapUrl}`);
+    }
   }
 }
 
@@ -148,6 +173,7 @@ for (const file of htmlFiles) {
   const descMatch = html.match(/<meta name="description" content="([^"]+)"/);
   const canonicalMatch = html.match(/<link rel="canonical" href="([^"]+)"/);
   const ogTitleMatch = html.match(/<meta property="og:title" content="([^"]+)"/);
+  const ogUrlMatch = html.match(/<meta property="og:url" content="([^"]+)"/);
   const ogImageMatch = html.match(/<meta property="og:image" content="([^"]+)"/);
   const twitterCardMatch = html.match(/<meta name="twitter:card" content="([^"]+)"/);
   const twitterImageMatch = html.match(/<meta name="twitter:image" content="([^"]+)"/);
@@ -166,20 +192,41 @@ for (const file of htmlFiles) {
   if (!descMatch) {
     failures.push(`${rel}: missing meta description`);
   }
-  if (!is404 && !canonicalMatch) {
-    failures.push(`${rel}: missing canonical link`);
+  if (!is404) {
+    if (!canonicalMatch) {
+      failures.push(`${rel}: missing canonical link`);
+    } else if (!canonicalMatch[1].startsWith('https://')) {
+      failures.push(`${rel}: canonical link must be an absolute HTTPS URL (${canonicalMatch[1]})`);
+    }
   }
   if (!is404 && !isLegacyRedirect && !ogTitleMatch) {
     failures.push(`${rel}: missing Open Graph og:title`);
   }
-  if (!is404 && !isLegacyRedirect && !ogImageMatch) {
-    failures.push(`${rel}: missing Open Graph og:image`);
+  if (!is404 && !isLegacyRedirect) {
+    if (!ogUrlMatch) {
+      failures.push(`${rel}: missing Open Graph og:url`);
+    } else if (!ogUrlMatch[1].startsWith('https://')) {
+      failures.push(`${rel}: og:url must be an absolute HTTPS URL (${ogUrlMatch[1]})`);
+    }
+  }
+  if (!is404 && !isLegacyRedirect) {
+    if (!ogImageMatch) {
+      failures.push(`${rel}: missing Open Graph og:image`);
+    } else if (!ogImageMatch[1].startsWith('https://')) {
+      failures.push(`${rel}: og:image must be an absolute HTTPS URL (${ogImageMatch[1]})`);
+    }
   }
   if (!is404 && !isLegacyRedirect && !twitterCardMatch) {
     failures.push(`${rel}: missing Twitter card metadata`);
   }
-  if (!is404 && !isLegacyRedirect && !twitterImageMatch) {
-    failures.push(`${rel}: missing Twitter image metadata`);
+  if (!is404 && !isLegacyRedirect) {
+    if (!twitterImageMatch) {
+      failures.push(`${rel}: missing Twitter image metadata`);
+    } else if (!twitterImageMatch[1].startsWith('https://')) {
+      failures.push(
+        `${rel}: twitter:image must be an absolute HTTPS URL (${twitterImageMatch[1]})`,
+      );
+    }
   }
   if (!appleIconMatch) {
     failures.push(`${rel}: missing apple-touch-icon link`);

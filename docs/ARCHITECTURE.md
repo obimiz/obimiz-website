@@ -14,7 +14,7 @@ The Obimiz Website & Professional Portfolio is a **frontend-only Next.js 16 App 
 - **Dynamic Project Routes**: `/projects/[slug]/` implements `generateStaticParams()` and `export const dynamicParams = false` to prerender all 10 project and customer case study routes statically.
 - **Founder Route Compatibility**: `/titus-obinna-mbanu/` is the canonical founder portfolio route; `/titus-mbanu/` ships as a static-export-compatible redirect (`meta http-equiv="refresh"` + client redirect + canonical link + `noindex, follow`).
 - **Static Metadata Routes**: `sitemap.ts`, `robots.ts`, and `manifest.ts` export `export const dynamic = 'force-static'`.
-- **Production URL Resolution (`src/lib/seo.ts`)**: Uses `NEXT_PUBLIC_SITE_URL` first and Vercel's build-time `VERCEL_PROJECT_PRODUCTION_URL` during live Vercel deployments while strictly rejecting `localhost` and never fabricating an unconfirmed custom domain.
+- **Production URL Resolution & `metadataBase` (`src/lib/seo.ts`, `src/app/layout.tsx`)**: Resolves the canonical HTTPS site origin in priority order (`NEXT_PUBLIC_SITE_URL` → Vercel's `VERCEL_PROJECT_PRODUCTION_URL` → centralised default `https://www.obimiz.vercel.app`) while strictly rejecting `localhost`, loopback addresses, and non-HTTPS URLs. Root `layout.tsx` always configures `metadataBase` via `getMetadataBase()` so canonical links, Open Graph/Twitter images, `sitemap.xml`, `robots.txt`, and JSON-LD always emit absolute production URLs without build warnings.
 - **Vercel Headers & Caching**: Configured in `vercel.json` (primary host) and mirrored in `public/_headers`.
 
 ## 3. Codebase Structure

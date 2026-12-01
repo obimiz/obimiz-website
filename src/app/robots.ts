@@ -1,16 +1,16 @@
 import type { MetadataRoute } from 'next';
-import { getVerifiedSiteUrl } from '@/lib/seo';
+import { getSiteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-static';
 
 export default function robots(): MetadataRoute.Robots {
-  const siteUrl = getVerifiedSiteUrl();
+  const siteUrl = getSiteUrl();
 
   return {
     rules: {
       userAgent: '*',
       allow: '/',
     },
-    ...(siteUrl ? { sitemap: `${siteUrl}/sitemap.xml` } : {}),
+    sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

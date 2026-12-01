@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getAllProjectSlugs } from '@/content';
-import { getVerifiedSiteUrl, normalizeCanonicalPath } from '@/lib/seo';
+import { buildAbsoluteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-static';
 
@@ -18,26 +18,21 @@ const STATIC_ROUTES: readonly {
 ];
 
 /**
- * Generates an XML sitemap containing strictly absolute URLs when NEXT_PUBLIC_SITE_URL is configured.
- * Returns an empty valid urlset when no verified production domain is set rather than emitting invalid relative <loc> paths.
+ * Generates an XML sitemap containing strictly absolute HTTPS production URLs resolved via
+ * NEXT_PUBLIC_SITE_URL, Vercel's VERCEL_PROJECT_PRODUCTION_URL, or the centralised default origin.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = getVerifiedSiteUrl();
-  if (!siteUrl) {
-    return [];
-  }
-
   const lastModified = new Date();
 
   const baseEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
-    url: `${siteUrl}${normalizeCanonicalPath(route.path)}`,
+    url: buildAbsoluteUrl(route.path),
     lastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
 
   const projectEntries: MetadataRoute.Sitemap = getAllProjectSlugs().map((slug) => ({
-    url: `${siteUrl}${normalizeCanonicalPath(`/projects/${slug}/`)}`,
+    url: buildAbsoluteUrl(`/projects/${slug}/`),
     lastModified,
     changeFrequency: 'monthly',
     priority: slug === 'kibroo' ? 0.9 : 0.75,

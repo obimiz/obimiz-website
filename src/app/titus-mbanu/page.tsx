@@ -5,7 +5,7 @@ import { Container, Section } from '@/components/shared';
 import { StaticRedirect } from '@/components/shared/static-redirect';
 import { Badge, Button, Card } from '@/components/ui';
 import { FOUNDER_PROFILE } from '@/content';
-import { buildAbsoluteOrRelativeUrl } from '@/lib/seo';
+import { buildAbsoluteUrl } from '@/lib/seo';
 
 const TARGET_PATH = FOUNDER_PROFILE.portfolioPath;
 
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   description:
     'This legacy route redirects to the updated founder portfolio for Titus Obinna Mbanu at /titus-obinna-mbanu/.',
   alternates: {
-    canonical: buildAbsoluteOrRelativeUrl(TARGET_PATH),
+    canonical: buildAbsoluteUrl(TARGET_PATH),
   },
   robots: {
     index: false,
