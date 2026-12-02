@@ -4,6 +4,7 @@ export interface BrandIdentity {
   readonly headline: string;
   readonly tagline: string;
   readonly summary: string;
+  readonly location: string;
   readonly operatingLocations: readonly string[];
   readonly approvedLogoPath?: string;
   readonly approvedInverseLogoPath?: string;

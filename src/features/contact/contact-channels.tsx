@@ -125,9 +125,9 @@ export function ContactChannels() {
               <MapPin className="size-4.5" aria-hidden="true" />
             </span>
             <div>
-              <p className="text-brand-navy font-semibold">Operating Footprint</p>
+              <p className="text-brand-navy font-semibold">Location</p>
               <p className="text-muted-foreground text-xs leading-relaxed">
-                {CONTACT_CONFIG.operatingLocations.join(' · ')}, Nigeria (and remote projects)
+                {CONTACT_CONFIG.location}
               </p>
             </div>
           </li>

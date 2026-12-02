@@ -7,6 +7,7 @@ export const OBIMIZ_BRAND: BrandIdentity = {
   tagline: 'Building Software. Transforming Businesses.',
   summary:
     'Obimiz builds custom business applications, SaaS platforms, websites, mobile applications, e-commerce systems, and business automation designed for real commercial operations.',
+  location: 'Lagos, Nigeria',
   operatingLocations: ['Lagos', 'Abuja', 'Onitsha'],
   approvedLogoPath: '/brand/obimiz-logo.png',
   approvedInverseLogoPath: '/brand/obimiz-logo-light.png',

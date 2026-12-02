@@ -33,6 +33,11 @@ export function buildOrganizationJsonLd(): Record<string, unknown> {
           ],
         }
       : {}),
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Lagos',
+      addressCountry: 'NG',
+    },
     areaServed: OBIMIZ_BRAND.operatingLocations.map((city) => ({
       '@type': 'City',
       name: city,

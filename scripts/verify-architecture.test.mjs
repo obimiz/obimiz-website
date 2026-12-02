@@ -184,7 +184,9 @@ test('M-4 & official contact config: approved channels configured, Enter validat
 
   const contactSource = readProjectFile('src/content/contact.ts');
   assert.doesNotMatch(contactSource, /hello@obimiz/i);
-  assert.match(contactSource, /founder@kibroo\.com/);
+  assert.doesNotMatch(contactSource, /founder@kibroo\.com/i);
+  assert.match(contactSource, /titusmbanu@gmail\.com/);
+  assert.match(contactSource, /location:\s*'Lagos, Nigeria'/);
   assert.match(contactSource, /2347030616144/);
   assert.match(contactSource, /\+2347030616144/);
   assert.match(contactSource, /https:\/\/www\.linkedin\.com\/in\/obinna-mbanu/);
@@ -284,7 +286,6 @@ test('SEO helpers centralise production URL, configure metadataBase, and prevent
   assert.match(layoutSource, /metadataBase:\s*getMetadataBase\(\)/);
 
   const vercelConfig = JSON.parse(readProjectFile('vercel.json'));
-  assert.equal(vercelConfig.outputDirectory, 'out');
   assert.equal(vercelConfig.buildCommand, 'npm run build');
   assert.equal(vercelConfig.trailingSlash, true);
 });

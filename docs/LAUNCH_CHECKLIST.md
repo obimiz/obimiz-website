@@ -7,7 +7,7 @@ Use this checklist before promoting the Obimiz Website & Professional Portfolio 
 - [x] **Approved Obimiz Logo & Derived Brand Icons**: Integrated `public/brand/obimiz-logo.png`, logo-derived `src/app/icon.png` (`64×64`), `src/app/apple-icon.png` (`180×180`), and `public/og-obimiz.png` (`1200×630`).
 - [x] **Founder Identity & Credentials**: Integrated **Titus Obinna Mbanu** (_Founder & Software Engineer, Obimiz_, 4 years experience, B.Sc. Communication Technology — NOUN, Certificate in Software Engineering — ALX Africa) across `/`, `/about/`, `/titus-obinna-mbanu/` (plus static `/titus-mbanu/` redirect), and `Person` JSON-LD.
 - [x] **Founder Portrait**: Optimised headshot integrated at `public/founder/titus-obinna-mbanu.jpg`.
-- [x] **Official Contact Details**: Verified email (`founder@kibroo.com`), WhatsApp (`2347030616144`), telephone (`+2347030616144`), LinkedIn (`https://www.linkedin.com/in/obinna-mbanu`), and GitHub (`https://github.com/obimiz`) configured and integrated.
+- [x] **Official Contact Details**: Verified email (`titusmbanu@gmail.com`), WhatsApp (`2347030616144`), telephone (`+2347030616144`), location (`Lagos, Nigeria`), LinkedIn (`https://www.linkedin.com/in/obinna-mbanu`), and GitHub (`https://github.com/obimiz`) configured and integrated.
 - [x] **Live Product & Client URLs**: Configured `https://kibroo.com`, `https://app.kibroo.com`, `https://zeller-resources-electronics-commerce.onrender.com/`, `https://imagegranttech.com/`, and public repo `https://github.com/obimiz/eye-clinic-system-`.
 
 ## 2. Remaining Inputs Required Before Public Custom-Domain Launch
@@ -33,7 +33,7 @@ Use this checklist before promoting the Obimiz Website & Professional Portfolio 
 - [ ] Configure `NEXT_PUBLIC_SITE_URL` and official `NEXT_PUBLIC_*` contact environment variables in the hosting dashboard.
 - [ ] Inspect Preview deployment across mobile (`375px`), tablet (`768px`), and desktop (`1280px+`) viewports.
 - [ ] Verify `/titus-mbanu/` redirects cleanly to `/titus-obinna-mbanu/`.
-- [ ] Test WhatsApp enquiry handoff (`2347030616144`), Email handoff (`founder@kibroo.com`), click-to-call (`+2347030616144`), and all external project/social URLs on a real device.
+- [ ] Test WhatsApp enquiry handoff (`2347030616144`), Email handoff (`titusmbanu@gmail.com`), click-to-call (`+2347030616144`), and all external project/social URLs on a real device.
 - [ ] Verify custom 404 page renders on an unknown route (e.g. `/non-existent-route/`).
 - [ ] Configure custom domain DNS, enforce HTTPS redirect, and verify security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`).
 - [ ] Submit live `sitemap.xml` to Google Search Console and validate `og:image` preview cards and JSON-LD structured data.

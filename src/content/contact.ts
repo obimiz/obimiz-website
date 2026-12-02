@@ -7,6 +7,7 @@ export interface ContactConfig {
   readonly whatsappDisplay?: string;
   readonly githubUrl?: string;
   readonly linkedinUrl?: string;
+  readonly location: string;
   readonly operatingLocations: readonly string[];
   readonly responseNote: string;
 }
@@ -35,7 +36,7 @@ const STRICT_EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // Approved official Obimiz public contact defaults (overridable via NEXT_PUBLIC_* env vars)
 const OFFICIAL_CONTACT_DEFAULTS = {
-  email: 'founder@kibroo.com',
+  email: 'titusmbanu@gmail.com',
   whatsappNumber: '2347030616144',
   phone: '+2347030616144',
   linkedinUrl: 'https://www.linkedin.com/in/obinna-mbanu',
@@ -117,6 +118,7 @@ export const CONTACT_CONFIG: ContactConfig = {
   whatsappDisplay: validatedWhatsappDigits ? `+${validatedWhatsappDigits}` : undefined,
   githubUrl: validatedGithubUrl,
   linkedinUrl: validatedLinkedinUrl,
+  location: 'Lagos, Nigeria',
   operatingLocations: ['Lagos', 'Abuja', 'Onitsha'],
   responseNote:
     'Because this website is a frontend-only static application, enquiries are not stored on a server. Complete the form below and explicitly choose WhatsApp or Email to send your brief directly to Obimiz.',
